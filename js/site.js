@@ -666,9 +666,12 @@ function drawSky(ts, p) {
     pts.forEach(([fx, fy], i) => { const px = W * fx, py = ((Hh * fy + oy) % Hh + Hh) % Hh; cx.globalAlpha = .5 + .4 * Math.sin(T * 1.3 + i + ci); cx.fillStyle = '#DDEBFF'; cx.beginPath(); cx.arc(px, py, 1.9, 0, 6.283); cx.fill(); });
   });
   SPARK.forEach(([col, fx, fy], i) => {
-    const px = W * fx, py = (((Hh * fy - scrollY * .05) % Hh) + Hh) % Hh, pu = .5 + .5 * Math.sin(T * 1.1 + i * 1.7), L = 7 + 9 * pu; cx.globalAlpha = .35 + .55 * pu; cx.strokeStyle = col; cx.lineWidth = 1.1; cx.lineCap = 'round';
-    cx.beginPath(); cx.moveTo(px - L, py); cx.lineTo(px + L, py); cx.moveTo(px, py - L); cx.lineTo(px, py + L); cx.stroke();
-    const gg = cx.createRadialGradient(px, py, 0, px, py, L * 1.4); gg.addColorStop(0, col); gg.addColorStop(1, 'rgba(255,255,255,0)'); cx.globalAlpha = .22 * pu + .08; cx.fillStyle = gg; cx.beginPath(); cx.arc(px, py, L * 1.4, 0, 6.283); cx.fill();
+    const px = W * fx, py = (((Hh * fy - scrollY * .05) % Hh) + Hh) % Hh, pu = .5 + .5 * Math.sin(T * 1.1 + i * 1.7), L = 8 + 8 * pu, k = L * .1;
+    const gg = cx.createRadialGradient(px, py, 0, px, py, L * 1.6); gg.addColorStop(0, col); gg.addColorStop(1, 'rgba(255,255,255,0)'); cx.globalAlpha = .2 * pu + .08; cx.fillStyle = gg; cx.beginPath(); cx.arc(px, py, L * 1.6, 0, 6.283); cx.fill();
+    const star = (l, kk) => { cx.beginPath(); cx.moveTo(px, py - l); cx.quadraticCurveTo(px + kk, py - kk, px + l, py); cx.quadraticCurveTo(px + kk, py + kk, px, py + l); cx.quadraticCurveTo(px - kk, py + kk, px - l, py); cx.quadraticCurveTo(px - kk, py - kk, px, py - l); cx.fill(); };
+    cx.globalAlpha = .4 + .55 * pu; cx.fillStyle = col; star(L, k); star(L * .5, k * .5 * 0 + .2);
+    cx.save(); cx.translate(px, py); cx.rotate(.785); cx.translate(-px, -py); cx.globalAlpha = (.4 + .55 * pu) * .6; star(L * .55, .6); cx.restore();
+    cx.globalAlpha = .6 + .4 * pu; cx.fillStyle = '#fff'; cx.beginPath(); cx.arc(px, py, 1.5 + pu, 0, 6.283); cx.fill();
   });
   cx.lineWidth = 1;
   for (const s of stars) {
