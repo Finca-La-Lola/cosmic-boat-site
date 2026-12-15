@@ -280,7 +280,17 @@
    "bandcamp": null,
    "featured": null,
    "format_fr": "Série de 4 EP (fusion du monde)",
-   "description_fr": "Une exploration des nombreuses saisons de l'amour : universel, romantique, platonique et polyamoureux, créée sur une demi-décennie."
+   "description_fr": "Une exploration des nombreuses saisons de l'amour : universel, romantique, platonique et polyamoureux, créée sur une demi-décennie.",
+   "links": [
+    {
+     "label": "Spring (Bandcamp)",
+     "url": "https://thecosmicboat.bandcamp.com/album/heart-has-its-seasons-spring"
+    },
+    {
+     "label": "Summer (Bandcamp)",
+     "url": "https://thecosmicboat.bandcamp.com/album/heart-has-its-seasons-summer"
+    }
+   ]
   },
   {
    "order": 3,
@@ -296,7 +306,21 @@
    "bandcamp": null,
    "featured": null,
    "format_fr": "Spectacle de conte musical",
-   "description_fr": "Un spectacle bilingue (français/espagnol) totalement immersif qui mêle théâtre d'ombres et récit kamishibaï, accompagné d'une exposition d'art visuel."
+   "description_fr": "Un spectacle bilingue (français/espagnol) totalement immersif qui mêle théâtre d'ombres et récit kamishibaï, accompagné d'une exposition d'art visuel.",
+   "links": [
+    {
+     "label": "Original version (Bandcamp)",
+     "url": "https://thecosmicboat.bandcamp.com/track/les-abysses-cosmiques-version-originale"
+    },
+    {
+     "label": "Français (Bandcamp)",
+     "url": "https://thecosmicboat.bandcamp.com/track/les-abysses-cosmiques-fran-ais"
+    },
+    {
+     "label": "Español (Bandcamp)",
+     "url": "https://thecosmicboat.bandcamp.com/track/los-abismos-cosmicos"
+    }
+   ]
   },
   {
    "order": 4,
@@ -341,10 +365,258 @@
    "cover": null,
    "spotify": null,
    "youtube": null,
-   "bandcamp": null,
+   "bandcamp": "https://thecosmicboat.bandcamp.com/music",
    "featured": null,
    "format_fr": "Collection de 8 titres",
    "description_fr": "Des singles indépendants façonnés par différents collaborateurs, couvrant un éventail musical véritablement éclectique."
+  },
+  {
+   "title": "Isla Baja Tenerife",
+   "year": 2026,
+   "released": "2026-10-30",
+   "cover_url": "https://f4.bcbits.com/img/a0646375062_5.jpg",
+   "bandcamp": "https://thecosmicboat.bandcamp.com/album/isla-baja-tenerife",
+   "format_en": "Five-Track Album from Tenerife",
+   "format_es": "Álbum de cinco temas desde Tenerife",
+   "format_fr": "Album de cinq titres depuis Tenerife",
+   "description_en": "Five long pieces gathered on our travels through Tenerife, from El Hilo Invisible to Melancólico.",
+   "description_es": "Cinco piezas largas recogidas en nuestros viajes por Tenerife, desde El Hilo Invisible hasta Melancólico.",
+   "description_fr": "Cinq longues pièces recueillies au fil de nos voyages à Tenerife, de El Hilo Invisible à Melancólico.",
+   "tracks": [
+    {
+     "title": "El Hilo Invisible (Tenerife)",
+     "duration": "9:34"
+    },
+    {
+     "title": "Alma Ambar (Tenerife)",
+     "duration": "8:38"
+    },
+    {
+     "title": "Paz (Tenerife)",
+     "duration": "7:43"
+    },
+    {
+     "title": "Heron (Tenerife)",
+     "duration": "10:34"
+    },
+    {
+     "title": "Melancólico (Tenerife)",
+     "duration": "6:54"
+    }
+   ],
+   "order": 7,
+   "cover": null,
+   "spotify": null,
+   "youtube": null,
+   "featured": null
+  },
+  {
+   "title": "Resonance \"Gemstones\"",
+   "year": 2026,
+   "released": "2026-04-27",
+   "cover_url": "https://f4.bcbits.com/img/a2687249652_5.jpg",
+   "bandcamp": "https://thecosmicboat.bandcamp.com/album/resonance-gemstones",
+   "format_en": "Studio Improvisation Album",
+   "format_es": "Álbum de improvisación de estudio",
+   "format_fr": "Album d'improvisation en studio",
+   "description_en": "A studio session improvised in Málaga: six long pieces, each named for a gemstone, from Aguamarina to Ojo de Tigre.",
+   "description_es": "Una sesión de estudio improvisada en Málaga: seis piezas largas, cada una con nombre de piedra preciosa, de Aguamarina a Ojo de Tigre.",
+   "description_fr": "Une session de studio improvisée à Málaga : six longues pièces, chacune portant le nom d'une pierre précieuse, d'Aguamarina à Ojo de Tigre.",
+   "credits": "Sofi Gibson: violin, vocals, bombo leguero. Daniel Delgado: bombo leguero, didgeridoo, djembe. Javier Leom: handpan, shakers. Sandy Mango: vocals, djembe, bombo leguero, flute, mix and mastering. Recorded at Studio Green Cross.",
+   "tracks": [
+    {
+     "title": "Aguamarina",
+     "duration": "8:52"
+    },
+    {
+     "title": "Rubis",
+     "duration": "9:06"
+    },
+    {
+     "title": "Aventurina",
+     "duration": "7:51"
+    },
+    {
+     "title": "Labradorita",
+     "duration": "8:42"
+    },
+    {
+     "title": "Amatista",
+     "duration": "7:53"
+    },
+    {
+     "title": "Ojo de Tigre",
+     "duration": "8:51"
+    }
+   ],
+   "order": 8,
+   "cover": null,
+   "spotify": null,
+   "youtube": null,
+   "featured": null
+  },
+  {
+   "title": "Life Festribal MMXXV",
+   "year": 2026,
+   "released": "2026-04-27",
+   "cover_url": "https://f4.bcbits.com/img/a0279507843_5.jpg",
+   "bandcamp": "https://thecosmicboat.bandcamp.com/album/life-festribal-mmxxv",
+   "format_en": "Live Festival Album",
+   "format_es": "Álbum en directo de festival",
+   "format_fr": "Album live de festival",
+   "description_en": "Recorded live at the first Life Festribal in Málaga over the New Year: seven pieces, from Tribu to The One We Build.",
+   "description_es": "Grabado en directo en el primer Life Festribal de Málaga durante el Año Nuevo: siete piezas, de Tribu a The One We Build.",
+   "description_fr": "Enregistré en direct lors de la première édition du Life Festribal à Málaga, pendant le Nouvel An : sept pièces, de Tribu à The One We Build.",
+   "credits": "Sandy Mango: composition, vocals, djembe, flute, mastering. Eduardo Guzmán: composition, guitar, vocals, flute. Daniel Delgado Stassin: didgeridoo, bombo leguero. Álvaro Parada: drums, recording, mix. Agonay Perdomo: cajón. Josías Pedrosa: bass. Sara Moon: violin. Darío Álvarez: cello.",
+   "tracks": [
+    {
+     "title": "Tribu (Live Festribal)",
+     "duration": "12:07"
+    },
+    {
+     "title": "Circle (Live Festribal)",
+     "duration": "9:01"
+    },
+    {
+     "title": "Lilith to the Unicorn (Live Festribal)",
+     "duration": "9:21"
+    },
+    {
+     "title": "Aqualeo (Live Festribal)",
+     "duration": "9:11"
+    },
+    {
+     "title": "Bailo Alegre (Live Festribal)",
+     "duration": "14:49"
+    },
+    {
+     "title": "Heron (Live Festribal)",
+     "duration": "9:06"
+    },
+    {
+     "title": "The One We Build (Live Festribal)",
+     "duration": "9:07"
+    }
+   ],
+   "order": 9,
+   "cover": null,
+   "spotify": null,
+   "youtube": null,
+   "featured": null
+  },
+  {
+   "title": "Resonance, March 28th 2025",
+   "year": 2025,
+   "released": "2025-08-02",
+   "cover_url": "https://f4.bcbits.com/img/a0468254855_5.jpg",
+   "bandcamp": "https://thecosmicboat.bandcamp.com/album/resonance-march-28th-2025",
+   "format_en": "Sound Journey Album",
+   "format_es": "Álbum de viaje sonoro",
+   "format_fr": "Album de voyage sonore",
+   "description_en": "A sound journey with our friend Myska at the Aho cultural centre in Málaga: seven pieces, from In the Beginning to Night Walk.",
+   "description_es": "Un viaje sonoro con nuestra amiga Myska en el centro cultural Aho de Málaga: siete piezas, de In the Beginning a Night Walk.",
+   "description_fr": "Un voyage sonore avec notre amie Myska au centre culturel Aho à Málaga : sept pièces, de In the Beginning à Night Walk.",
+   "credits": "Myska, Sandy Mango and The Cosmic Boat collective.",
+   "tracks": [
+    {
+     "title": "In the Beginning",
+     "duration": "2:52"
+    },
+    {
+     "title": "The Forest of our Heart",
+     "duration": "2:50"
+    },
+    {
+     "title": "Eye of the Storm",
+     "duration": "1:22"
+    },
+    {
+     "title": "The Spirit of Fire",
+     "duration": "5:42"
+    },
+    {
+     "title": "A Song from the Sea",
+     "duration": "7:54"
+    },
+    {
+     "title": "The Cave Within",
+     "duration": "11:12"
+    },
+    {
+     "title": "Night Walk",
+     "duration": "3:43"
+    }
+   ],
+   "order": 10,
+   "cover": null,
+   "spotify": null,
+   "youtube": null,
+   "featured": null
+  },
+  {
+   "title": "La Polivalente (Live)",
+   "year": 2025,
+   "released": "2025-03-21",
+   "cover_url": "https://f4.bcbits.com/img/a3077331697_5.jpg",
+   "bandcamp": "https://thecosmicboat.bandcamp.com/album/la-polivalente-live",
+   "format_en": "Live Session Album",
+   "format_es": "Álbum de sesión en directo",
+   "format_fr": "Album de session live",
+   "description_en": "A live session at La Polivalente in Málaga: eleven pieces, mostly original compositions by Sandy Mango and Eduardo Guzmán.",
+   "description_es": "Una sesión en directo en La Polivalente de Málaga: once piezas, en su mayoría composiciones originales de Sandy Mango y Eduardo Guzmán.",
+   "description_fr": "Une session live à La Polivalente à Málaga : onze pièces, pour la plupart des compositions originales de Sandy Mango et Eduardo Guzmán.",
+   "credits": "Eduardo Guzmán: composition, guitar, vocals. Daniel Delgado: percussion. Franvi: trumpet. José Podadera: tenor sax. Álvaro Parada: double bass. Jesu: viola. Recorded with a Zoom.",
+   "tracks": [
+    {
+     "title": "Paz (Live La Polivalente)",
+     "duration": "6:14"
+    },
+    {
+     "title": "Jardín de los sueños (Live La Polivalente)",
+     "duration": "7:31"
+    },
+    {
+     "title": "Aqualeo (Live La Polivalente)",
+     "duration": "5:48"
+    },
+    {
+     "title": "The One We Build (Live La Polivalente)",
+     "duration": "6:24"
+    },
+    {
+     "title": "Túneles de colores (Live La Polivalente)",
+     "duration": "9:09"
+    },
+    {
+     "title": "Heron (Live La Polivalente)",
+     "duration": "7:18"
+    },
+    {
+     "title": "Serenity (Live La Polivalente)",
+     "duration": "5:59"
+    },
+    {
+     "title": "Circle (Live La Polivalente)",
+     "duration": "7:37"
+    },
+    {
+     "title": "Roots (Live La Polivalente)",
+     "duration": "7:42"
+    },
+    {
+     "title": "Rainy Love (Live La Polivalente)",
+     "duration": "8:04"
+    },
+    {
+     "title": "Percussion (Live La Polivalente)",
+     "duration": "5:16"
+    }
+   ],
+   "order": 11,
+   "cover": null,
+   "spotify": null,
+   "youtube": null,
+   "featured": null
   }
  ],
  "videos": [

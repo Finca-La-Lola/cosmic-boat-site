@@ -408,3 +408,11 @@ form.bf{display:grid;grid-template-columns:1fr 1fr;gap:16px;background:var(--pan
 .gstrip .ph-btn{aspect-ratio:1}
 @media (max-width:700px){.gstrip{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .vsum .vgrid{margin-top:36px}
+
+/* tracklist */
+details.tl{margin-top:16px;border-top:1px solid rgba(227,183,91,.18);padding-top:12px}
+details.tl summary{cursor:pointer;color:var(--gold);font-size:.8rem;letter-spacing:.16em;text-transform:uppercase;font-weight:700;list-style:none}
+details.tl summary::-webkit-details-marker{display:none}
+details.tl summary::after{content:" +"}details.tl[open] summary::after{content:" −"}
+details.tl ol{margin:12px 0 0;padding:0 0 0 1.4em;color:var(--mist);font-size:.95rem}
+details.tl li{padding:4px 0}details.tl li i{font-style:normal;float:right;margin-left:16px;color:var(--mist);opacity:.75}

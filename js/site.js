@@ -9,21 +9,21 @@ try { lang = localStorage.getItem('cb-lang') || 'en'; } catch (e) {}
 
 const UI = {
   en: { home:'Home', collective:'The Collective', music:'Our Music', gigs:'Gigs', gallery:'Gallery', dance:'The Cosmic Dance', book:'Book',
-        gigsLink:'See our past and upcoming gigs', skipBook:'Skip to booking', back:'Back to home', soon:'Built in the next round', madeWith:'Design mockup',
+        gigsLink:'See our past and upcoming gigs', skipBook:'Skip to booking', tracklist:'Tracklist', back:'Back to home', soon:'Built in the next round', madeWith:'Design mockup',
         video:'What is The Cosmic Boat?', soonBio:'Bio coming soon', tbc:'Venue to confirm', lineup:'Lineup', photosSoon:'More photos coming soon.',
         storySoon:'The story of this stop is coming soon.', close:'Close', follow:'Follow us on Instagram', bookUs:'Book us', watch:'Watch video',
         fName:'Your name', fEmail:'Email', fType:'Type of event', fDate:'Date', fPlace:'Where', fMsg:'Tell us more', send:'Send message',
         okMsg:'Thank you. This is a mockup, so nothing was sent. On the live site this goes straight to Sandy.', or:'Or email us directly',
         types:['Festival','Private party or wedding','Venue or concert','Residency or workshop','Something else'], stop:'stop', of:'of', ticket:'Get your ticket', more:'Find out more', planets:['Song','Dance','Workshops','Art','Play'], lastPh:'Photo from the last voyage', whereLbl:'Where', whenLbl:'When' },
   es: { home:'Inicio', collective:'El Colectivo', music:'Música', gigs:'Conciertos', gallery:'Galería', dance:'The Cosmic Dance', book:'Contacto',
-        gigsLink:'Ver conciertos pasados y próximos', skipBook:'Ir a contacto', back:'Volver al inicio', soon:'Se construye en la siguiente fase', madeWith:'Maqueta de diseño',
+        gigsLink:'Ver conciertos pasados y próximos', skipBook:'Ir a contacto', tracklist:'Lista de temas', back:'Volver al inicio', soon:'Se construye en la siguiente fase', madeWith:'Maqueta de diseño',
         video:'¿Qué es The Cosmic Boat?', soonBio:'Biografía próximamente', tbc:'Lugar por confirmar', lineup:'Músicos', photosSoon:'Más fotos próximamente.',
         storySoon:'La historia de esta parada llegará pronto.', close:'Cerrar', follow:'Síguenos en Instagram', bookUs:'Contrátanos', watch:'Ver vídeo',
         fName:'Tu nombre', fEmail:'Correo', fType:'Tipo de evento', fDate:'Fecha', fPlace:'Dónde', fMsg:'Cuéntanos más', send:'Enviar mensaje',
         okMsg:'Gracias. Esto es una maqueta, así que no se envió nada. En la web final llegará directo a Sandy.', or:'O escríbenos directamente',
         types:['Festival','Fiesta privada o boda','Sala o concierto','Residencia o taller','Otra cosa'], stop:'parada', of:'de', ticket:'Consigue tu entrada', more:'Descubre más', planets:['Canto','Danza','Talleres','Arte','Juego'], lastPh:'Foto del último viaje', whereLbl:'Dónde', whenLbl:'Cuándo' },
   fr: { home:'Accueil', collective:'Le Collectif', music:'Musique', gigs:'Concerts', gallery:'Galerie', dance:'The Cosmic Dance', book:'Contact',
-        gigsLink:'Voir nos concerts passés et à venir', skipBook:'Aller à la réservation', back:"Retour à l'accueil", soon:'Construit à la prochaine étape', madeWith:'Maquette',
+        gigsLink:'Voir nos concerts passés et à venir', skipBook:'Aller à la réservation', tracklist:'Liste des titres', back:"Retour à l'accueil", soon:'Construit à la prochaine étape', madeWith:'Maquette',
         video:"Qu'est-ce que The Cosmic Boat ?", soonBio:'Biographie à venir', tbc:'Lieu à confirmer', lineup:'Musiciens', photosSoon:'Plus de photos bientôt.',
         storySoon:"L'histoire de cette escale arrive bientôt.", close:'Fermer', follow:'Suivez-nous sur Instagram', bookUs:'Nous réserver', watch:'Voir la vidéo',
         fName:'Votre nom', fEmail:'E-mail', fType:"Type d'événement", fDate:'Date', fPlace:'Où', fMsg:'Dites-nous en plus', send:'Envoyer',
@@ -93,10 +93,12 @@ function booking(chapter) {
 }
 
 /* ---------- home ---------- */
+const coverUrl = m => m.cover ? `img/music/${m.cover}.webp` : (m.cover_url || '');
+const coverImg = (m, alt = '') => { const c = coverUrl(m); return c ? `<img src="${esc(c)}" alt="${esc(alt)}" loading="lazy" decoding="async"${m.cover ? '' : ' referrerpolicy="no-referrer"'}>` : ''; };
 function featuredMusic() {
-  return D.music.filter(m => m.cover).slice(0, 3).map((m, i) => {
+  return D.music.filter(m => coverUrl(m)).slice(0, 3).map((m, i) => {
     const link = m.spotify || m.youtube || m.bandcamp, ext = link ? ' target="_blank" rel="noopener"' : '';
-    return `<a class="card rv d${i}" href="${esc(link || '#music')}"${ext}><div class="cv">${img('music/' + m.cover, m.title)}</div>
+    return `<a class="card rv d${i}" href="${esc(link || '#music')}"${ext}><div class="cv">${coverImg(m, m.title)}</div>
       <div><p class="meta">${esc(m.year)} · ${esc(pick(m, 'format'))}</p><h3>${esc(m.title)}</h3><p>${esc(pick(m, 'description'))}</p></div></a>`;
   }).join('');
 }
@@ -194,9 +196,10 @@ function viewMusic() {
     ${rel.map((m, i) => {
       const own = vids.find(v => v.title.toLowerCase() === String(m.title).trim().toLowerCase());
       const chips = [['spotify','Spotify'], ['youtube','YouTube'], ['bandcamp','Bandcamp']].filter(([k]) => m[k]).map(([k, n]) => `<a class="chip" href="${esc(m[k])}" target="_blank" rel="noopener">${n}</a>`).join('')
+        + (m.links || []).filter(l => l.url).map(l => `<a class="chip" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label || 'Listen')}</a>`).join('')
         + (own && !m.youtube ? `<a class="chip" data-vid="${ytId(own.youtube_url)}" data-title="${esc(own.title)}" href="${esc(own.youtube_url)}" target="_blank" rel="noopener">${esc(u('watch'))}</a>` : '');
-      return `<article class="rel"><div class="cvw rv">${m.cover ? img('music/' + m.cover, m.title) : artCover(m, i)}</div>
-        <div class="rv d1"><p class="meta">${esc(m.year)} · ${esc(pick(m, 'format'))}</p><h3>${esc(m.title)}</h3><p class="d">${esc(pick(m, 'description'))}</p>${chips ? `<div class="chips">${chips}</div>` : ''}</div></article>`;
+      return `<article class="rel"><div class="cvw rv">${coverUrl(m) ? coverImg(m, m.title) : artCover(m, i)}</div>
+        <div class="rv d1"><p class="meta">${esc(m.year)} · ${esc(pick(m, 'format'))}</p><h3>${esc(m.title)}</h3><p class="d">${esc(pick(m, 'description'))}</p>${chips ? `<div class="chips">${chips}</div>` : ''}${(m.tracks || []).length ? `<details class="tl"><summary>${esc(u('tracklist'))} · ${m.tracks.length}</summary><ol>${m.tracks.map(x => `<li><span>${esc(x.title)}</span><i>${esc(x.duration || '')}</i></li>`).join('')}</ol></details>` : ''}</div></article>`;
     }).join('')}
   </div></section>
   <section data-chapter="${esc(ch('music', 2))}" style="padding-top:20px"><div class="wrap">

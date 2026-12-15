@@ -104,8 +104,8 @@ function todos() {
   noPhoto.forEach(m => t.push([m.name, 'Needs a photo', 'members']));
   d.members.filter(m => !m.bio_en && m.name && m.name !== '???').forEach(m => t.push([m.name, 'Needs a bio', 'members']));
   d.members.filter(m => m.name === '???').forEach(() => t.push(['An unnamed member', 'Needs a name, photo and bio', 'members']));
-  d.music.filter(m => !m.cover).forEach(m => t.push([m.title, 'Needs a cover image', 'music']));
-  d.music.filter(m => !m.spotify && !m.youtube && !m.bandcamp).forEach(m => t.push([m.title, 'Needs a listening link', 'music']));
+  d.music.filter(m => !m.cover && !m.cover_url).forEach(m => t.push([m.title, 'Needs a cover image', 'music']));
+  d.music.filter(m => !m.spotify && !m.youtube && !m.bandcamp && !(m.links || []).length).forEach(m => t.push([m.title, 'Needs a listening link', 'music']));
   const groups = [...new Set(d.gallery.map(r => r.group))];
   groups.filter(g => !d.gigs.some(x => x.gallery === g)).forEach(g => t.push(['Gallery set ' + g, 'Choose which gig this is', 'gallery']));
   d.gigs.filter(g => g.status === 'upcoming' && g.date && g.date < today()).forEach(g => t.push([g.title, 'This date has passed. Change it to a past gig', 'gigs']));
@@ -246,8 +246,8 @@ function memberDlg(i) {
 function vMusic() {
   const ms = S.data.music.map((m, i) => ({ m, i })).sort((a, b) => (a.m.order ?? 999) - (b.m.order ?? 999));
   return `<div class="head"><div><h1>Music</h1><p>Albums, EPs and singles. The first three with a cover also appear on the Home page.</p></div><button class="btn" data-act="newMusic">+ Add a release</button></div>
-  <div class="grid">${ms.map(({ m, i }) => `<button class="card" data-act="editMusic" data-i="${i}"><div class="ph sq">${m.cover ? `<img loading="lazy" alt="" src="${esc(src('img/music/' + m.cover + '.webp'))}">` : `<em>♪</em><small>No cover yet</small>`}</div>
-    <div class="bd"><div class="nm">${esc(m.title)}</div><div class="rl">${esc(m.year)} · ${esc(m.format_en)}</div>${m.draft ? chip('Draft, hidden', 'draft') : chip('Live', 'live')}${m.spotify || m.youtube || m.bandcamp ? chip('Link added', 'live') : chip('No link yet', 'new')}${m.todo ? chip('Needs tidy', 'gold') : ''}</div></button>`).join('')}</div>`;
+  <div class="grid">${ms.map(({ m, i }) => `<button class="card" data-act="editMusic" data-i="${i}"><div class="ph sq">${m.cover || m.cover_url ? `<img loading="lazy" alt="" referrerpolicy="no-referrer" src="${esc(m.cover ? src('img/music/' + m.cover + '.webp') : m.cover_url)}">` : `<em>♪</em><small>No cover yet</small>`}</div>
+    <div class="bd"><div class="nm">${esc(m.title)}</div><div class="rl">${esc(m.year)} · ${esc(m.format_en)}</div>${m.draft ? chip('Draft, hidden', 'draft') : chip('Live', 'live')}${m.spotify || m.youtube || m.bandcamp || (m.links || []).length ? chip('Link added', 'live') : chip('No link yet', 'new')}${m.todo ? chip('Needs tidy', 'gold') : ''}</div></button>`).join('')}</div>`;
 }
 function musicDlg(i) {
   const m = i === '' ? {} : S.data.music[i], n = S.data.music.length;
@@ -261,8 +261,11 @@ function musicDlg(i) {
   <label class="full">Spotify link<input type="url" name="spotify" value="${esc(m.spotify)}" placeholder="https://open.spotify.com/…"></label>
   <label class="full">YouTube link<input type="url" name="youtube" value="${esc(m.youtube)}" placeholder="https://"></label>
   <label class="full">Bandcamp link<input type="url" name="bandcamp" value="${esc(m.bandcamp)}" placeholder="https://"></label>
+  <label class="full">More links, one per line: Name | link<textarea name="links" rows="3" placeholder="Summer (Bandcamp) | https://…">${esc((m.links || []).map(l => l.label + ' | ' + l.url).join('\n'))}</textarea><span class="hint">For an album with several parts, or a single on another service.</span></label>
+  <label class="full">Tracks, one per line: Title | length<textarea name="tracks" rows="5" placeholder="Aguamarina | 8:52">${esc((m.tracks || []).map(x => x.title + ' | ' + (x.duration || '')).join('\n'))}</textarea><span class="hint">Shown as a tracklist on the Music page.</span></label>
+  <label class="full">Credits<textarea name="credits" rows="3">${esc(m.credits)}</textarea></label>
   <label>Position on the page<input type="number" name="pos" min="1" max="${n + 1}" value="${m.order || n + 1}"></label>
-  ${photoPicker('mc', 'Cover image (square works best)', m.cover ? src('img/music/' + m.cover + '.webp') : '')}
+  ${photoPicker('mc', 'Cover image (square works best)', m.cover ? src('img/music/' + m.cover + '.webp') : (m.cover_url || ''))}
   <label class="chk full"><input type="checkbox" name="draft" ${m.draft ? 'checked' : ''}> Keep hidden from the site for now (draft)</label></div>
   <div class="actions">${i !== '' ? '<button class="btn danger" type="button" data-act="delMusic" data-i="' + i + '">Remove release</button>' : ''}<span class="sp"></span><button class="btn ghost" type="button" data-act="close">Cancel</button><button class="btn" type="submit">Save</button></div></form>`);
   wirePhoto('mc', 1200, .8, b => blob = b);
@@ -272,9 +275,13 @@ function musicDlg(i) {
     const before = JSON.stringify([o.title, o.format_en, o.description_en]);
     o.title = f.get('title').trim(); o.year = f.get('year').trim(); o.format_en = f.get('format').trim(); o.description_en = f.get('desc').trim();
     ['spotify', 'youtube', 'bandcamp'].forEach(k => o[k] = f.get(k).trim() || null);
+    const lines = k => f.get(k).split('\n').map(l => l.trim()).filter(Boolean).map(l => { const i = l.lastIndexOf('|'); return i < 0 ? { a: l, b: '' } : { a: l.slice(0, i).trim(), b: l.slice(i + 1).trim() }; });
+    const ls = lines('links').map(x => ({ label: x.a, url: x.b })).filter(x => /^https?:\/\//.test(x.url)); if (ls.length) o.links = ls; else delete o.links;
+    const ts = lines('tracks').map(x => ({ title: x.a, duration: x.b })); if (ts.length) o.tracks = ts; else delete o.tracks;
+    const cr = f.get('credits').trim(); if (cr) o.credits = cr; else delete o.credits;
     o.draft = f.get('draft') ? true : undefined; if (!o.draft) delete o.draft;
     if (before !== JSON.stringify([o.title, o.format_en, o.description_en])) o.todo = 'tidy';
-    if (blob) { const p = slug(o.title) + '-' + stamp(); stage('img/music/' + p + '.webp', blob); o.cover = p; }
+    if (blob) { const p = slug(o.title) + '-' + stamp(); stage('img/music/' + p + '.webp', blob); o.cover = p; delete o.cover_url; }
     if (isNew) S.data.music.push(o);
     resequence(S.data.music, o, f.get('pos'));
     changed((isNew ? 'Added release ' : 'Updated release ') + o.title); closeDlg(); render();
