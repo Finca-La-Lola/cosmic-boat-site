@@ -41,7 +41,7 @@
    "bio_en": null,
    "bio_es": null,
    "country": null,
-   "photo": null,
+   "photo": "member-sara-paula-mxowc1tk",
    "instagram": "lapaulasara",
    "website": null,
    "featured": null,
@@ -129,7 +129,7 @@
    "order": 9,
    "active": null,
    "name": "Aube et Coeur",
-   "role_en": null,
+   "role_en": "Juggler",
    "role_es": null,
    "bio_en": "A juggler and, in his own words, no musician at all, Aube et Coeur discovered percussion with his devil stick after meeting Sandy. She introduced him to the world of jams, then invited him aboard The Cosmic Boat to play percussion and even perform a slam: an improbably creative journey, both musical and inner.",
    "bio_es": "Malabarista y, según sus propias palabras, nada músico, Aube et Coeur descubrió la percusión con su bastón del diablo al conocer a Sandy. Ella lo introdujo en el mundo de las jams y después lo invitó a subir a The Cosmic Boat para tocar percusión e incluso recitar un slam: un viaje improbablemente creativo, musical e interior.",
@@ -138,7 +138,8 @@
    "instagram": "aube_et_coeur",
    "website": null,
    "featured": null,
-   "bio_fr": "Jongleur et, selon ses propres mots, pas musicien du tout, Aube et Coeur a découvert la percussion avec son bâton du diable après avoir rencontré Sandy. Elle l'a initié au monde des jams, puis l'a invité à bord de The Cosmic Boat pour jouer des percussions et même dire un slam : un parcours improbable et créatif, à la fois musical et intérieur."
+   "bio_fr": "Jongleur et, selon ses propres mots, pas musicien du tout, Aube et Coeur a découvert la percussion avec son bâton du diable après avoir rencontré Sandy. Elle l'a initié au monde des jams, puis l'a invité à bord de The Cosmic Boat pour jouer des percussions et même dire un slam : un parcours improbable et créatif, à la fois musical et intérieur.",
+   "todo": "tidy"
   },
   {
    "order": 10,
