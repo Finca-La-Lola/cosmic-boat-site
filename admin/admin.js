@@ -143,7 +143,7 @@ const PAGE_DEFS = [
   { k: 'gigs', name: 'Gigs', hero: 'gigs-hero', f: [['gigs-title', 'Page title', 0], ['gigs-intro-text', 'Intro text', 1], ['gigs-upcoming-heading', 'Upcoming: heading', 0], ['gigs-upcoming-empty', 'Upcoming: message when there are no dates', 1], ['gigs-dance-text', 'The Cosmic Dance card: text', 1], ['gigs-past-heading', 'Past gigs: heading', 0], ['gigs-past-hint', 'Past gigs: hint under the heading', 1]] },
   { k: 'gallery', name: 'Gallery', hero: 'gallery-hero', f: [['gallery-title', 'Page title', 0], ['gallery-intro-text', 'Intro text', 1], ['gallery-best-heading', 'Favourites: heading', 0], ['gallery-places-heading', 'Places: heading', 0]] },
   { k: 'dance', name: 'The Cosmic Dance', hero: null, f: [['dance-title', 'Page title', 0], ['dance-tag', 'Line under the title', 0], ['dance-intro', 'Intro text', 1], ['home-dance-heading', 'Home and Gigs card: heading', 0], ['home-dance-text', 'Home and Gigs card: text', 1], ['home-dance-button', 'Home and Gigs card: button wording', 0], ['dance-landings-heading', 'Ways to join: heading', 0], ['dance-landings-text', 'Ways to join: text', 1], ['dance-programme', 'Programme: message', 1], ['dance-tickets-heading', 'Tickets: heading', 0], ['dance-tickets-text', 'Tickets: text', 1], ['dance-ticket-button', 'Tickets: button wording', 0], ['dance-gallery-heading', 'Photos: heading', 0], ['dance-contact-heading', 'Contact: heading', 0], ['dance-contact-text', 'Contact: text', 1]] },
-  { k: 'contact', name: 'Contact', hero: 'gigs-hero', f: [['contact-title', 'Page title', 0], ['contact-intro-text', 'Intro text', 1], ['contact-hello-heading', 'General form: heading', 0], ['book-form-heading', 'Booking form: heading', 0], ['book-intro-text', 'Booking form: intro text', 1], ['book-side-heading', 'Booking form: side heading', 0]] }
+  { k: 'contact', name: 'Contact', hero: 'gigs-hero', f: [['contact-title', 'Page title', 0], ['contact-intro-text', 'Intro text', 1], ['book-form-heading', 'Booking form: heading', 0], ['book-intro-text', 'Booking form: intro text', 1], ['book-side-heading', 'Booking form: side heading', 0]] }
 ];
 const heroOf = pd => (S.data.heroes || {})[pd.k] || pd.hero || S.data.dance.photo;
 const txt = k => ((S.data.text || {})[k] || {}).en || '';
@@ -269,6 +269,7 @@ function musicDlg(i) {
   <label class="full">Spotify link<input type="url" name="spotify" value="${esc(m.spotify)}" placeholder="https://open.spotify.com/…"></label>
   <label class="full">YouTube link<input type="url" name="youtube" value="${esc(m.youtube)}" placeholder="https://"></label>
   <label class="full">Bandcamp link<input type="url" name="bandcamp" value="${esc(m.bandcamp)}" placeholder="https://"></label>
+  <label>Type<select name="type">${[['album', 'Album or EP'], ['single', 'Single'], ['other', 'Other (show, live, collaboration…)']].map(([k, l]) => `<option value="${k}" ${(m.type || 'album') === k ? 'selected' : ''}>${l}</option>`).join('')}</select><span class="hint">Groups releases on the Music page.</span></label>
   <label class="full">Main link: the one we show first<select name="main"><option value="">Automatic (Spotify, then YouTube, then Bandcamp)</option>${[['spotify', 'Spotify'], ['youtube', 'YouTube'], ['bandcamp', 'Bandcamp'], ['x0', 'The first of the More links below']].map(([k, l]) => `<option value="${k}" ${m.main === k ? 'selected' : ''}>${l}</option>`).join('')}</select><span class="hint">Used on the Home cards and as the first button on the Music page.</span></label>
   <label class="full">More links, one per line: Name | link<textarea name="links" rows="3" placeholder="Summer (Bandcamp) | https://…">${esc((m.links || []).map(l => l.label + ' | ' + l.url).join('\n'))}</textarea><span class="hint">For an album with several parts, or a single on another service.</span></label>
   <label class="full">Tracks, one per line: Title | length<textarea name="tracks" rows="5" placeholder="Aguamarina | 8:52">${esc((m.tracks || []).map(x => x.title + ' | ' + (x.duration || '')).join('\n'))}</textarea><span class="hint">Shown as a tracklist on the Music page.</span></label>
@@ -287,6 +288,7 @@ function musicDlg(i) {
     const lines = k => f.get(k).split('\n').map(l => l.trim()).filter(Boolean).map(l => { const i = l.lastIndexOf('|'); return i < 0 ? { a: l, b: '' } : { a: l.slice(0, i).trim(), b: l.slice(i + 1).trim() }; });
     const ls = lines('links').map(x => ({ label: x.a, url: x.b })).filter(x => /^https?:\/\//.test(x.url)); if (ls.length) o.links = ls; else delete o.links;
     const ts = lines('tracks').map(x => ({ title: x.a, duration: x.b })); if (ts.length) o.tracks = ts; else delete o.tracks;
+    o.type = f.get('type') || 'album';
     if (f.get('main')) o.main = f.get('main'); else delete o.main;
     const cr = f.get('credits').trim(); if (cr) o.credits = cr; else delete o.credits;
     o.draft = f.get('draft') ? true : undefined; if (!o.draft) delete o.draft;
@@ -325,6 +327,7 @@ function gigDlg(i) {
   <label class="full">Ticket link<input type="url" name="ticket" value="${esc(g.ticket_link)}" placeholder="https://"></label>
   <label class="full">Videos, one per line: YouTube link | title<textarea name="vids" rows="3" placeholder="https://youtu.be/… | Our first night">${esc(vids)}</textarea></label>
   ${photoPicker('gp', 'Poster (optional)', g.poster ? src('img/photos/' + g.poster + '.webp') : '')}
+  <label class="full">Show on the planet timeline<select name="timeline">${[['', 'Automatic: only when it has a story and photos'], ['show', 'Always show'], ['hide', 'Never show']].map(([k, l]) => `<option value="${k}" ${(g.timeline || '') === k ? 'selected' : ''}>${l}</option>`).join('')}</select><span class="hint">The timeline on the Gigs page is the long scroll of past gigs.</span></label>
   <label class="chk full"><input type="checkbox" name="draft" ${g.draft ? 'checked' : ''}> Keep hidden from the site for now (draft)</label></div>
   <p class="hint">Photos for this gig are added in the Gallery section.</p>
   <div class="actions">${i !== '' ? '<button class="btn danger" type="button" data-act="delGig" data-i="' + i + '">Remove gig</button>' : ''}<span class="sp"></span><button class="btn ghost" type="button" data-act="close">Cancel</button><button class="btn" type="submit">Save</button></div></form>`);
@@ -343,6 +346,7 @@ function gigDlg(i) {
     o.sort = o.status === 'upcoming' ? 0 : (parseInt(o.year, 10) || 2000) + (d ? (new Date(d) - new Date(d.slice(0, 4) + '-01-01')) / 864e5 / 400 : .5);
     o.videos = f.get('vids').split('\n').map(l => l.trim()).filter(Boolean).map(l => { const [u, ...t] = l.split('|'); return { id: ytId(u), title: t.join('|').trim() }; }).filter(v => v.id);
     if (!o.videos.length) delete o.videos;
+    { const tl = f.get('timeline'); if (tl) o.timeline = tl; else delete o.timeline; }
     o.draft = f.get('draft') ? true : undefined; if (!o.draft) delete o.draft;
     if (before !== JSON.stringify([o.title, o.description_en])) o.todo = 'tidy';
     if (blob) { const p = slug(o.title) + '-poster-' + stamp(); stage('img/photos/' + p + '.webp', blob); o.poster = p; }

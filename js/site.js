@@ -9,22 +9,22 @@ try { lang = localStorage.getItem('cb-lang') || ''; } catch (e) {}
 if (!['en', 'es', 'fr'].includes(lang)) { const nl = (navigator.language || 'en').slice(0, 2).toLowerCase(); lang = ['es', 'fr'].includes(nl) ? nl : 'en'; }
 
 const UI = {
-  en: { home:'Home', collective:'The Collective', music:'Our Music', gigs:'Gigs', gallery:'Gallery', dance:'The Cosmic Dance', book:'Book', contact:'Contact',
-        gigsLink:'See our past and upcoming gigs', skipBook:'Skip to booking', spotifyBtn:'Listen on Spotify', sending:'Sending…', fillIn:'Please add your name, a valid email and a message.', failMsg:'Sorry, that did not go through. Please email us directly.', privacy:'Privacy', legal:'Legal notice', promo:'For promoters', pressKit:'Press kit', tracklist:'Tracklist', back:'Back to home', soon:'Built in the next round', madeWith:'Design mockup',
+  en: { home:'Home', collective:'The Collective', music:'Music', gigs:'Gigs', gallery:'Gallery', dance:'The Cosmic Dance', book:'Book', contact:'Contact',
+        gigsLink:'See our past and upcoming gigs', skipBook:'Skip to booking', allGigs:'All Gigs', type_single:'Singles', type_album:'Albums', type_other:'Other', spotifyBtn:'Listen on Spotify', sending:'Sending…', fillIn:'Please add your name, a valid email and a message.', failMsg:'Sorry, that did not go through. Please email us directly.', privacy:'Privacy', legal:'Legal notice', promo:'For promoters', pressKit:'Press kit', tracklist:'Tracklist', back:'Back to home', soon:'Built in the next round', madeWith:'Design mockup',
         video:'What is The Cosmic Boat?', soonBio:'Bio coming soon', tbc:'Venue to confirm', lineup:'Lineup', photosSoon:'More photos coming soon.',
         storySoon:'The story of this stop is coming soon.', close:'Close', follow:'Follow us on Instagram', bookUs:'Book us', watch:'Watch video',
         fName:'Your name', fEmail:'Email', fType:'Type of event', fDate:'Date', fPlace:'Where', fMsg:'Tell us more', send:'Send message',
         okMsg:'Thank you. Your message is on its way to Sandy and we will reply soon.', or:'Or email us directly',
         types:['Festival','Private party or wedding','Venue or concert','Residency or workshop','Something else'], stop:'stop', of:'of', ticket:'Get your ticket', more:'Find out more', planets:['Song','Dance','Workshops','Art','Play'], lastPh:'Photo from the last voyage', whereLbl:'Where', whenLbl:'When' },
   es: { home:'Inicio', collective:'El Colectivo', music:'Música', gigs:'Conciertos', gallery:'Galería', dance:'The Cosmic Dance', book:'Contacto', contact:'Contacto',
-        gigsLink:'Ver conciertos pasados y próximos', skipBook:'Ir a contacto', spotifyBtn:'Escúchanos en Spotify', sending:'Enviando…', fillIn:'Añade tu nombre, un correo válido y un mensaje.', failMsg:'Lo sentimos, no se envió. Escríbenos directamente por correo.', privacy:'Privacidad', legal:'Aviso legal', promo:'Para promotores', pressKit:'Dosier de prensa', tracklist:'Lista de temas', back:'Volver al inicio', soon:'Se construye en la siguiente fase', madeWith:'Maqueta de diseño',
+        gigsLink:'Ver conciertos pasados y próximos', skipBook:'Ir a contacto', allGigs:'Todos los conciertos', type_single:'Sencillos', type_album:'Álbumes', type_other:'Otros', spotifyBtn:'Escúchanos en Spotify', sending:'Enviando…', fillIn:'Añade tu nombre, un correo válido y un mensaje.', failMsg:'Lo sentimos, no se envió. Escríbenos directamente por correo.', privacy:'Privacidad', legal:'Aviso legal', promo:'Para promotores', pressKit:'Dosier de prensa', tracklist:'Lista de temas', back:'Volver al inicio', soon:'Se construye en la siguiente fase', madeWith:'Maqueta de diseño',
         video:'¿Qué es The Cosmic Boat?', soonBio:'Biografía próximamente', tbc:'Lugar por confirmar', lineup:'Músicos', photosSoon:'Más fotos próximamente.',
         storySoon:'La historia de esta parada llegará pronto.', close:'Cerrar', follow:'Síguenos en Instagram', bookUs:'Contrátanos', watch:'Ver vídeo',
         fName:'Tu nombre', fEmail:'Correo', fType:'Tipo de evento', fDate:'Fecha', fPlace:'Dónde', fMsg:'Cuéntanos más', send:'Enviar mensaje',
         okMsg:'Gracias. Tu mensaje va de camino a Sandy y responderemos pronto.', or:'O escríbenos directamente',
         types:['Festival','Fiesta privada o boda','Sala o concierto','Residencia o taller','Otra cosa'], stop:'parada', of:'de', ticket:'Consigue tu entrada', more:'Descubre más', planets:['Canto','Danza','Talleres','Arte','Juego'], lastPh:'Foto del último viaje', whereLbl:'Dónde', whenLbl:'Cuándo' },
   fr: { home:'Accueil', collective:'Le Collectif', music:'Musique', gigs:'Concerts', gallery:'Galerie', dance:'The Cosmic Dance', book:'Contact', contact:'Contact',
-        gigsLink:'Voir nos concerts passés et à venir', skipBook:'Aller à la réservation', spotifyBtn:'Écouter sur Spotify', sending:'Envoi…', fillIn:'Ajoutez votre nom, un e-mail valide et un message.', failMsg:"Désolé, l'envoi a échoué. Écrivez-nous directement par e-mail.", privacy:'Confidentialité', legal:'Mentions légales', promo:'Pour les organisateurs', pressKit:'Dossier de presse', tracklist:'Liste des titres', back:"Retour à l'accueil", soon:'Construit à la prochaine étape', madeWith:'Maquette',
+        gigsLink:'Voir nos concerts passés et à venir', skipBook:'Aller à la réservation', allGigs:'Tous les concerts', type_single:'Singles', type_album:'Albums', type_other:'Autres', spotifyBtn:'Écouter sur Spotify', sending:'Envoi…', fillIn:'Ajoutez votre nom, un e-mail valide et un message.', failMsg:"Désolé, l'envoi a échoué. Écrivez-nous directement par e-mail.", privacy:'Confidentialité', legal:'Mentions légales', promo:'Pour les organisateurs', pressKit:'Dossier de presse', tracklist:'Liste des titres', back:"Retour à l'accueil", soon:'Construit à la prochaine étape', madeWith:'Maquette',
         video:"Qu'est-ce que The Cosmic Boat ?", soonBio:'Biographie à venir', tbc:'Lieu à confirmer', lineup:'Musiciens', photosSoon:'Plus de photos bientôt.',
         storySoon:"L'histoire de cette escale arrive bientôt.", close:'Fermer', follow:'Suivez-nous sur Instagram', bookUs:'Nous réserver', watch:'Voir la vidéo',
         fName:'Votre nom', fEmail:'E-mail', fType:"Type d'événement", fDate:'Date', fPlace:'Où', fMsg:'Dites-nous en plus', send:'Envoyer',
@@ -48,7 +48,7 @@ const CH = {
 };
 const ch = (v, i) => (CH[v][lang] || CH[v].en)[i];
 const PAGES = ['home','collective','music','gigs','gallery','dance','contact','privacy','legal'];
-const NAV = [['collective'], ['music'], ['gigs', ['dance']], ['gallery'], ['contact']];
+const NAV = [['collective'], ['music'], ['gigs', ['gigs', 'dance']], ['gallery'], ['contact']];
 const STUB = {};
 const WAVES = '<div class="waves" aria-hidden="true"><i></i><i></i><i></i><i></i></div>';
 const SILH = '<svg viewBox="0 0 60 60" fill="none" aria-hidden="true"><circle cx="30" cy="22" r="10" fill="#E3B75B" fill-opacity=".55"/><path d="M8 56c2-14 12-20 22-20s20 6 22 20Z" fill="#E3B75B" fill-opacity=".4"/></svg>';
@@ -201,13 +201,13 @@ function viewMusic() {
   return `${hero('music-hero', t('music-title'), '', true, ch('music', 0))}
   <section class="intro" data-chapter="${esc(ch('music', 1))}"><div class="wrap">
     <div class="rv"><p class="eyebrow">${esc(ch('music', 1))}</p><p class="lead">${esc(ps[0] || '')}</p>${ps[1] ? `<p class="muted">${esc(ps.slice(1).join(' '))}</p>` : ''}${D.settings.spotify ? `<p style="margin-top:22px"><a class="btn" href="${esc(D.settings.spotify)}" target="_blank" rel="noopener">${esc(u('spotifyBtn'))} →</a></p>` : ''}</div>
-    ${rel.map((m, i) => {
+    ${['single', 'album', 'other'].map(ty => { const grp = rel.filter(m => (m.type || 'album') === ty); return grp.length ? `<div class="rgrp"><p class="eyebrow rv">${esc(u('type_' + ty))}</p><div class="rgrid">${grp.map((m, i) => {
       const own = vids.find(v => v.title.toLowerCase() === String(m.title).trim().toLowerCase());
       const chips = relLinks(m).map((l, j) => `<a class="chip${j === 0 && relLinks(m).length > 1 ? ' main' : ''}" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join('')
         + (own && !m.youtube ? `<a class="chip" data-vid="${ytId(own.youtube_url)}" data-title="${esc(own.title)}" href="${esc(own.youtube_url)}" target="_blank" rel="noopener">${esc(u('watch'))}</a>` : '');
       return `<article class="rel"><div class="cvw rv">${coverUrl(m) ? coverImg(m, m.title) : artCover(m, i)}</div>
         <div class="rv d1"><p class="meta">${esc(m.year)} · ${esc(pick(m, 'format'))}</p><h3>${esc(m.title)}</h3><p class="d">${esc(pick(m, 'description'))}</p>${chips ? `<div class="chips">${chips}</div>` : ''}${(m.tracks || []).length ? `<details class="tl"><summary>${esc(u('tracklist'))} · ${m.tracks.length}</summary><ol>${m.tracks.map(x => `<li><span>${esc(x.title)}</span><i>${esc(x.duration || '')}</i></li>`).join('')}</ol></details>` : ''}</div></article>`;
-    }).join('')}
+    }).join('')}</div></div>` : ''; }).join('')}
   </div></section>
   <section data-chapter="${esc(ch('music', 2))}" style="padding-top:20px"><div class="wrap">
     <div class="rv"><p class="eyebrow">${esc(ch('music', 2))}</p><h2>${esc(t('music-videos-heading'))}</h2><p class="muted" style="margin-top:12px">${esc(t('music-videos-text'))}</p></div>
@@ -251,8 +251,9 @@ function gigPhotos(g) { return g.gallery ? galleryGroups().find(x => x.g === g.g
 function upcomingHtml() {
   return upcomingItems().map(c => `<article class="upc rv">${c.img ? `<a href="${esc(c.href)}" class="uimg"><img src="${esc(c.img)}" alt="${esc(c.title)}" loading="lazy" style="object-position:${c.pos}"></a>` : ''}<div class="ut"><p class="eyebrow">${esc(c.date)}</p><h3>${esc(c.title)}</h3><p class="where">${esc(c.where)}</p><p>${esc(c.long || c.desc || '')}</p>${c.href === '/dance' ? `<div class="chips"><a class="btn" href="/dance">${esc(u('more'))} →</a>${c.ticket ? `<a class="btn ghost" href="${esc(c.ticket)}" target="_blank" rel="noopener">${esc(u('ticket'))}</a>` : ''}</div>` : ''}</div></article>`).join('');
 }
+const onTimeline = g => g.timeline === 'show' || (g.timeline !== 'hide' && !!pick(g, 'description') && !!gigPhotos(g));
 function viewGigs() {
-  const past = [...D.gigs].filter(g => g.status !== 'upcoming').sort((a, b) => a.sort - b.sort);
+  const past = [...D.gigs].filter(g => g.status !== 'upcoming' && onTimeline(g)).sort((a, b) => a.sort - b.sort);
   voy = { past };
   const stops = past.map((g, i) => {
     const pal = PAL[i % PAL.length], ph = gigPhotos(g), a = ph && (ph.rs.find(r => r.top_pick === 'yes') || ph.rs[0]);
@@ -315,7 +316,6 @@ function viewContact() {
   <section class="intro" data-chapter="${esc(ch('contact', 1))}"><div class="wrap">
     <div class="rv"><p class="eyebrow">${esc(ch('contact', 1))}</p><p class="lead" style="margin-bottom:34px">${esc(t('contact-intro-text'))}</p></div>
     <div class="bk"><form class="bf cf rv" id="hform" data-kind="hello" novalidate>
-      <div class="full"><h3 style="font-size:1.7rem">${esc(t('contact-hello-heading'))}</h3></div>
       ${fld('h1', 'name', u('fName'), 'autocomplete="name"')}${fld('h2', 'email', u('fEmail'), 'type="email" autocomplete="email"')}
       <div class="full"><label for="h3">${esc(u('fMsg'))}</label><textarea id="h3" name="msg"></textarea></div>
       <input name="botcheck" type="checkbox" tabindex="-1" autocomplete="off" style="display:none"><div class="full"><button class="btn" type="submit">${esc(u('send'))} →</button></div>
@@ -324,7 +324,7 @@ function viewContact() {
       ${email ? `<div class="row"><small>${esc(u('or'))}</small><a class="link" href="mailto:${esc(email)}">${esc(email)}</a></div>` : ''}
       ${ig ? `<div class="row"><small>Instagram</small><a class="link" href="https://instagram.com/${encodeURIComponent(ig)}" target="_blank" rel="noopener">@${esc(ig)}</a></div>` : ''}
     </aside></div></div></section>
-  <section class="intro" id="book" data-chapter="${esc(ch('contact', 3))}" style="padding-top:20px"><div class="wrap">
+  <section class="intro" id="book" data-chapter="${esc(ch('contact', 3))}" style="padding-top:20px"><div class="wrap"><div class="boxed">
     <div class="rv"><p class="eyebrow">${esc(ch('contact', 3))}</p><h2 style="margin-bottom:14px">${esc(t('book-form-heading'))}</h2><p class="lead" style="margin-bottom:34px">${esc(t('book-intro-text'))}</p></div>
     ${promoBlock()}
     <div class="bk"><form class="bf cf rv" id="bform" data-kind="book" novalidate>
@@ -337,7 +337,7 @@ function viewContact() {
       <div class="full ok" role="status">${esc(u('okMsg'))}</div></form>
     <aside class="side rv d1"><h3>${esc(t('book-side-heading'))}</h3>
       <div class="chips">${['Spain','France','Morocco','Greece','Italy','Taiwan','Monaco'].map(c => `<span class="chip">${c}</span>`).join('')}</div>
-    </aside></div></div></section>`;
+    </aside></div></div></div></section>`;
 }
 const ticketUrl = () => D.settings.cosmic_dance_booking_url || D.dance.booking_link || '/dance';
 const isDanceGig = g => /cosmic dance/i.test(g.title || '');
@@ -410,7 +410,7 @@ function footer() {
 }
 function nav() {
   const a = (p, sub) => `<a href="/${p}" class="${p === view || (sub && sub.includes(view)) ? 'on' : ''}">${esc(u(p))}</a>`;
-  $('#links').innerHTML = NAV.map(([p, sub]) => sub ? `<li class="has-sub">${a(p, sub)}<ul class="sub">${sub.map(x => `<li>${a(x)}</li>`).join('')}</ul></li>` : `<li>${a(p)}</li>`).join('');
+  $('#links').innerHTML = NAV.map(([p, sub]) => sub ? `<li class="has-sub">${a(p, sub)}<ul class="sub">${sub.map(x => `<li>${x === p ? `<a href="/${x}" class="${view === x ? 'on' : ''}">${esc(u('allGigs'))}</a>` : a(x)}</li>`).join('')}</ul></li>` : `<li>${a(p)}</li>`).join('');
   $$('#lang button').forEach(b => b.setAttribute('aria-pressed', b.dataset.l === lang));
   document.documentElement.lang = lang;
 }

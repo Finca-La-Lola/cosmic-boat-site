@@ -138,8 +138,7 @@
    "instagram": "aube_et_coeur",
    "website": null,
    "featured": null,
-   "bio_fr": "Jongleur et, selon ses propres mots, pas musicien du tout, Aube et Coeur a découvert la percussion avec son bâton du diable après avoir rencontré Sandy. Elle l'a initié au monde des jams, puis l'a invité à bord de The Cosmic Boat pour jouer des percussions et même dire un slam : un parcours improbable et créatif, à la fois musical et intérieur.",
-   "todo": "tidy"
+   "bio_fr": "Jongleur et, selon ses propres mots, pas musicien du tout, Aube et Coeur a découvert la percussion avec son bâton du diable après avoir rencontré Sandy. Elle l'a initié au monde des jams, puis l'a invité à bord de The Cosmic Boat pour jouer des percussions et même dire un slam : un parcours improbable et créatif, à la fois musical et intérieur."
   },
   {
    "order": 10,
@@ -240,13 +239,16 @@
    "active": null,
    "name": "Cristian Delgado",
    "role_en": "Violin",
-   "bio_en": "Cristian ofrece acompañamiento musical para bodas, pedidas de mano, ceremonias, cócteles y eventos privados en Málaga",
+   "bio_en": "Cristian is a violinist based in Málaga who brings live music to weddings, proposals, ceremonies, cocktail hours and private events. His violin adds warmth and a touch of magic to the moments that matter most.",
    "country": "Spain",
    "photo": "member-cristian-delgado-mxow02w2",
    "instagram": "cristiandelgadoviolinist",
    "website": null,
    "featured": null,
-   "todo": "tidy"
+   "bio_es": "Cristian es violinista en Málaga y ofrece acompañamiento musical para bodas, pedidas de mano, ceremonias, cócteles y eventos privados. Su violín aporta calidez y un toque de magia a los momentos que más importan.",
+   "bio_fr": "Cristian est violoniste à Málaga. Il met en musique mariages, demandes en mariage, cérémonies, cocktails et événements privés, et son violon apporte chaleur et une touche de magie aux moments qui comptent.",
+   "role_es": "Violín",
+   "role_fr": "Violon"
   }
  ],
  "music": [
@@ -264,7 +266,8 @@
    "bandcamp": "https://thecosmicboat.bandcamp.com/album/the-cosmic-boat-corasol",
    "featured": null,
    "format_fr": "Album de fusion trip-hop",
-   "description_fr": "Notre premier album, né d'un financement participatif et façonné par 22 artistes du monde entier."
+   "description_fr": "Notre premier album, né d'un financement participatif et façonné par 22 artistes du monde entier.",
+   "type": "album"
   },
   {
    "order": 2,
@@ -290,7 +293,8 @@
      "label": "Summer (Bandcamp)",
      "url": "https://thecosmicboat.bandcamp.com/album/heart-has-its-seasons-summer"
     }
-   ]
+   ],
+   "type": "album"
   },
   {
    "order": 3,
@@ -320,7 +324,8 @@
      "label": "Español (Bandcamp)",
      "url": "https://thecosmicboat.bandcamp.com/track/los-abismos-cosmicos"
     }
-   ]
+   ],
+   "type": "other"
   },
   {
    "order": 4,
@@ -336,7 +341,8 @@
    "bandcamp": "https://thecosmicboat.bandcamp.com/album/caohagan-island",
    "featured": null,
    "format_fr": "Album solidaire de musiques du monde",
-   "description_fr": "Réalisé avec 15 artistes pour financer des fournitures scolaires et des ressources médicales pour une petite communauté insulaire des Philippines."
+   "description_fr": "Réalisé avec 15 artistes pour financer des fournitures scolaires et des ressources médicales pour une petite communauté insulaire des Philippines.",
+   "type": "album"
   },
   {
    "order": 5,
@@ -352,7 +358,8 @@
    "bandcamp": "https://thecosmicboat.bandcamp.com/album/resonance-april-8th-2020-graines-de-r-ves",
    "featured": null,
    "format_fr": "Voyage sonore ambient",
-   "description_fr": "Un voyage sonore mêlant improvisation, relaxation musicale et poésie inspirée des éléments de la nature."
+   "description_fr": "Un voyage sonore mêlant improvisation, relaxation musicale et poésie inspirée des éléments de la nature.",
+   "type": "album"
   },
   {
    "title": "Isla Baja Tenerife",
@@ -392,7 +399,8 @@
    "cover": null,
    "spotify": null,
    "youtube": null,
-   "featured": null
+   "featured": null,
+   "type": "album"
   },
   {
    "title": "Resonance \"Gemstones\"",
@@ -437,7 +445,8 @@
    "cover": null,
    "spotify": null,
    "youtube": null,
-   "featured": null
+   "featured": null,
+   "type": "album"
   },
   {
    "title": "Life Festribal MMXXV",
@@ -486,7 +495,8 @@
    "cover": null,
    "spotify": null,
    "youtube": null,
-   "featured": null
+   "featured": null,
+   "type": "album"
   },
   {
    "title": "Resonance, March 28th 2025",
@@ -535,7 +545,8 @@
    "cover": null,
    "spotify": null,
    "youtube": null,
-   "featured": null
+   "featured": null,
+   "type": "album"
   },
   {
    "title": "La Polivalente (Live)",
@@ -600,7 +611,8 @@
    "cover": null,
    "spotify": null,
    "youtube": null,
-   "featured": null
+   "featured": null,
+   "type": "album"
   }
  ],
  "videos": [
@@ -697,7 +709,7 @@
   }
  ],
  "settings": {
-  "booking_email": "the.cosmic.boat@gmail.com",
+  "booking_email": "hello@thecosmicboat.com",
   "instagram": "thecosmicboat.art",
   "phone": null,
   "tagline_en": null,
@@ -1002,14 +1014,14 @@
    "fr": "Prenez contact"
   },
   "contact-intro-text": {
-   "en": "A question, an idea, or just a hello: we love hearing from you. And if you would like us to play, there is a booking form just below.",
-   "es": "Una pregunta, una idea o simplemente un saludo: nos encanta saber de ti. Y si quieres que toquemos, justo debajo hay un formulario de contratación.",
-   "fr": "Une question, une idée ou simplement un bonjour : nous aimons vous lire. Et si vous voulez que nous jouions, un formulaire de réservation vous attend juste en dessous."
+   "en": "Whether it's a question, an idea or simply a hello, we would love to hear from you. And if you would like us to play, there is a space for that just below.",
+   "es": "Ya sea una pregunta, una idea o simplemente un saludo, nos encantará leerte. Y si quieres que toquemos, justo debajo tienes un espacio para ello.",
+   "fr": "Une question, une idée ou simplement un bonjour : nous serons heureux de vous lire. Et si vous souhaitez que nous jouions, il y a une place pour cela juste en dessous."
   },
   "contact-hello-heading": {
-   "en": "Questions, ideas or just a hello",
-   "es": "Preguntas, ideas o solo un saludo",
-   "fr": "Questions, idées ou simple bonjour"
+   "en": "Drop us a line",
+   "es": "Escríbenos unas líneas",
+   "fr": "Écrivez-nous un mot"
   }
  },
  "gallery": [
