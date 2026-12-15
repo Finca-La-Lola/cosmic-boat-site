@@ -134,10 +134,44 @@ async function handle(request, env) {
   }
 }
 
+const SITE = 'https://www.thecosmicboat.com';
+const PAGES = { '': 'home', collective: 'collective', music: 'music', gigs: 'gigs', gallery: 'gallery', dance: 'dance', book: 'book', privacy: 'privacy', legal: 'legal' };
+const TITLE = { home: 'The Cosmic Boat · Music, dance and voyages from Málaga', collective: 'The Collective', music: 'Our Music', gigs: 'Gigs', gallery: 'Gallery', dance: 'The Cosmic Dance', book: 'Book The Cosmic Boat', privacy: 'Privacy', legal: 'Legal notice' };
+const DESC_KEY = { home: 'home-tag', collective: 'collective-intro-text', music: 'music-intro-text', gigs: 'gigs-intro-text', gallery: 'gallery-intro-text', dance: 'dance-tag', book: 'book-intro-text' };
+const clip = (s, n) => { s = String(s || '').replace(/\s+/g, ' ').trim(); return s.length > n ? s.slice(0, n - 1).replace(/\s+\S*$/, '') + '…' : s; };
+const attr = s => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+
+async function page(request, env, name, path) {
+  const url = new URL(request.url);
+  const shell = await env.ASSETS.fetch(new Request(new URL('/', url)));
+  let D = null;
+  try { const r = await env.ASSETS.fetch(new Request(new URL('/data/data.json', url))); if (r.ok) D = await r.json(); } catch (e) {}
+  const T = k => (D && D.text && D.text[k] && D.text[k].en) || '';
+  const title = name === 'home' ? TITLE.home : (TITLE[name] + ' · The Cosmic Boat');
+  const desc = clip(T(DESC_KEY[name]) || T('home-tag') || 'An international, nomadic music collective based in Málaga.', 175);
+  const canon = SITE + (path === '/' ? '/' : path);
+  const ld = [];
+  if (name === 'home') ld.push({ '@context': 'https://schema.org', '@type': 'MusicGroup', name: 'The Cosmic Boat', url: SITE + '/', description: desc, foundingDate: '2017', foundingLocation: 'Málaga, Spain', image: SITE + '/img/og.jpg', sameAs: D && D.settings && D.settings.instagram ? ['https://instagram.com/' + D.settings.instagram] : [] });
+  if (name === 'gigs' && D) (D.gigs || []).filter(g => g.status === 'upcoming' && g.date && !g.draft).forEach(g => ld.push({ '@context': 'https://schema.org', '@type': 'MusicEvent', name: g.title, startDate: g.date, location: { '@type': 'Place', name: g.venue || g.place || 'TBC', address: g.place || '' }, performer: { '@type': 'MusicGroup', name: 'The Cosmic Boat' }, eventStatus: 'https://schema.org/EventScheduled' }));
+  const head = `<meta name="description" content="${attr(desc)}"><link rel="canonical" href="${attr(canon)}">`
+    + `<meta property="og:type" content="website"><meta property="og:site_name" content="The Cosmic Boat"><meta property="og:title" content="${attr(title)}"><meta property="og:description" content="${attr(desc)}"><meta property="og:url" content="${attr(canon)}"><meta property="og:image" content="${SITE}/img/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">`
+    + `<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${attr(title)}"><meta name="twitter:description" content="${attr(desc)}"><meta name="twitter:image" content="${SITE}/img/og.jpg">`
+    + ld.map(o => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, '\\u003c')}</script>`).join('');
+  const out = new HTMLRewriter()
+    .on('title', { element(e) { e.setInnerContent(title); } })
+    .on('meta[name="description"], meta[name="claude:search"]', { element(e) { e.remove(); } })
+    .on('head', { element(e) { e.append(head, { html: true }); } })
+    .transform(shell);
+  const h = new Headers(out.headers); h.set('Cache-Control', 'public, max-age=300'); h.delete('etag');
+  return new Response(out.body, { status: 200, headers: h });
+}
+
 export default {
   async fetch(request, env) {
-    const p = new URL(request.url).pathname;
+    const url = new URL(request.url), p = url.pathname;
     if (p === '/api' || p.startsWith('/api/')) return handle(request, env);
+    const key = p.replace(/^\/+|\/+$/g, '');
+    if ((request.method === 'GET' || request.method === 'HEAD') && Object.prototype.hasOwnProperty.call(PAGES, key) && env.ASSETS) return page(request, env, PAGES[key], key ? '/' + key : '/');
     return env.ASSETS ? env.ASSETS.fetch(request) : new Response('Not found', { status: 404 });
   }
 };

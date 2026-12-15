@@ -5,29 +5,30 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 let D, lang = 'en', view = 'home', vmFocus = null;
-try { lang = localStorage.getItem('cb-lang') || 'en'; } catch (e) {}
+try { lang = localStorage.getItem('cb-lang') || ''; } catch (e) {}
+if (!['en', 'es', 'fr'].includes(lang)) { const nl = (navigator.language || 'en').slice(0, 2).toLowerCase(); lang = ['es', 'fr'].includes(nl) ? nl : 'en'; }
 
 const UI = {
   en: { home:'Home', collective:'The Collective', music:'Our Music', gigs:'Gigs', gallery:'Gallery', dance:'The Cosmic Dance', book:'Book',
-        gigsLink:'See our past and upcoming gigs', skipBook:'Skip to booking', tracklist:'Tracklist', back:'Back to home', soon:'Built in the next round', madeWith:'Design mockup',
+        gigsLink:'See our past and upcoming gigs', skipBook:'Skip to booking', spotifyBtn:'Listen on Spotify', sending:'Sending…', fillIn:'Please add your name, a valid email and a message.', failMsg:'Sorry, that did not go through. Please email us directly.', privacy:'Privacy', legal:'Legal notice', promo:'For promoters', pressKit:'Press kit', tracklist:'Tracklist', back:'Back to home', soon:'Built in the next round', madeWith:'Design mockup',
         video:'What is The Cosmic Boat?', soonBio:'Bio coming soon', tbc:'Venue to confirm', lineup:'Lineup', photosSoon:'More photos coming soon.',
         storySoon:'The story of this stop is coming soon.', close:'Close', follow:'Follow us on Instagram', bookUs:'Book us', watch:'Watch video',
         fName:'Your name', fEmail:'Email', fType:'Type of event', fDate:'Date', fPlace:'Where', fMsg:'Tell us more', send:'Send message',
-        okMsg:'Thank you. This is a mockup, so nothing was sent. On the live site this goes straight to Sandy.', or:'Or email us directly',
+        okMsg:'Thank you. Your message is on its way to Sandy and we will reply soon.', or:'Or email us directly',
         types:['Festival','Private party or wedding','Venue or concert','Residency or workshop','Something else'], stop:'stop', of:'of', ticket:'Get your ticket', more:'Find out more', planets:['Song','Dance','Workshops','Art','Play'], lastPh:'Photo from the last voyage', whereLbl:'Where', whenLbl:'When' },
   es: { home:'Inicio', collective:'El Colectivo', music:'Música', gigs:'Conciertos', gallery:'Galería', dance:'The Cosmic Dance', book:'Contacto',
-        gigsLink:'Ver conciertos pasados y próximos', skipBook:'Ir a contacto', tracklist:'Lista de temas', back:'Volver al inicio', soon:'Se construye en la siguiente fase', madeWith:'Maqueta de diseño',
+        gigsLink:'Ver conciertos pasados y próximos', skipBook:'Ir a contacto', spotifyBtn:'Escúchanos en Spotify', sending:'Enviando…', fillIn:'Añade tu nombre, un correo válido y un mensaje.', failMsg:'Lo sentimos, no se envió. Escríbenos directamente por correo.', privacy:'Privacidad', legal:'Aviso legal', promo:'Para promotores', pressKit:'Dosier de prensa', tracklist:'Lista de temas', back:'Volver al inicio', soon:'Se construye en la siguiente fase', madeWith:'Maqueta de diseño',
         video:'¿Qué es The Cosmic Boat?', soonBio:'Biografía próximamente', tbc:'Lugar por confirmar', lineup:'Músicos', photosSoon:'Más fotos próximamente.',
         storySoon:'La historia de esta parada llegará pronto.', close:'Cerrar', follow:'Síguenos en Instagram', bookUs:'Contrátanos', watch:'Ver vídeo',
         fName:'Tu nombre', fEmail:'Correo', fType:'Tipo de evento', fDate:'Fecha', fPlace:'Dónde', fMsg:'Cuéntanos más', send:'Enviar mensaje',
-        okMsg:'Gracias. Esto es una maqueta, así que no se envió nada. En la web final llegará directo a Sandy.', or:'O escríbenos directamente',
+        okMsg:'Gracias. Tu mensaje va de camino a Sandy y responderemos pronto.', or:'O escríbenos directamente',
         types:['Festival','Fiesta privada o boda','Sala o concierto','Residencia o taller','Otra cosa'], stop:'parada', of:'de', ticket:'Consigue tu entrada', more:'Descubre más', planets:['Canto','Danza','Talleres','Arte','Juego'], lastPh:'Foto del último viaje', whereLbl:'Dónde', whenLbl:'Cuándo' },
   fr: { home:'Accueil', collective:'Le Collectif', music:'Musique', gigs:'Concerts', gallery:'Galerie', dance:'The Cosmic Dance', book:'Contact',
-        gigsLink:'Voir nos concerts passés et à venir', skipBook:'Aller à la réservation', tracklist:'Liste des titres', back:"Retour à l'accueil", soon:'Construit à la prochaine étape', madeWith:'Maquette',
+        gigsLink:'Voir nos concerts passés et à venir', skipBook:'Aller à la réservation', spotifyBtn:'Écouter sur Spotify', sending:'Envoi…', fillIn:'Ajoutez votre nom, un e-mail valide et un message.', failMsg:"Désolé, l'envoi a échoué. Écrivez-nous directement par e-mail.", privacy:'Confidentialité', legal:'Mentions légales', promo:'Pour les organisateurs', pressKit:'Dossier de presse', tracklist:'Liste des titres', back:"Retour à l'accueil", soon:'Construit à la prochaine étape', madeWith:'Maquette',
         video:"Qu'est-ce que The Cosmic Boat ?", soonBio:'Biographie à venir', tbc:'Lieu à confirmer', lineup:'Musiciens', photosSoon:'Plus de photos bientôt.',
         storySoon:"L'histoire de cette escale arrive bientôt.", close:'Fermer', follow:'Suivez-nous sur Instagram', bookUs:'Nous réserver', watch:'Voir la vidéo',
         fName:'Votre nom', fEmail:'E-mail', fType:"Type d'événement", fDate:'Date', fPlace:'Où', fMsg:'Dites-nous en plus', send:'Envoyer',
-        okMsg:"Merci. C'est une maquette, rien n'a été envoyé. Sur le site final, le message arrive directement chez Sandy.", or:'Ou écrivez-nous directement',
+        okMsg:"Merci. Votre message part chez Sandy et nous répondrons bientôt.", or:'Ou écrivez-nous directement',
         types:['Festival','Fête privée ou mariage','Salle ou concert','Résidence ou atelier','Autre chose'], stop:'escale', of:'sur', ticket:'Prenez votre billet', more:'En savoir plus', planets:['Chant','Danse','Ateliers','Art','Jeu'], lastPh:'Photo du dernier voyage', whereLbl:'Où', whenLbl:'Quand' }
 };
 const u = k => UI[lang][k] ?? UI.en[k];
@@ -37,7 +38,7 @@ const paras = s => String(s || '').split(/\n+/).filter(Boolean).map(p => `<p>${e
 const roleFmt = s => esc(String(s || '').split('|').map(x => x.trim()).filter(Boolean).join(' · '));
 const img = (p, alt = '') => `<img src="img/${p}.webp" alt="${esc(alt)}" loading="lazy" decoding="async">`;
 const CH = {
-  home:       { en:['Home','About us','The Collective','Our Music','Upcoming Voyages','Book us','Gallery','Videos'], es:['Inicio','Sobre nosotros','El Colectivo','Nuestra música','Próximos viajes','Contrátanos','Galería','Vídeos'], fr:['Accueil','À propos','Le Collectif','Notre musique','Prochains voyages','Nous réserver','Galerie','Vidéos'] },
+  home:       { en:['Home','About us','The Collective','Our Music','Upcoming Gigs','Book us','Gallery','Videos'], es:['Inicio','Sobre nosotros','El Colectivo','Nuestra música','Próximos conciertos','Contrátanos','Galería','Vídeos'], fr:['Accueil','À propos','Le Collectif','Notre musique','Concerts à venir','Nous réserver','Galerie','Vidéos'] },
   collective: { en:['The Collective','Who we are','The crew','Book us'], es:['El Colectivo','Quiénes somos','La tripulación','Contrátanos'], fr:['Le Collectif','Qui nous sommes',"L'équipage",'Nous réserver'] },
   music:      { en:['Our Music','Releases','Videos','Book us'], es:['Música','Lanzamientos','Vídeos','Contrátanos'], fr:['Musique','Sorties','Vidéos','Nous réserver'] },
   gigs:       { en:['Gigs','Upcoming gigs','Past gigs','Book us'], es:['Conciertos','Próximos conciertos','Conciertos pasados','Contrátanos'], fr:['Concerts','Concerts à venir','Concerts passés','Nous réserver'] },
@@ -46,7 +47,7 @@ const CH = {
   dance:      { en:['The Cosmic Dance','About the day','What to expect','The last voyage','Location'], es:['The Cosmic Dance','Sobre el día','Qué esperar','El último viaje','Ubicación'], fr:['The Cosmic Dance','À propos du jour','À quoi s’attendre','Le dernier voyage','Lieu'] }
 };
 const ch = (v, i) => (CH[v][lang] || CH[v].en)[i];
-const PAGES = ['home','collective','music','gigs','gallery','dance','book'];
+const PAGES = ['home','collective','music','gigs','gallery','dance','book','privacy','legal'];
 const NAV = [['collective'], ['music'], ['gigs', ['dance']], ['gallery'], ['book']];
 const STUB = {};
 const WAVES = '<div class="waves" aria-hidden="true"><i></i><i></i><i></i><i></i></div>';
@@ -61,7 +62,7 @@ function vfacade(id, title, i = 0, date = '') {
 }
 function openVid(id, title) {
   const m = $('#vm'); vmFocus = document.activeElement;
-  $('.vbox', m).innerHTML = `<iframe src="https://www.youtube.com/embed/${id}?autoplay=1&rel=0&playsinline=1" title="${esc(title || 'Video')}" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+  $('.vbox', m).innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&playsinline=1" title="${esc(title || 'Video')}" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
   $('.vlink', m).href = `https://www.youtube.com/watch?v=${id}`;
   m.classList.add('open'); document.documentElement.style.overflow = 'hidden'; $('.xbtn', m).focus();
 }
@@ -86,19 +87,26 @@ function booking(chapter) {
     <div class="bg" data-par=".08" style="background-image:url('img/photos/gigs-hero.webp')"></div>
     <div class="wrap in"><div class="rv">
       <h2>${esc(t('home-book-heading'))}</h2><p>${esc(t('home-book-text'))}</p>
-      <a class="btn" href="#book">${esc(t('home-book-button'))} →</a>
+      <a class="btn" href="/book">${esc(t('home-book-button'))} →</a>
       ${email ? `<span class="email">${esc(email)}</span>` : ''}
-      <p class="sub"><a class="link" href="#gigs">${esc(u('gigsLink'))} →</a></p>
+      <p class="sub"><a class="link" href="/gigs">${esc(u('gigsLink'))} →</a></p>
     </div></div>${WAVES}</section>`;
 }
 
 /* ---------- home ---------- */
 const coverUrl = m => m.cover ? `img/music/${m.cover}.webp` : (m.cover_url || '');
 const coverImg = (m, alt = '') => { const c = coverUrl(m); return c ? `<img src="${esc(c)}" alt="${esc(alt)}" loading="lazy" decoding="async"${m.cover ? '' : ' referrerpolicy="no-referrer"'}>` : ''; };
+const relLinks = m => {
+  const all = [['spotify', 'Spotify'], ['youtube', 'YouTube'], ['bandcamp', 'Bandcamp']].filter(([k]) => m[k]).map(([k, n]) => ({ key: k, label: n, url: m[k] }))
+    .concat((m.links || []).filter(l => l.url).map((l, i) => ({ key: 'x' + i, label: l.label || 'Listen', url: l.url })));
+  const i = all.findIndex(l => l.key === m.main); if (i > 0) all.unshift(all.splice(i, 1)[0]);
+  return all;
+};
+const mainLink = m => (relLinks(m)[0] || {}).url || (D.settings && D.settings.spotify) || '';
 function featuredMusic() {
   return D.music.filter(m => coverUrl(m)).slice(0, 3).map((m, i) => {
-    const link = m.spotify || m.youtube || m.bandcamp, ext = link ? ' target="_blank" rel="noopener"' : '';
-    return `<a class="card rv d${i}" href="${esc(link || '#music')}"${ext}><div class="cv">${coverImg(m, m.title)}</div>
+    const link = mainLink(m), ext = link ? ' target="_blank" rel="noopener"' : '';
+    return `<a class="card rv d${i}" href="${esc(link || '/music')}"${ext}><div class="cv">${coverImg(m, m.title)}</div>
       <div><p class="meta">${esc(m.year)} · ${esc(pick(m, 'format'))}</p><h3>${esc(m.title)}</h3><p>${esc(pick(m, 'description'))}</p></div></a>`;
   }).join('');
 }
@@ -121,12 +129,12 @@ function homeBlock(sec) {
   if (ty === 'collective') return `<section class="band" data-chapter="${eb}"><div class="wrap">
     <div class="photo rv"><img src="img/photos/collective-group.webp" alt="" loading="lazy" decoding="async"></div>
     <div class="txt rv"><p class="eyebrow">${eb}</p><h2>${h}</h2>
-      <p class="lead">${esc(tx)}</p><a class="btn" href="#collective">${esc(bt)} →</a></div>
+      <p class="lead">${esc(tx)}</p><a class="btn" href="/collective">${esc(bt)} →</a></div>
   </div></section>`;
   if (ty === 'music') return `<section class="music" data-chapter="${eb}"><div class="wrap">
     <div class="rv"><p class="eyebrow">${eb}</p><h2>${h}</h2><p class="lead" style="margin-top:14px">${esc(tx)}</p></div>
     <div class="cards">${featuredMusic()}</div>
-    <div class="center rv"><a class="btn ghost" href="#music">${esc(bt)} →</a></div>
+    <div class="center rv"><a class="btn ghost" href="/music">${esc(bt)} →</a></div>
   </div></section>`;
   if (ty === 'voyages') return danceTeaser(sec);
   if (ty === 'gallery') {
@@ -136,7 +144,7 @@ function homeBlock(sec) {
     return `<section class="gsum" data-chapter="${eb}"><div class="wrap">
     <div class="rv"><p class="eyebrow">${eb}</p><h2>${h}</h2>${tx ? `<p class="lead" style="margin-top:14px">${esc(tx)}</p>` : ''}</div>
     <div class="gstrip">${best.map((x, i) => phBtn('hbest', i, x.r.photo, LB.hbest[i].cap, 'rv d' + (i % 3))).join('')}</div>
-    <div class="center rv"><a class="btn ghost" href="#gallery">${esc(bt)} →</a></div></div></section>`;
+    <div class="center rv"><a class="btn ghost" href="/gallery">${esc(bt)} →</a></div></div></section>`;
   }
   if (ty === 'videos') {
     const vids = D.videos.filter(v => ytId(v.youtube_url) && v.type !== 'interview').slice(0, 3);
@@ -144,7 +152,7 @@ function homeBlock(sec) {
     return `<section class="vsum" data-chapter="${eb}"><div class="wrap">
     <div class="rv"><p class="eyebrow">${eb}</p><h2>${h}</h2>${tx ? `<p class="lead" style="margin-top:14px">${esc(tx)}</p>` : ''}</div>
     <div class="vgrid">${vids.map((v, i) => `<div class="rv d${i % 3}">${vfacade(ytId(v.youtube_url), v.title, i, v.date || '')}</div>`).join('')}</div>
-    <div class="center rv"><a class="btn ghost" href="#music">${esc(bt)} →</a></div></div></section>`;
+    <div class="center rv"><a class="btn ghost" href="/music">${esc(bt)} →</a></div></div></section>`;
   }
   return '';
 }
@@ -192,11 +200,10 @@ function viewMusic() {
   const ps = String(t('music-intro-text')).split(/\n+/).filter(Boolean);
   return `${hero('music-hero', t('music-title'), '', true, ch('music', 0))}
   <section class="intro" data-chapter="${esc(ch('music', 1))}"><div class="wrap">
-    <div class="rv"><p class="eyebrow">${esc(ch('music', 1))}</p><p class="lead">${esc(ps[0] || '')}</p>${ps[1] ? `<p class="muted">${esc(ps.slice(1).join(' '))}</p>` : ''}</div>
+    <div class="rv"><p class="eyebrow">${esc(ch('music', 1))}</p><p class="lead">${esc(ps[0] || '')}</p>${ps[1] ? `<p class="muted">${esc(ps.slice(1).join(' '))}</p>` : ''}${D.settings.spotify ? `<p style="margin-top:22px"><a class="btn" href="${esc(D.settings.spotify)}" target="_blank" rel="noopener">${esc(u('spotifyBtn'))} →</a></p>` : ''}</div>
     ${rel.map((m, i) => {
       const own = vids.find(v => v.title.toLowerCase() === String(m.title).trim().toLowerCase());
-      const chips = [['spotify','Spotify'], ['youtube','YouTube'], ['bandcamp','Bandcamp']].filter(([k]) => m[k]).map(([k, n]) => `<a class="chip" href="${esc(m[k])}" target="_blank" rel="noopener">${n}</a>`).join('')
-        + (m.links || []).filter(l => l.url).map(l => `<a class="chip" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label || 'Listen')}</a>`).join('')
+      const chips = relLinks(m).map((l, j) => `<a class="chip${j === 0 && relLinks(m).length > 1 ? ' main' : ''}" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join('')
         + (own && !m.youtube ? `<a class="chip" data-vid="${ytId(own.youtube_url)}" data-title="${esc(own.title)}" href="${esc(own.youtube_url)}" target="_blank" rel="noopener">${esc(u('watch'))}</a>` : '');
       return `<article class="rel"><div class="cvw rv">${coverUrl(m) ? coverImg(m, m.title) : artCover(m, i)}</div>
         <div class="rv d1"><p class="meta">${esc(m.year)} · ${esc(pick(m, 'format'))}</p><h3>${esc(m.title)}</h3><p class="d">${esc(pick(m, 'description'))}</p>${chips ? `<div class="chips">${chips}</div>` : ''}${(m.tracks || []).length ? `<details class="tl"><summary>${esc(u('tracklist'))} · ${m.tracks.length}</summary><ol>${m.tracks.map(x => `<li><span>${esc(x.title)}</span><i>${esc(x.duration || '')}</i></li>`).join('')}</ol></details>` : ''}</div></article>`;
@@ -213,7 +220,7 @@ function viewMusic() {
 function galleryGroups() {
   const rows = [...D.gallery].sort((a, b) => a.order - b.order), map = new Map();
   rows.forEach(r => { if (!map.has(r.group)) map.set(r.group, []); map.get(r.group).push(r); });
-  return [...map.entries()].sort((a, b) => a[0] - b[0]).map(([g, rs]) => { const gig = D.gigs.find(x => x.gallery === g); return { g, rs, place: gig ? (gig.gallery_caption || [gig.title, gig.place].filter(Boolean).join(', ')) : '', year: gig ? gig.year : '' }; });
+  return [...map.entries()].sort((a, b) => a[0] - b[0]).map(([g, rs]) => { const gig = D.gigs.find(x => x.gallery === g), gs = (D.gallery_sets || {})[g] || {}; return { g, rs, place: gig ? (gig.gallery_caption || [gig.title, gig.place].filter(Boolean).join(', ')) : (gs.title || ''), year: gig ? gig.year : (gs.year || '') }; });
 }
 const phBtn = (set, i, f, cap, x = '') => `<button class="ph-btn ${x}" data-set="${esc(set)}" data-i="${i}" aria-label="${esc(cap || 'Photo')}">${img('photos/t/' + f, cap)}</button>`;
 function viewGallery() {
@@ -242,7 +249,7 @@ const SIZE = [.85, 1, .8, 1.1, .9, 1.05, .78, .95];
 let voy = null;
 function gigPhotos(g) { return g.gallery ? galleryGroups().find(x => x.g === g.gallery) : null; }
 function upcomingHtml() {
-  return upcomingItems().map(c => `<article class="upc rv">${c.img ? `<a href="${esc(c.href)}" class="uimg"><img src="${esc(c.img)}" alt="${esc(c.title)}" loading="lazy" style="object-position:${c.pos}"></a>` : ''}<div class="ut"><p class="eyebrow">${esc(c.date)}</p><h3>${esc(c.title)}</h3><p class="where">${esc(c.where)}</p><p>${esc(c.long || c.desc || '')}</p>${c.href === '#dance' ? `<div class="chips"><a class="btn" href="#dance">${esc(u('more'))} →</a>${c.ticket ? `<a class="btn ghost" href="${esc(c.ticket)}" target="_blank" rel="noopener">${esc(u('ticket'))}</a>` : ''}</div>` : ''}</div></article>`).join('');
+  return upcomingItems().map(c => `<article class="upc rv">${c.img ? `<a href="${esc(c.href)}" class="uimg"><img src="${esc(c.img)}" alt="${esc(c.title)}" loading="lazy" style="object-position:${c.pos}"></a>` : ''}<div class="ut"><p class="eyebrow">${esc(c.date)}</p><h3>${esc(c.title)}</h3><p class="where">${esc(c.where)}</p><p>${esc(c.long || c.desc || '')}</p>${c.href === '/dance' ? `<div class="chips"><a class="btn" href="/dance">${esc(u('more'))} →</a>${c.ticket ? `<a class="btn ghost" href="${esc(c.ticket)}" target="_blank" rel="noopener">${esc(u('ticket'))}</a>` : ''}</div>` : ''}</div></article>`).join('');
 }
 function viewGigs() {
   const past = [...D.gigs].filter(g => g.status !== 'upcoming').sort((a, b) => a.sort - b.sort);
@@ -296,11 +303,17 @@ function updateVoyage() {
 }
 
 /* ---------- book ---------- */
+function promoBlock() {
+  const S = D.settings, facts = (S['promo_facts_' + lang] ?? S.promo_facts_en ?? '').split(/\n+/).filter(Boolean), bio = S['promo_bio_' + lang] ?? S.promo_bio_en ?? '';
+  if (!bio && !facts.length && !S.press_kit_url) return '';
+  return `<div class="promo rv"><h3>${esc(u('promo'))}</h3>${bio ? `<p>${esc(bio)}</p>` : ''}${facts.length ? `<ul>${facts.map(f => `<li>${esc(f)}</li>`).join('')}</ul>` : ''}${S.press_kit_url ? `<p><a class="btn ghost" href="${esc(S.press_kit_url)}" target="_blank" rel="noopener">${esc(u('pressKit'))} →</a></p>` : ''}</div>`;
+}
 function viewBook() {
   const email = D.settings.booking_email, ig = D.settings.instagram;
   return `${hero('gigs-hero', t('book-title'), '', true, ch('book', 0))}
   <section class="intro" data-chapter="${esc(ch('book', 1))}"><div class="wrap">
     <div class="rv"><p class="eyebrow">${esc(ch('book', 1))}</p><p class="lead" style="margin-bottom:34px">${esc(t('book-intro-text'))}</p></div>
+    ${promoBlock()}
     <div class="bk"><form class="bf rv" id="bform" novalidate>
       <div class="full"><h3 style="font-size:1.7rem">${esc(t('book-form-heading'))}</h3></div>
       <div><label for="f1">${esc(u('fName'))}</label><input id="f1" name="name" autocomplete="name"></div>
@@ -309,7 +322,7 @@ function viewBook() {
       <div><label for="f4">${esc(u('fDate'))}</label><input id="f4" name="date" placeholder="2027"></div>
       <div class="full"><label for="f5">${esc(u('fPlace'))}</label><input id="f5" name="where"></div>
       <div class="full"><label for="f6">${esc(u('fMsg'))}</label><textarea id="f6" name="msg"></textarea></div>
-      <div class="full"><button class="btn" type="submit">${esc(u('send'))} →</button></div>
+      <input name="botcheck" type="checkbox" tabindex="-1" autocomplete="off" style="display:none"><div class="full"><button class="btn" type="submit">${esc(u('send'))} →</button></div>
       <div class="full ok" id="bok" role="status">${esc(u('okMsg'))}</div></form>
     <aside class="side rv d1"><h3>${esc(t('book-side-heading'))}</h3>
       <div class="chips" style="margin-bottom:24px">${['Spain','France','Morocco','Greece','Italy','Taiwan','Monaco'].map(c => `<span class="chip">${c}</span>`).join('')}</div>
@@ -318,7 +331,7 @@ function viewBook() {
     </aside></div></div></section>`;
 }
 
-const ticketUrl = () => D.settings.cosmic_dance_booking_url || D.dance.booking_link || '#dance';
+const ticketUrl = () => D.settings.cosmic_dance_booking_url || D.dance.booking_link || '/dance';
 const isDanceGig = g => /cosmic dance/i.test(g.title || '');
 const upcomingItems = () => {
   const today = new Date().toISOString().slice(0, 10), dn = D.dance;
@@ -328,15 +341,15 @@ const upcomingItems = () => {
     return { date: pick(g, 'date_text') || g.date, title: g.title, where: [g.venue, g.place].filter(Boolean).join(', ') || (dance ? dn.location : ''),
       img: g.poster ? `img/photos/${g.poster}.webp` : (dance ? `img/photos/${dn.card_photo || dn.photo || 'gallery-hero'}.webp` : ''), pos: dance && !g.poster ? 'center 40%' : 'center 6%',
       desc: dance ? (desc || t('home-dance-text')) : [desc, g.lineup ? u('lineup') + ': ' + g.lineup : ''].filter(Boolean).join(' '),
-      long: dance ? (desc || t('gigs-dance-text')) : '', href: dance ? '#dance' : '#gigs', cta: u('more'), ticket: g.ticket_link || (dance ? ticketUrl() : '') };
+      long: dance ? (desc || t('gigs-dance-text')) : '', href: dance ? '/dance' : '/gigs', cta: u('more'), ticket: g.ticket_link || (dance ? ticketUrl() : '') };
   });
-  if (!gs.some(isDanceGig)) items.push({ date: pick(dn, 'dates'), title: t('home-dance-heading'), where: dn.location, img: `img/photos/${dn.card_photo || dn.photo || 'gallery-hero'}.webp`, pos: 'center 40%', desc: t('home-dance-text'), long: t('gigs-dance-text'), href: '#dance', cta: u('more'), ticket: ticketUrl() });
+  if (!gs.some(isDanceGig)) items.push({ date: pick(dn, 'dates'), title: t('home-dance-heading'), where: dn.location, img: `img/photos/${dn.card_photo || dn.photo || 'gallery-hero'}.webp`, pos: 'center 40%', desc: t('home-dance-text'), long: t('gigs-dance-text'), href: '/dance', cta: u('more'), ticket: ticketUrl() });
   return items;
 };
 function danceTeaser(sec = {}) {
   const cards = upcomingItems().map((c, i) => `<article class="vc rv d${i}"><a class="vimg" href="${esc(c.href)}" tabindex="-1" aria-hidden="true"><img src="${esc(c.img)}" alt="" loading="lazy" decoding="async" style="object-position:${c.pos}"></a>
     <div class="vt"><p class="dd">${esc(c.date)}</p><h3>${esc(c.title)}</h3><p class="where">${esc(c.where)}</p><p class="d">${esc(c.desc || '')}</p>
-    <div class="chips"><a class="btn" href="${esc(c.href)}">${esc(c.cta)} →</a>${c.ticket && c.href === '#dance' ? `<a class="btn ghost" href="${esc(c.ticket)}" target="_blank" rel="noopener">${esc(u('ticket'))}</a>` : ''}</div></div></article>`).join('');
+    <div class="chips"><a class="btn" href="${esc(c.href)}">${esc(c.cta)} →</a>${c.ticket && c.href === '/dance' ? `<a class="btn ghost" href="${esc(c.ticket)}" target="_blank" rel="noopener">${esc(u('ticket'))}</a>` : ''}</div></div></article>`).join('');
   return `<section class="voyages" data-chapter="${esc(ch('home', 4))}"><div class="wrap"><div class="rv"><p class="eyebrow">${esc(ch('home', 4))}</p><h2>${esc(stx(sec, 'heading', 'voyages'))}</h2></div><div class="vcs">${cards}</div></div></section>`;
 }
 function viewDance() {
@@ -367,14 +380,28 @@ function viewStub(p) {
   const s = STUB[p];
   return `${hero(s.img, u(p), '', true, ch(p, 0))}
   <section class="stub" data-chapter="${esc(ch(p, 1))}"><div class="wrap"><div class="box rv"><p class="eyebrow">${esc(u('soon'))}</p>
-    <p class="lead" style="margin:0 0 20px">${esc(s[lang] || s.en)}</p><a class="btn ghost" href="#home">← ${esc(u('back'))}</a></div></div></section>`;
+    <p class="lead" style="margin:0 0 20px">${esc(s[lang] || s.en)}</p><a class="btn ghost" href="/">← ${esc(u('back'))}</a></div></div></section>`;
+}
+const LEGAL = {
+  privacy: { en: ['Privacy', ['This website does not use advertising cookies and does not track you across the web.', 'If you use the booking form, we receive the name, email and message you write, only to reply to you. The form is delivered through Web3Forms. We keep your message only as long as needed to answer it.', 'Photos and videos may load from YouTube (in privacy-enhanced mode, only when you press play), Bandcamp and Spotify. Those services have their own privacy policies.', 'We may count visits with Cloudflare Web Analytics, which does not use cookies or personal profiles.', 'You can ask us to see, correct or delete your data at any time by writing to {email}.']],
+    es: ['Privacidad', ['Esta web no usa cookies publicitarias ni te sigue por internet.', 'Si usas el formulario de contacto, recibimos el nombre, el correo y el mensaje que escribes, solo para responderte. El formulario se envía mediante Web3Forms. Guardamos tu mensaje solo el tiempo necesario para contestarlo.', 'Algunas imágenes y vídeos pueden cargarse desde YouTube (en modo de privacidad mejorada, solo al pulsar reproducir), Bandcamp y Spotify. Esos servicios tienen sus propias políticas.', 'Podemos contar visitas con Cloudflare Web Analytics, que no usa cookies ni perfiles personales.', 'Puedes pedirnos ver, corregir o borrar tus datos en cualquier momento escribiendo a {email}.']],
+    fr: ['Confidentialité', ["Ce site n'utilise pas de cookies publicitaires et ne vous suit pas sur le web.", "Si vous utilisez le formulaire, nous recevons le nom, l'e-mail et le message que vous écrivez, uniquement pour vous répondre. Le formulaire passe par Web3Forms. Nous conservons votre message le temps nécessaire pour répondre.", "Des images et vidéos peuvent venir de YouTube (en mode confidentialité renforcée, seulement quand vous lancez la lecture), Bandcamp et Spotify. Ces services ont leurs propres politiques.", "Nous pouvons compter les visites avec Cloudflare Web Analytics, sans cookies ni profils personnels.", "Vous pouvez demander à voir, corriger ou supprimer vos données à tout moment en écrivant à {email}."]] },
+  legal: { en: ['Legal notice', []], es: ['Aviso legal', []], fr: ['Mentions légales', []] }
+};
+function viewLegal(kind) {
+  const S = D.settings, L = LEGAL[kind][lang] || LEGAL[kind].en, mail = S.booking_email || '';
+  let body;
+  if (kind === 'legal') body = [['Name', S.legal_name], ['ID', S.legal_id], ['Address', S.legal_address], ['Email', mail]].filter(r => r[1]).map(r => `<p><b>${esc(r[0])}:</b> ${esc(r[1])}</p>`).join('');
+  else body = L[1].map(p => `<p>${esc(p.replace('{email}', mail))}</p>`).join('');
+  return `<section class="intro" style="padding-top:140px"><div class="wrap"><div class="rv"><h1 style="font-size:clamp(2.4rem,6vw,4rem);margin-bottom:24px">${esc(L[0])}</h1>${body}</div></div></section>`;
 }
 function footer() {
   const ig = D.settings.instagram ? `<a class="link" href="https://instagram.com/${encodeURIComponent(D.settings.instagram)}" target="_blank" rel="noopener">@${esc(D.settings.instagram)}</a>` : '';
-  return `<footer><div class="wrap row"><a class="logo" href="#home">The <span>Cosmic Boat</span></a><div>${ig}</div><small>© 2026 The Cosmic Boat · Málaga</small></div></footer>`;
+  const lg = D.settings.legal_name ? `<a class="link" href="/legal">${esc(u('legal'))}</a> · <a class="link" href="/privacy">${esc(u('privacy'))}</a>` : '';
+  return `<footer><div class="wrap row"><a class="logo" href="/">The <span>Cosmic Boat</span></a><div>${ig}${ig && lg ? ' · ' : ''}${lg}</div><small>© 2026 The Cosmic Boat · Málaga</small></div></footer>`;
 }
 function nav() {
-  const a = (p, sub) => `<a href="#${p}" class="${p === view || (sub && sub.includes(view)) ? 'on' : ''}">${esc(u(p))}</a>`;
+  const a = (p, sub) => `<a href="/${p}" class="${p === view || (sub && sub.includes(view)) ? 'on' : ''}">${esc(u(p))}</a>`;
   $('#links').innerHTML = NAV.map(([p, sub]) => sub ? `<li class="has-sub">${a(p, sub)}<ul class="sub">${sub.map(x => `<li>${a(x)}</li>`).join('')}</ul></li>` : `<li>${a(p)}</li>`).join('');
   $$('#lang button').forEach(b => b.setAttribute('aria-pressed', b.dataset.l === lang));
   document.documentElement.lang = lang;
@@ -413,17 +440,31 @@ function closeGm() { $('#gm').classList.remove('open'); document.documentElement
 /* ---------- render ---------- */
 function render(keepScroll) {
   const y = scrollY; voy = null; Object.keys(LB).forEach(k => delete LB[k]);
-  const v = { home: viewHome, collective: viewCollective, music: viewMusic, gigs: viewGigs, gallery: viewGallery, book: viewBook, dance: viewDance }[view];
+  const v = { privacy: () => viewLegal('privacy'), legal: () => viewLegal('legal'), home: viewHome, collective: viewCollective, music: viewMusic, gigs: viewGigs, gallery: viewGallery, book: viewBook, dance: viewDance }[view];
   $('#app').innerHTML = (v ? v() : viewStub(view)) + footer();
   nav(); scrollTo({ top: keepScroll ? y : 0, behavior: 'instant' });
-  document.title = 'The Cosmic Boat';
-  const bf = $('#bform'); if (bf) bf.addEventListener('submit', e => { e.preventDefault(); $('#bok').classList.add('show'); });
+  document.title = view === 'home' ? 'The Cosmic Boat · Music, dance and voyages from Málaga' : (u(view) || view) + ' · The Cosmic Boat';
+  const bf = $('#bform'); if (bf) bf.addEventListener('submit', async e => {
+    e.preventDefault(); const ok = $('#bok'), btn = $('button[type=submit]', bf), f = Object.fromEntries(new FormData(bf));
+    if (!f.name || !/.+@.+/.test(f.email || '') || !f.msg) { ok.textContent = u('fillIn'); ok.classList.add('show'); return; }
+    const key = D.settings.web3forms_key, to = D.settings.booking_email;
+    if (!key) { const body = `${f.msg}\n\n${f.name} · ${f.email}\n${f.type} · ${f.date || ''} · ${f.where || ''}`; location.href = `mailto:${to || ''}?subject=${encodeURIComponent('Booking enquiry: ' + f.type)}&body=${encodeURIComponent(body)}`; return; }
+    btn.disabled = true; const old = btn.textContent; btn.textContent = u('sending');
+    try {
+      const r = await fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ access_key: key, subject: 'Booking enquiry: ' + f.type, from_name: 'The Cosmic Boat website', name: f.name, email: f.email, type: f.type, date: f.date, place: f.where, message: f.msg, botcheck: f.botcheck || '' }) });
+      const j = await r.json(); if (!j.success) throw 0; ok.textContent = u('okMsg'); bf.reset();
+    } catch (x) { ok.textContent = u('failMsg'); }
+    ok.classList.add('show'); btn.disabled = false; btn.textContent = old;
+  });
   $$('.eyebrow').forEach(e => { const h = e.parentElement && e.parentElement.querySelector('h1,h2'); if (h && h.textContent.trim().toLowerCase() === e.textContent.trim().toLowerCase()) e.remove(); });
   layoutVoyage(); prepReveal(); buildRail(); buildConstellation(); lastY = -1;
   $$('#app img').forEach(i => i.addEventListener('load', () => { buildRail(); buildConstellation(); }, { once: true }));
 }
 function route() {
-  const h = location.hash.slice(1); view = PAGES.includes(h) ? h : 'home';
+  let h = location.pathname.replace(/^\/+|\/+$/g, '');
+  const lh = location.hash.slice(1);
+  if (!h && PAGES.includes(lh) && lh !== 'home') { h = lh; history.replaceState(null, '', '/' + lh); }
+  view = PAGES.includes(h) ? h : 'home';
   $('#links').classList.remove('open'); render(false);
 }
 let io;
@@ -598,11 +639,17 @@ function boot() {
     const v = e.target.closest('[data-vid]'); if (v) { e.preventDefault(); openVid(v.dataset.vid, v.dataset.title); return; }
   });
   let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { sizeSky(); layoutVoyage(); buildRail(); buildConstellation(); lastY = -1; }, 200); });
-  addEventListener('hashchange', route);
+  addEventListener('popstate', route);
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href^="/"]'); if (!a || a.target || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+    const url = new URL(a.href, location.origin); if (url.origin !== location.origin) return;
+    const p = url.pathname.replace(/^\/+|\/+$/g, ''); if (p && !PAGES.includes(p)) return;
+    e.preventDefault(); if (url.pathname !== location.pathname) history.pushState(null, '', url.pathname); route();
+  });
   $('#lang').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; lang = b.dataset.l; try { localStorage.setItem('cb-lang', lang); } catch (x) {} render(true); });
   $('#burger').addEventListener('click', () => { const o = $('#links').classList.toggle('open'); $('#burger').setAttribute('aria-expanded', o); });
   document.addEventListener('click', e => { const k = e.target.closest('[data-skip]'); if (!k) return; const el = $(k.dataset.skip); if (el) el.scrollIntoView({ behavior: reduce ? 'instant' : 'smooth', block: 'start' }); });
-fetch('data/data.json').then(r => r.json()).then(d => { ['members', 'music', 'gigs'].forEach(k => d[k] = (d[k] || []).filter(x => !x.draft)); D = d; sizeSky(); route(); requestAnimationFrame(frame); });
+fetch('data/data.json').then(r => r.json()).then(d => { if (d.settings && d.settings.analytics_token) { const a = document.createElement('script'); a.defer = true; a.src = 'https://static.cloudflareinsights.com/beacon.min.js'; a.dataset.cfBeacon = JSON.stringify({ token: d.settings.analytics_token }); document.head.appendChild(a); } ['members', 'music', 'gigs'].forEach(k => d[k] = (d[k] || []).filter(x => !x.draft)); D = d; sizeSky(); route(); requestAnimationFrame(frame); });
 }
 boot();
 })();

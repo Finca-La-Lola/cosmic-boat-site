@@ -416,3 +416,5 @@ details.tl summary::-webkit-details-marker{display:none}
 details.tl summary::after{content:" +"}details.tl[open] summary::after{content:" −"}
 details.tl ol{margin:12px 0 0;padding:0 0 0 1.4em;color:var(--mist);font-size:.95rem}
 details.tl li{padding:4px 0}details.tl li i{font-style:normal;float:right;margin-left:16px;color:var(--mist);opacity:.75}
+
+.promo{margin:0 0 34px;padding:26px 28px;border:1px solid var(--line,rgba(243,235,221,.18));border-radius:14px;background:rgba(16,21,58,.5)}.promo h3{font-size:1.5rem;margin-bottom:10px}.promo ul{margin:12px 0 18px;padding-left:20px}.promo li{margin:4px 0}.chip.main{border-color:var(--gold);background:rgba(227,183,91,.14)}

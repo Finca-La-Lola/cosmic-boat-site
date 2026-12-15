@@ -103,3 +103,7 @@ textarea{line-height:1.55;resize:vertical}
 code{background:rgba(243,235,221,.1);padding:2px 6px;border-radius:6px;font-size:.9em}
 .bar{height:8px;border-radius:99px;background:rgba(243,235,221,.12);overflow:hidden;margin-top:12px}.bar i{display:block;height:100%;width:0;background:var(--gold);transition:width .3s}
 @media(max-width:640px){.side{flex-basis:100%;padding:16px}#nav{flex-direction:row;flex-wrap:wrap}.who{display:none}.studio{padding-bottom:10px}h1{font-size:32px}}
+
+.ttabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}.ttabs button{background:transparent;color:var(--mist);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-weight:700;font-size:13px}.ttabs button span{color:var(--coral);margin-left:4px}.ttabs button[aria-selected=true]{background:rgba(227,183,91,.16);color:var(--gold);border-color:var(--gold)}
+.set .free{display:flex;gap:10px;flex:1 1 100%;align-items:flex-end}.set .free label:first-child{flex:1}
+@media(min-width:900px){main.ov{height:100vh;overflow:hidden;display:flex;flex-direction:column;padding-bottom:24px}main.ov .ovrow{flex:1;min-height:0;flex-wrap:nowrap}main.ov .ovrow>*{min-height:0}.panel.scr{overflow:auto}}

@@ -91,7 +91,7 @@ window.addEventListener('beforeunload', e => { if (S.log.length) { e.preventDefa
 function render() {
   renderNav();
   const v = { overview: vOverview, pages: vPages, members: vMembers, music: vMusic, gigs: vGigs, gallery: vGallery, settings: vSettings }[S.tab];
-  $('#main').innerHTML = v();
+  $('#main').innerHTML = v(); $('#main').classList.toggle('ov', S.tab === 'overview');
   if (S.tab === 'gallery') wireGallery();
   if (S.tab === 'overview' && !S.activity) loadActivity();
 }
@@ -107,17 +107,25 @@ function todos() {
   d.music.filter(m => !m.cover && !m.cover_url).forEach(m => t.push([m.title, 'Needs a cover image', 'music']));
   d.music.filter(m => !m.spotify && !m.youtube && !m.bandcamp && !(m.links || []).length).forEach(m => t.push([m.title, 'Needs a listening link', 'music']));
   const groups = [...new Set(d.gallery.map(r => r.group))];
-  groups.filter(g => !d.gigs.some(x => x.gallery === g)).forEach(g => t.push(['Gallery set ' + g, 'Choose which gig this is', 'gallery']));
+  groups.filter(g => !d.gigs.some(x => x.gallery === g) && !((d.gallery_sets || {})[g] || {}).title).forEach(g => t.push(['Gallery set ' + g, 'Choose which gig this is', 'gallery']));
   d.gigs.filter(g => g.status === 'upcoming' && g.date && g.date < today()).forEach(g => t.push([g.title, 'This date has passed. Change it to a past gig', 'gigs']));
   return t;
+}
+const TT = [['members', 'Members'], ['music', 'Songs'], ['gigs', 'Gigs'], ['gallery', 'Gallery']];
+function todoPanel(td) {
+  if (!td.length) return '<div class="todo ok"><i></i><div><b>All tidy</b><small>Nothing is missing right now.</small></div></div>';
+  const n = k => td.filter(x => x[2] === k).length;
+  if (!S.ttab || !n(S.ttab)) S.ttab = (TT.find(([k]) => n(k)) || TT[0])[0];
+  return `<div class="ttabs" role="tablist">${TT.filter(([k]) => n(k)).map(([k, l]) => `<button type="button" role="tab" data-act="ttab" data-k="${k}" aria-selected="${k === S.ttab}">${l} <span>${n(k)}</span></button>`).join('')}</div>`
+    + td.filter(x => x[2] === S.ttab).map(x => `<div class="todo"><i></i><div style="flex:1;min-width:0"><b>${esc(x[0])}</b><small>${esc(x[1])}</small></div><button class="btn ghost" data-tab="${x[2]}" style="padding:6px 16px;min-height:36px">Open</button></div>`).join('');
 }
 function vOverview() {
   const d = S.data, c = counts(), photos = d.gallery.length, n = S.log.length, td = todos();
   const waiting = [...d.members, ...d.music, ...d.gigs].filter(x => x.todo === 'tidy').length + Object.values(d.text || {}).filter(x => x && x.todo).length + ((d.home && d.home.sections) || []).filter(x => x.todo).length;
   return `<div class="head"><div><h1>Good to see you${S.me ? ', ' + esc(S.me.split('@')[0].replace(/^./, c => c.toUpperCase())) : ''}</h1><p>Here is what is waiting on the boat today.</p></div></div>
   <div class="stats"><div class="stat"><b>${c.members}</b><span>Members</span></div><div class="stat"><b>${c.music}</b><span>Releases</span></div><div class="stat"><b>${c.gigs}</b><span>Gigs and voyages</span></div><div class="stat"><b>${photos}</b><span>Gallery photos</span></div></div>
-  <div class="row"><section class="panel"><h2>Needs your attention</h2>${td.length ? td.slice(0, 14).map(x => `<div class="todo"><i></i><div style="flex:1;min-width:0"><b>${esc(x[0])}</b><small>${esc(x[1])}</small></div><button class="btn ghost" data-tab="${x[2]}" style="padding:6px 16px;min-height:36px">Open</button></div>`).join('') + (td.length > 14 ? `<div class="log muted">…and ${td.length - 14} more</div>` : '') : '<div class="todo ok"><i></i><div><b>All tidy</b><small>Nothing is missing right now.</small></div></div>'}</section>
-  <section class="panel"><h2>Publish to the live site</h2>
+  <div class="row ovrow"><section class="panel scr"><h2>Needs your attention</h2>${todoPanel(td)}</section>
+  <section class="panel scr"><h2>Publish to the live site</h2>
    <p class="muted" style="margin:0 0 6px">${n ? `<b style="color:var(--cream)">${n} change${n > 1 ? 's are' : ' is'} ready.</b> Publishing updates thecosmicboat.com in about a minute.` : (S.msg || 'Nothing waiting. Make a change and it will show up here.')}</p>
    ${n ? `<ul style="margin:8px 0 14px;padding-left:20px;font-size:14px">${S.log.slice(0, 6).map(l => `<li>${esc(l)}</li>`).join('')}${n > 6 ? `<li>…and ${n - 6} more</li>` : ''}</ul>` : ''}
    <button class="btn" data-act="publish" ${n && !S.publishing ? '' : 'disabled'}>${S.publishing ? 'Publishing…' : n ? `Publish ${n} change${n > 1 ? 's' : ''}` : 'Nothing to publish'}</button>
@@ -129,13 +137,13 @@ function vOverview() {
 
 /* pages */
 const PAGE_DEFS = [
-  { k: 'home', name: 'Home', hero: 'home-hero', f: [['home-title', 'Page title', 0], ['home-tag', 'Line under the title', 0]] },
+  { k: 'home', name: 'Home', hero: 'home-hero', f: [['home-title', 'Page title', 0], ['home-tag', 'Line under the title', 0], ['home-book-heading', 'Booking banner: heading', 0], ['home-book-text', 'Booking banner: text', 1], ['home-book-button', 'Booking banner: button wording', 0]] },
   { k: 'collective', name: 'The Collective', hero: 'collective-hero', f: [['collective-title', 'Page title', 0], ['collective-intro-text', 'Intro text', 1]] },
-  { k: 'music', name: 'Our Music', hero: 'music-hero', f: [['music-title', 'Page title', 0], ['music-intro-text', 'Intro text (a new line starts a new paragraph)', 1]] },
-  { k: 'gigs', name: 'Gigs', hero: 'gigs-hero', f: [['gigs-title', 'Page title', 0], ['gigs-intro-text', 'Intro text', 1]] },
-  { k: 'gallery', name: 'Gallery', hero: 'gallery-hero', f: [['gallery-title', 'Page title', 0], ['gallery-intro-text', 'Intro text', 1]] },
-  { k: 'dance', name: 'The Cosmic Dance', hero: null, f: [['dance-title', 'Page title', 0], ['dance-tag', 'Line under the title', 0], ['dance-intro', 'Intro text', 1]] },
-  { k: 'book', name: 'Book', hero: 'gigs-hero', f: [['book-title', 'Page title', 0], ['book-intro-text', 'Intro text', 1]] }
+  { k: 'music', name: 'Our Music', hero: 'music-hero', f: [['music-title', 'Page title', 0], ['music-intro-text', 'Intro text (a new line starts a new paragraph)', 1], ['music-releases-heading', 'Releases: heading', 0], ['music-videos-heading', 'Videos: heading', 0], ['music-videos-text', 'Videos: text', 1]] },
+  { k: 'gigs', name: 'Gigs', hero: 'gigs-hero', f: [['gigs-title', 'Page title', 0], ['gigs-intro-text', 'Intro text', 1], ['gigs-upcoming-heading', 'Upcoming: heading', 0], ['gigs-upcoming-empty', 'Upcoming: message when there are no dates', 1], ['gigs-dance-text', 'The Cosmic Dance card: text', 1], ['gigs-past-heading', 'Past gigs: heading', 0], ['gigs-past-hint', 'Past gigs: hint under the heading', 1]] },
+  { k: 'gallery', name: 'Gallery', hero: 'gallery-hero', f: [['gallery-title', 'Page title', 0], ['gallery-intro-text', 'Intro text', 1], ['gallery-best-heading', 'Favourites: heading', 0], ['gallery-places-heading', 'Places: heading', 0]] },
+  { k: 'dance', name: 'The Cosmic Dance', hero: null, f: [['dance-title', 'Page title', 0], ['dance-tag', 'Line under the title', 0], ['dance-intro', 'Intro text', 1], ['home-dance-heading', 'Home and Gigs card: heading', 0], ['home-dance-text', 'Home and Gigs card: text', 1], ['home-dance-button', 'Home and Gigs card: button wording', 0], ['dance-landings-heading', 'Ways to join: heading', 0], ['dance-landings-text', 'Ways to join: text', 1], ['dance-programme', 'Programme: message', 1], ['dance-tickets-heading', 'Tickets: heading', 0], ['dance-tickets-text', 'Tickets: text', 1], ['dance-ticket-button', 'Tickets: button wording', 0], ['dance-gallery-heading', 'Photos: heading', 0], ['dance-contact-heading', 'Contact: heading', 0], ['dance-contact-text', 'Contact: text', 1]] },
+  { k: 'book', name: 'Book', hero: 'gigs-hero', f: [['book-title', 'Page title', 0], ['book-intro-text', 'Intro text', 1], ['book-form-heading', 'Form: heading', 0], ['book-side-heading', 'Side panel: heading', 0]] }
 ];
 const heroOf = pd => (S.data.heroes || {})[pd.k] || pd.hero || S.data.dance.photo;
 const txt = k => ((S.data.text || {})[k] || {}).en || '';
@@ -156,7 +164,7 @@ const HOME_TYPES = {
   welcome: ['Welcome', 'The first section: a welcome and the introduction video.', 'home-welcome-heading', 'home-welcome-text', ''],
   collective: ['The Collective', 'The big group photo, with a button to the Collective page.', 'home-collective-heading', 'home-collective-text', 'home-collective-button'],
   music: ['Our Music', 'Three release covers, with a button to the Music page.', 'home-music-heading', 'home-music-text', 'home-music-button'],
-  voyages: ['Upcoming Voyages', 'Your next gigs and The Cosmic Dance.', 'home-voyages-heading', '', ''],
+  voyages: ['Upcoming Gigs', 'Your next gigs and The Cosmic Dance.', 'home-voyages-heading', '', ''],
   gallery: ['Gallery', 'Four favourite photos, with a button to the Gallery page.', 'home-gallery-heading', 'home-gallery-text', 'home-gallery-button'],
   videos: ['Videos', 'Three videos, with a button to the Music page.', 'home-videos-heading', 'home-videos-text', 'home-videos-button']
 };
@@ -261,6 +269,7 @@ function musicDlg(i) {
   <label class="full">Spotify link<input type="url" name="spotify" value="${esc(m.spotify)}" placeholder="https://open.spotify.com/…"></label>
   <label class="full">YouTube link<input type="url" name="youtube" value="${esc(m.youtube)}" placeholder="https://"></label>
   <label class="full">Bandcamp link<input type="url" name="bandcamp" value="${esc(m.bandcamp)}" placeholder="https://"></label>
+  <label class="full">Main link: the one we show first<select name="main"><option value="">Automatic (Spotify, then YouTube, then Bandcamp)</option>${[['spotify', 'Spotify'], ['youtube', 'YouTube'], ['bandcamp', 'Bandcamp'], ['x0', 'The first of the More links below']].map(([k, l]) => `<option value="${k}" ${m.main === k ? 'selected' : ''}>${l}</option>`).join('')}</select><span class="hint">Used on the Home cards and as the first button on the Music page.</span></label>
   <label class="full">More links, one per line: Name | link<textarea name="links" rows="3" placeholder="Summer (Bandcamp) | https://…">${esc((m.links || []).map(l => l.label + ' | ' + l.url).join('\n'))}</textarea><span class="hint">For an album with several parts, or a single on another service.</span></label>
   <label class="full">Tracks, one per line: Title | length<textarea name="tracks" rows="5" placeholder="Aguamarina | 8:52">${esc((m.tracks || []).map(x => x.title + ' | ' + (x.duration || '')).join('\n'))}</textarea><span class="hint">Shown as a tracklist on the Music page.</span></label>
   <label class="full">Credits<textarea name="credits" rows="3">${esc(m.credits)}</textarea></label>
@@ -278,6 +287,7 @@ function musicDlg(i) {
     const lines = k => f.get(k).split('\n').map(l => l.trim()).filter(Boolean).map(l => { const i = l.lastIndexOf('|'); return i < 0 ? { a: l, b: '' } : { a: l.slice(0, i).trim(), b: l.slice(i + 1).trim() }; });
     const ls = lines('links').map(x => ({ label: x.a, url: x.b })).filter(x => /^https?:\/\//.test(x.url)); if (ls.length) o.links = ls; else delete o.links;
     const ts = lines('tracks').map(x => ({ title: x.a, duration: x.b })); if (ts.length) o.tracks = ts; else delete o.tracks;
+    if (f.get('main')) o.main = f.get('main'); else delete o.main;
     const cr = f.get('credits').trim(); if (cr) o.credits = cr; else delete o.credits;
     o.draft = f.get('draft') ? true : undefined; if (!o.draft) delete o.draft;
     if (before !== JSON.stringify([o.title, o.format_en, o.description_en])) o.todo = 'tidy';
@@ -345,11 +355,12 @@ function gigDlg(i) {
 /* gallery */
 function setsList() { const d = S.data; return [...new Set(d.gallery.map(r => r.group))].sort((a, b) => a - b); }
 function vGallery() {
-  const d = S.data, sets = setsList();
+  const d = S.data, sets = setsList(), gsets = d.gallery_sets || {};
   return `<div class="head"><div><h1>Gallery</h1><p>Drop photos onto a set, link the set to a gig, and star the best one. Starred photos appear as favourites on the Gallery page.</p></div><button class="btn" data-act="newSet">+ New photo set</button></div>
   ${sets.map(g => { const rows = sortBy(d.gallery.filter(r => r.group === g), 'order'), gig = d.gigs.find(x => x.gallery === g);
-    return `<section class="set" data-set="${g}"><div class="sh"><b>${esc(gig ? gig.title + (gig.year ? ', ' + gig.year : '') : 'Set ' + g + ': venue to confirm')}</b>
-    <label style="margin:0">Which gig was this?<select data-act="linkSet" data-g="${g}"><option value="">Not linked yet</option>${d.gigs.map((x, i) => `<option value="${i}" ${x === gig ? 'selected' : ''}>${esc(x.title)} (${esc(x.year)})</option>`).join('')}</select></label></div>
+    return `<section class="set" data-set="${g}"><div class="sh"><b>${esc(gig ? gig.title + (gig.year ? ', ' + gig.year : '') : ((gsets[g] || {}).title ? gsets[g].title + (gsets[g].year ? ', ' + gsets[g].year : '') : 'Set ' + g + ': venue to confirm'))}</b>
+    <label style="margin:0">Which gig was this?<select data-act="linkSet" data-g="${g}"><option value="">Not linked yet</option>${d.gigs.map((x, i) => `<option value="${i}" ${x === gig ? 'selected' : ''}>${esc(x.title)} (${esc(x.year)})</option>`).join('')}</select></label>
+    ${gig ? '' : `<div class="free"><label style="margin:0">Or name it yourself (not a gig)<input type="text" data-act="setTitle" data-g="${g}" value="${esc((gsets[g] || {}).title)}" placeholder="Rehearsal in the garden"></label><label style="margin:0">Year<input type="text" data-act="setYear" data-g="${g}" value="${esc((gsets[g] || {}).year)}" placeholder="2025" style="width:90px"></label></div>`}</div>
     <div class="tiles">${rows.map(r => `<div class="tile ${r.top_pick === 'yes' ? 'top' : ''}"><img loading="lazy" alt="" src="${esc(src('img/photos/t/' + r.photo + '.webp'))}"><button class="star" data-act="star" data-p="${esc(r.photo)}" aria-label="${r.top_pick === 'yes' ? 'Top pick' : 'Make top pick'}">${r.top_pick === 'yes' ? '★' : '☆'}</button><button class="del" data-act="delPhoto" data-p="${esc(r.photo)}" aria-label="Remove photo">×</button></div>`).join('')}
     <button class="add" data-act="addPhotos" data-g="${g}">+ Add photos</button></div></section>`; }).join('') || '<p class="muted">No photo sets yet.</p>'}`;
 }
@@ -370,7 +381,7 @@ async function addPhotos(g, files) {
   render();
 }
 function newSetDlg() {
-  openDlg(`<button class="close" type="button" data-act="close" aria-label="Close">×</button><h2>New photo set</h2><form id="f"><label>Which gig were these from?<select name="gig"><option value="">I will choose later</option>${S.data.gigs.map((x, i) => `<option value="${i}">${esc(x.title)} (${esc(x.year)})</option>`).join('')}</select></label>
+  openDlg(`<button class="close" type="button" data-act="close" aria-label="Close">×</button><h2>New photo set</h2><form id="f"><label>Which gig were these from?<select name="gig"><option value="">I will choose or name it later</option>${S.data.gigs.map((x, i) => `<option value="${i}">${esc(x.title)} (${esc(x.year)})</option>`).join('')}</select></label>
   <div class="drop" id="ns" tabindex="0" role="button"><b>Drop photos here</b>or click to choose them. Any size or format.</div><div class="actions"><span class="sp"></span><button class="btn ghost" type="button" data-act="close">Cancel</button></div></form>`);
   const go = files => { const sel = $('#f select').value, d = S.data; let g;
     if (sel !== '' && d.gigs[sel].gallery) g = d.gigs[sel].gallery; else { g = Math.max(0, ...setsList()) + 1; if (sel !== '') d.gigs[sel].gallery = g; }
@@ -380,23 +391,37 @@ function newSetDlg() {
 
 /* contact details */
 function vSettings() {
-  const s = S.data.settings, dn = S.data.dance;
-  return `<div class="head"><div><h1>Contact details</h1><p>Used on the Book page and in the footer.</p></div></div>
-  <form id="sf" class="panel" style="max-width:640px"><label>Booking email<input type="email" name="email" value="${esc(s.booking_email)}"></label>
-  <label>Instagram (no @)<input type="text" name="ig" value="${esc(s.instagram)}"></label>
-  <label>Phone<input type="text" name="phone" value="${esc(s.phone)}"></label>
-  <label>The Cosmic Dance ticket link<input type="url" name="tix" value="${esc(s.cosmic_dance_booking_url || dn.booking_link)}"></label>
+  const s = S.data.settings, dn = S.data.dance, v = k => esc(s[k]);
+  return `<div class="head"><div><h1>Contact details</h1><p>Used on the Book, Music and Privacy pages and in the footer.</p></div></div>
+  <form id="sf" class="panel" style="max-width:680px"><h2>Contact</h2><label>Booking email<input type="email" name="booking_email" value="${v('booking_email')}"></label>
+  <label>Instagram (no @)<input type="text" name="instagram" value="${v('instagram')}"></label>
+  <label>Phone<input type="text" name="phone" value="${v('phone')}"></label>
+  <label>Spotify artist or playlist link<input type="url" name="spotify" value="${v('spotify')}" placeholder="https://open.spotify.com/artist/…"><span class="hint">Shows as a "Listen on Spotify" button on the Music page and is the fallback link for releases.</span></label>
+  <label>The Cosmic Dance ticket link<input type="url" name="cosmic_dance_booking_url" value="${esc(s.cosmic_dance_booking_url || dn.booking_link)}"></label>
+  <h2 style="margin-top:26px">Booking form</h2>
+  <label>Web3Forms access key<input type="text" name="web3forms_key" value="${v('web3forms_key')}" autocomplete="off"><span class="hint">Free at web3forms.com: enter the booking email there and they send you a key. Until a key is here, the form opens the visitor's email app instead.</span></label>
+  <h2 style="margin-top:26px">For promoters (Book page)</h2>
+  <label>Short bio<textarea name="promo_bio_en" rows="3">${v('promo_bio_en')}</textarea></label>
+  <label>Key facts, one per line<textarea name="promo_facts_en" rows="4" placeholder="50+ artists from around the world&#10;Based in Málaga, touring since 2017">${v('promo_facts_en')}</textarea></label>
+  <label>Press kit link (Drive, Dropbox…)<input type="url" name="press_kit_url" value="${v('press_kit_url')}"></label>
+  <h2 style="margin-top:26px">Visitor counts</h2>
+  <label>Cloudflare Web Analytics token<input type="text" name="analytics_token" value="${v('analytics_token')}" autocomplete="off"><span class="hint">Optional. Cloudflare dashboard, Web Analytics, add the site, copy the token. No cookies.</span></label>
+  <h2 style="margin-top:26px">Legal details</h2>
+  <p class="muted" style="margin:0 0 8px;font-size:14px">When the name is filled, "Legal notice" and "Privacy" links appear in the footer. Ask Sandy to check the wording.</p>
+  <label>Name of the person or company running the site<input type="text" name="legal_name" value="${v('legal_name')}"></label>
+  <label>Tax or company ID (NIF / CIF)<input type="text" name="legal_id" value="${v('legal_id')}"></label>
+  <label>Address<input type="text" name="legal_address" value="${v('legal_address')}"></label>
   <div class="actions"><button class="btn" type="submit">Save</button></div></form>`;
 }
 document.addEventListener('submit', e => {
   if (e.target.id !== 'sf') return; e.preventDefault(); const f = new FormData(e.target), s = S.data.settings;
-  s.booking_email = f.get('email').trim() || null; s.instagram = f.get('ig').trim().replace(/^@/, '') || null; s.phone = f.get('phone').trim() || null; s.cosmic_dance_booking_url = f.get('tix').trim() || null;
+  ['booking_email', 'instagram', 'phone', 'spotify', 'cosmic_dance_booking_url', 'web3forms_key', 'promo_bio_en', 'promo_facts_en', 'press_kit_url', 'analytics_token', 'legal_name', 'legal_id', 'legal_address'].forEach(k => { let v = (f.get(k) || '').trim(); if (k === 'instagram') v = v.replace(/^@/, ''); s[k] = v || null; });
   changed('Updated contact details'); toast('Saved. Publish when ready.'); render();
 });
 
 /* ---------- actions ---------- */
 const ACT = {
-  close: closeDlg,
+  close: closeDlg, ttab: d => { S.ttab = d.k; render(); },
   editPage: d => pageDlg(d.k), secEdit: d => secDlg(Number(d.i)),
   secShow: (d, e) => { const x = homeSecs()[d.i]; x.show = e.target.checked; changed((x.show ? 'Showed ' : 'Hid ') + HOME_TYPES[x.type][0] + ' on Home'); render(); },
   secUp: d => moveSec(Number(d.i), -1), secDown: d => moveSec(Number(d.i), 1),
@@ -416,6 +441,8 @@ const ACT = {
   publish
 };
 document.addEventListener('change', e => {
+  const fi = e.target.closest('input[data-act=setTitle],input[data-act=setYear]');
+  if (fi) { const d = S.data, g = fi.dataset.g; d.gallery_sets = d.gallery_sets || {}; const o = d.gallery_sets[g] = d.gallery_sets[g] || {}; o[fi.dataset.act === 'setTitle' ? 'title' : 'year'] = fi.value.trim(); if (!o.title && !o.year) delete d.gallery_sets[g]; changed('Named photo set ' + g + (o.title ? ': ' + o.title : '')); render(); return; }
   const s = e.target.closest('select[data-act=linkSet]'); if (!s) return; const g = Number(s.dataset.g), d = S.data;
   d.gigs.forEach(x => { if (x.gallery === g) delete x.gallery; });
   if (s.value !== '') { const gig = d.gigs[s.value]; if (gig.gallery && gig.gallery !== g) { d.gallery.filter(r => r.group === g).forEach(r => r.group = gig.gallery); } else gig.gallery = g; }
