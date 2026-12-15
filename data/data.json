@@ -141,7 +141,7 @@
    "bio_fr": "Jongleur et, selon ses propres mots, pas musicien du tout, Aube et Coeur a découvert la percussion avec son bâton du diable après avoir rencontré Sandy. Elle l'a initié au monde des jams, puis l'a invité à bord de The Cosmic Boat pour jouer des percussions et même dire un slam : un parcours improbable et créatif, à la fois musical et intérieur."
   },
   {
-   "order": null,
+   "order": 10,
    "active": null,
    "name": "Sofi Gibson",
    "role_en": null,
@@ -156,7 +156,7 @@
    "bio_fr": "Née à Örebro, en Suède, dans une famille où la musique et l'art faisaient partie du quotidien, Sofi partage sa voix et son violon dans les rues, les églises et les communautés depuis l'enfance. Chanteuse, violoniste et sonothérapeute avec 25 ans d'expérience, elle forme à l'usage des bols chantants et des gongs, au développement personnel et au chamanisme. Avec The Cosmic Boat, elle a participé à des festivals et à des concerts sonores improvisés dans son studio de yoga Ananda Mandira."
   },
   {
-   "order": null,
+   "order": 11,
    "active": null,
    "name": "Franck Bourjini",
    "role_en": "Piano",
@@ -172,7 +172,7 @@
    "bio_fr": "Pianiste, producteur et compositeur spécialisé dans l'impressionnisme français et la musique contemporaine, Franck s'est formé au Conservatoire de Paris IX et s'est produit en Europe, aux États-Unis et en Asie. Il a rencontré The Cosmic Boat grâce à Edu et en est tombé amoureux tout de suite."
   },
   {
-   "order": null,
+   "order": 12,
    "active": null,
    "name": "Hamza Belhabib",
    "role_en": "Artist",
@@ -188,7 +188,7 @@
    "bio_fr": "Artiste visuel de Meknès, Hamza a grandi dans le quartier populaire d'Ez-Zaitoun, où la culture de la vieille ville et de sa médina a façonné son regard. Autodidacte, il a commencé en 2010 par peindre des fresques, puis est passé à la toile, mêlant street art et architecture à la mythologie, au patrimoine et à la vie quotidienne pour marier modernité et identité."
   },
   {
-   "order": null,
+   "order": 13,
    "active": null,
    "name": "Mila",
    "role_en": "Dancer",
@@ -204,7 +204,7 @@
    "bio_fr": "Connue artistiquement sous le nom de Junglashakti, Mila est une artiste pluridisciplinaire et facilitatrice d'expression corporelle, et l'âme créative de La Era Verde, un espace naturel et communautaire dédié à la durabilité, à la permaculture, à l'expression artistique et à l'apprentissage. À travers la danse et le mouvement, elle guide les personnes et les groupes pour se relier à eux-mêmes et les uns aux autres. Lors du premier Cosmic Dance, elle a ouvert la Static Dance avec des éventails de feu, aux côtés de Serta Tribal."
   },
   {
-   "order": null,
+   "order": 14,
    "active": null,
    "name": "???",
    "role_en": "Timple",
@@ -219,7 +219,7 @@
    "role_fr": "Timple"
   },
   {
-   "order": null,
+   "order": 15,
    "active": null,
    "name": "Eva Gómez Marcos",
    "role_en": "Sound and Dance Journeys",
@@ -233,6 +233,19 @@
    "featured": null,
    "role_fr": "Voyages de Son et de Danse",
    "bio_fr": "Enseignante, yogi, facilitatrice et créatrice pluridisciplinaire, Eva se consacre à la danse somatique, à la culture vivante, à l'improvisation et à la sonothérapie. Elle a des racines dans la danse classique et une pratique corporelle nourrie par le travail corps-esprit et l'artivisme. Avec The Cosmic Boat, elle guide des voyages de connexion au corps et enveloppe le public de sa voix parlée. Ses ateliers vont de Burning Seed en Australie au Molino Lab à Salamanque."
+  },
+  {
+   "order": 16,
+   "active": null,
+   "name": "Cristian Delgado",
+   "role_en": "Violin",
+   "bio_en": "Cristian ofrece acompañamiento musical para bodas, pedidas de mano, ceremonias, cócteles y eventos privados en Málaga",
+   "country": "Spain",
+   "photo": "member-cristian-delgado-mxow02w2",
+   "instagram": "cristiandelgadoviolinist",
+   "website": null,
+   "featured": null,
+   "todo": "tidy"
   }
  ],
  "music": [
