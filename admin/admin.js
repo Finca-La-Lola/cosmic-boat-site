@@ -1,0 +1,370 @@
+'use strict';
+/* The Cosmic Boat Studio: edits data/data.json and photos, then publishes in one commit. */
+const $ = (s, r = document) => r.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const slug = s => String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'item';
+const stamp = () => Date.now().toString(36);
+const today = () => new Date().toISOString().slice(0, 10);
+
+const S = { data: null, sha: null, tab: 'overview', me: '', log: [], pending: new Set(), deletes: new Set(), files: new Map(), activity: null, publishing: false, msg: '' };
+
+/* ---------- api ---------- */
+async function api(path, body) {
+  const opt = body ? { method: 'POST', headers: { 'content-type': 'application/json', 'x-admin': '1' }, body: JSON.stringify(body) } : {};
+  const r = await fetch('/api/' + path, opt);
+  let j = null; try { j = await r.json(); } catch {}
+  if (!r.ok) { const e = new Error((j && (j.message || j.error)) || ('Error ' + r.status)); e.status = r.status; e.code = j && j.error; throw e; }
+  return j;
+}
+function toast(t, err) { const el = $('#toast'); el.textContent = t; el.className = 'on' + (err ? ' err' : ''); clearTimeout(toast.t); toast.t = setTimeout(() => el.className = '', err ? 6000 : 2600); }
+
+/* ---------- images ---------- */
+async function toWebp(file, max, q) {
+  let bmp;
+  try { bmp = await createImageBitmap(file, { imageOrientation: 'from-image' }); }
+  catch { bmp = await new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = URL.createObjectURL(file); }); }
+  const w0 = bmp.width || bmp.naturalWidth, h0 = bmp.height || bmp.naturalHeight, k = Math.min(1, max / Math.max(w0, h0));
+  const c = document.createElement('canvas'); c.width = Math.round(w0 * k); c.height = Math.round(h0 * k);
+  c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
+  let b = await new Promise(r => c.toBlob(r, 'image/webp', q));
+  if (!b || b.type !== 'image/webp') b = await new Promise(r => c.toBlob(r, 'image/jpeg', q));
+  return b;
+}
+const b64 = blob => new Promise(r => { const f = new FileReader(); f.onload = () => r(String(f.result).split(',')[1]); f.readAsDataURL(blob); });
+function stage(path, blob) { const old = S.files.get(path); if (old) URL.revokeObjectURL(old.url); S.files.set(path, { blob, url: URL.createObjectURL(blob) }); S.pending.add(path); S.deletes.delete(path); }
+function unstage(path) { if (S.pending.has(path)) { S.pending.delete(path); S.files.delete(path); } else S.deletes.add(path); }
+const src = path => (S.files.get(path) || {}).url || '/' + path;
+const changed = what => { S.log.unshift(what); S.msg = ''; renderNav(); };
+
+/* ---------- helpers ---------- */
+const sortBy = (a, k) => [...a].sort((x, y) => (x[k] ?? 999) - (y[k] ?? 999));
+const ytId = s => { const m = String(s).match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([\w-]{11})/) || String(s).trim().match(/^([\w-]{11})$/); return m ? m[1] : ''; };
+const chip = (t, c) => `<span class="chip c-${c}">${esc(t)}</span>`;
+const hasEsFr = o => ['es', 'fr'].every(l => Object.keys(o).some(k => k.endsWith('_' + l) && o[k]));
+const dateLong = (d, loc) => new Date(d + 'T12:00:00').toLocaleDateString(loc, { day: 'numeric', month: 'long', year: 'numeric' });
+function resequence(list, item, pos) { // put item at position pos (1-based) and renumber `order`
+  const arr = sortBy(list.filter(x => x !== item), 'order'); const i = Math.max(0, Math.min(arr.length, (parseInt(pos, 10) || arr.length + 1) - 1));
+  arr.splice(i, 0, item); arr.forEach((x, n) => x.order = n + 1); list.length = 0; arr.forEach(x => list.push(x));
+}
+function bindDrop(el, cb) {
+  ['dragenter', 'dragover'].forEach(e => el.addEventListener(e, ev => { ev.preventDefault(); el.classList.add('over'); }));
+  ['dragleave', 'drop'].forEach(e => el.addEventListener(e, ev => { ev.preventDefault(); el.classList.remove('over'); }));
+  el.addEventListener('drop', ev => { const f = [...(ev.dataTransfer.files || [])].filter(x => x.type.startsWith('image/')); if (f.length) cb(f); });
+}
+function pickFiles(multi, cb) { const i = document.createElement('input'); i.type = 'file'; i.accept = 'image/*'; i.multiple = multi; i.onchange = () => { const f = [...i.files]; if (f.length) cb(f); }; i.click(); }
+
+/* ---------- dialog ---------- */
+const dlg = $('#dlg');
+function openDlg(html) { dlg.innerHTML = html; if (!dlg.open) dlg.showModal(); const f = $('input[type=text]', dlg); if (f) f.focus(); }
+const closeDlg = () => dlg.open && dlg.close();
+dlg.addEventListener('click', e => { if (e.target === dlg) closeDlg(); });
+function photoPicker(id, label, current, size) { // returns html; wiring done via wirePhoto
+  return `<div class="full"><div class="drop" id="${id}" tabindex="0" role="button">${current ? `<img class="prev" id="${id}-img" alt="" src="${esc(current)}">` : ''}<b>${esc(label)}</b>Drop a photo here or click to choose one. It is resized for you.</div></div>`;
+}
+function wirePhoto(id, max, q, onBlob) {
+  const el = $('#' + id); if (!el) return;
+  const take = async f => {
+    try { const b = await toWebp(f[0], max, q); onBlob(b); let im = $('#' + id + '-img'); if (!im) { im = document.createElement('img'); im.id = id + '-img'; im.className = 'prev'; im.alt = ''; el.prepend(im); } im.src = URL.createObjectURL(b); }
+    catch { toast('That file could not be read as a picture.', true); }
+  };
+  el.onclick = () => pickFiles(false, take); el.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pickFiles(false, take); } };
+  bindDrop(el, take);
+}
+
+/* ---------- nav ---------- */
+function counts() { const d = S.data; return { members: d.members.length, music: d.music.length, gigs: d.gigs.length, gallery: new Set(d.gallery.map(r => r.group)).size }; }
+function renderNav() {
+  if (!S.data) return;
+  const c = counts(), n = S.log.length;
+  const items = [['overview', 'Overview', n ? n : '', n], ['members', 'Members', c.members], ['music', 'Music', c.music], ['gigs', 'Gigs', c.gigs], ['gallery', 'Gallery', c.gallery + ' sets'], ['settings', 'Contact details', '']];
+  $('#nav').innerHTML = items.map(([k, l, b, hot]) => `<button data-tab="${k}" ${S.tab === k ? 'aria-current="page"' : ''}><span>${l}</span>${b !== '' ? `<span class="n ${hot ? 'hot' : ''}">${esc(b)}</span>` : ''}</button>`).join('');
+}
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-tab]'); if (t) { S.tab = t.dataset.tab; render(); $('#main').focus(); return; }
+  const a = e.target.closest('[data-act]'); if (a && ACT[a.dataset.act]) ACT[a.dataset.act](a.dataset, e);
+});
+window.addEventListener('beforeunload', e => { if (S.log.length) { e.preventDefault(); e.returnValue = ''; } });
+
+/* ---------- views ---------- */
+function render() {
+  renderNav();
+  const v = { overview: vOverview, members: vMembers, music: vMusic, gigs: vGigs, gallery: vGallery, settings: vSettings }[S.tab];
+  $('#main').innerHTML = v();
+  if (S.tab === 'gallery') wireGallery();
+  if (S.tab === 'overview' && !S.activity) loadActivity();
+}
+async function loadActivity() { try { S.activity = (await api('log')).log; } catch { S.activity = []; } if (S.tab === 'overview') { const el = $('#activity'); if (el) el.innerHTML = activityHtml(); } }
+const activityHtml = () => (S.activity || []).map(l => `<div class="log">${esc(l.message.replace(/^Admin: /, ''))}<small>${esc(new Date(l.date).toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short' }))}${l.admin ? '' : ' · site update by Claude'}</small></div>`).join('') || '<div class="log muted">Nothing yet.</div>';
+
+function todos() {
+  const d = S.data, t = [];
+  const noPhoto = d.members.filter(m => (!m.photo || m.photo === 'BAD') && m.name && m.name !== '???' && !m.draft);
+  noPhoto.forEach(m => t.push([m.name, 'Needs a photo', 'members']));
+  d.members.filter(m => !m.bio_en && m.name && m.name !== '???').forEach(m => t.push([m.name, 'Needs a bio', 'members']));
+  d.members.filter(m => m.name === '???').forEach(() => t.push(['An unnamed member', 'Needs a name, photo and bio', 'members']));
+  d.music.filter(m => !m.cover).forEach(m => t.push([m.title, 'Needs a cover image', 'music']));
+  d.music.filter(m => !m.spotify && !m.youtube && !m.bandcamp).forEach(m => t.push([m.title, 'Needs a listening link', 'music']));
+  const groups = [...new Set(d.gallery.map(r => r.group))];
+  groups.filter(g => !d.gigs.some(x => x.gallery === g)).forEach(g => t.push(['Gallery set ' + g, 'Choose which gig this is', 'gallery']));
+  d.gigs.filter(g => g.status === 'upcoming' && g.date && g.date < today()).forEach(g => t.push([g.title, 'This date has passed. Change it to a past gig', 'gigs']));
+  return t;
+}
+function vOverview() {
+  const d = S.data, c = counts(), photos = d.gallery.length, n = S.log.length, td = todos();
+  const waiting = [...d.members, ...d.music, ...d.gigs].filter(x => x.todo === 'tidy').length;
+  return `<div class="head"><div><h1>Good to see you${S.me ? ', ' + esc(S.me.split('@')[0].replace(/^./, c => c.toUpperCase())) : ''}</h1><p>Here is what is waiting on the boat today.</p></div></div>
+  <div class="stats"><div class="stat"><b>${c.members}</b><span>Members</span></div><div class="stat"><b>${c.music}</b><span>Releases</span></div><div class="stat"><b>${c.gigs}</b><span>Gigs and voyages</span></div><div class="stat"><b>${photos}</b><span>Gallery photos</span></div></div>
+  <div class="row"><section class="panel"><h2>Needs your attention</h2>${td.length ? td.slice(0, 14).map(x => `<div class="todo"><i></i><div style="flex:1;min-width:0"><b>${esc(x[0])}</b><small>${esc(x[1])}</small></div><button class="btn ghost" data-tab="${x[2]}" style="padding:6px 16px;min-height:36px">Open</button></div>`).join('') + (td.length > 14 ? `<div class="log muted">…and ${td.length - 14} more</div>` : '') : '<div class="todo ok"><i></i><div><b>All tidy</b><small>Nothing is missing right now.</small></div></div>'}</section>
+  <section class="panel"><h2>Publish to the live site</h2>
+   <p class="muted" style="margin:0 0 6px">${n ? `<b style="color:var(--cream)">${n} change${n > 1 ? 's are' : ' is'} ready.</b> Publishing updates thecosmicboat.com in about a minute.` : (S.msg || 'Nothing waiting. Make a change and it will show up here.')}</p>
+   ${n ? `<ul style="margin:8px 0 14px;padding-left:20px;font-size:14px">${S.log.slice(0, 6).map(l => `<li>${esc(l)}</li>`).join('')}${n > 6 ? `<li>…and ${n - 6} more</li>` : ''}</ul>` : ''}
+   <button class="btn" data-act="publish" ${n && !S.publishing ? '' : 'disabled'}>${S.publishing ? 'Publishing…' : n ? `Publish ${n} change${n > 1 ? 's' : ''}` : 'Nothing to publish'}</button>
+   <div class="bar" id="bar" ${S.publishing ? '' : 'hidden'}><i id="barfill"></i></div>
+   ${waiting ? `<p class="muted" style="font-size:14px;margin:16px 0 0"><b style="color:var(--gold)">${waiting}</b> ${waiting > 1 ? 'entries are' : 'entry is'} waiting for Claude to tidy the wording and add Spanish and French. Until then the site shows the English version. Open Claude and say <code>process the new entries</code>.</p>` : ''}
+   <div class="kicker">Recent activity</div><div id="activity">${S.activity ? activityHtml() : '<div class="log muted">Loading…</div>'}</div></section></div>`;
+}
+
+/* members */
+function vMembers() {
+  const ms = S.data.members.map((m, i) => ({ m, i })).sort((a, b) => (a.m.order ?? 999) - (b.m.order ?? 999));
+  return `<div class="head"><div><h1>Members</h1><p>${ms.length} people aboard. Click a card to edit, or add someone new.</p></div><button class="btn" data-act="newMember">+ Add a member</button></div>
+  <div class="grid">${ms.map(({ m, i }) => { const ph = m.photo && m.photo !== 'BAD'; const nm = m.name && m.name !== '???' ? m.name : 'Unnamed member';
+    return `<button class="card" data-act="editMember" data-i="${i}"><div class="ph">${ph ? `<img loading="lazy" alt="" src="${esc(src('img/members/' + m.photo + '.webp'))}">` : `<em>${esc(nm.split(' ').map(w => w[0]).slice(0, 2).join(''))}</em><small>No photo yet</small>`}</div>
+    <div class="bd"><div class="nm">${esc(nm)}</div><div class="rl">${esc(String(m.role_en || '').split('|').map(x => x.trim()).filter(Boolean).join(' · '))}</div>${m.draft ? chip('Draft, hidden', 'draft') : !m.bio_en || !ph ? chip('Incomplete', 'new') : chip('Live', 'live')}${m.todo ? chip('Needs tidy', 'gold') : ''}</div></button>`; }).join('')}</div>`;
+}
+function memberDlg(i) {
+  const m = i === '' ? {} : S.data.members[i], n = S.data.members.length;
+  let blob = null;
+  openDlg(`<button class="close" type="button" data-act="close" aria-label="Close">×</button><h2>${i === '' ? 'New member' : esc(m.name || 'Member')}</h2>
+  <form id="f"><div class="fg">
+  <label>Name<input type="text" name="name" required value="${esc(m.name)}"></label>
+  <label>Position on the page<input type="number" name="pos" min="1" max="${n + 1}" value="${m.order || n + 1}"><span class="hint">1 is first</span></label>
+  <label class="full">What they play or do<input type="text" name="role" value="${esc(m.role_en)}" placeholder="Guitar | Bass | Flute"><span class="hint">Separate with the | symbol</span></label>
+  <label class="full">Bio: paste anything, any length, any language<textarea name="bio" rows="6">${esc(m.bio_en)}</textarea><span class="hint">Claude will tidy it to our usual style and add Spanish and French when you ask.</span></label>
+  <label>Country<input type="text" name="country" value="${esc(m.country)}"></label>
+  <label>Instagram (no @)<input type="text" name="instagram" value="${esc(m.instagram)}"></label>
+  <label class="full">Website<input type="url" name="website" value="${esc(m.website)}" placeholder="https://"></label>
+  ${photoPicker('mp', 'Photo', m.photo && m.photo !== 'BAD' ? src('img/members/' + m.photo + '.webp') : '')}
+  <label class="chk full"><input type="checkbox" name="draft" ${m.draft ? 'checked' : ''}> Keep hidden from the site for now (draft)</label></div>
+  <div class="actions">${i !== '' ? '<button class="btn danger" type="button" data-act="delMember" data-i="' + i + '">Remove member</button>' : ''}<span class="sp"></span><button class="btn ghost" type="button" data-act="close">Cancel</button><button class="btn" type="submit">Save</button></div></form>`);
+  wirePhoto('mp', 1200, .8, b => blob = b);
+  $('#f').onsubmit = e => {
+    e.preventDefault(); const f = new FormData(e.target), isNew = i === '';
+    const o = isNew ? { order: 0, active: null, name: '', role_en: '', bio_en: '', country: null, photo: null, instagram: null, website: null, featured: null } : m;
+    const before = JSON.stringify([o.name, o.role_en, o.bio_en]);
+    o.name = f.get('name').trim(); o.role_en = f.get('role').trim(); o.bio_en = f.get('bio').trim() || null;
+    ['country', 'instagram', 'website'].forEach(k => o[k] = f.get(k).trim() || null);
+    o.draft = f.get('draft') ? true : undefined; if (!o.draft) delete o.draft;
+    if (before !== JSON.stringify([o.name, o.role_en, o.bio_en])) o.todo = 'tidy';
+    if (blob) { const p = 'member-' + slug(o.name) + '-' + stamp(); stage('img/members/' + p + '.webp', blob); o.photo = p; }
+    if (isNew) S.data.members.push(o);
+    resequence(S.data.members, o, f.get('pos'));
+    changed((isNew ? 'Added member ' : 'Updated member ') + o.name); closeDlg(); render();
+  };
+}
+
+/* music */
+function vMusic() {
+  const ms = S.data.music.map((m, i) => ({ m, i })).sort((a, b) => (a.m.order ?? 999) - (b.m.order ?? 999));
+  return `<div class="head"><div><h1>Music</h1><p>Albums, EPs and singles. The first three with a cover also appear on the Home page.</p></div><button class="btn" data-act="newMusic">+ Add a release</button></div>
+  <div class="grid">${ms.map(({ m, i }) => `<button class="card" data-act="editMusic" data-i="${i}"><div class="ph sq">${m.cover ? `<img loading="lazy" alt="" src="${esc(src('img/music/' + m.cover + '.webp'))}">` : `<em>♪</em><small>No cover yet</small>`}</div>
+    <div class="bd"><div class="nm">${esc(m.title)}</div><div class="rl">${esc(m.year)} · ${esc(m.format_en)}</div>${m.draft ? chip('Draft, hidden', 'draft') : chip('Live', 'live')}${m.spotify || m.youtube || m.bandcamp ? chip('Link added', 'live') : chip('No link yet', 'new')}${m.todo ? chip('Needs tidy', 'gold') : ''}</div></button>`).join('')}</div>`;
+}
+function musicDlg(i) {
+  const m = i === '' ? {} : S.data.music[i], n = S.data.music.length;
+  let blob = null;
+  openDlg(`<button class="close" type="button" data-act="close" aria-label="Close">×</button><h2>${i === '' ? 'New release' : esc(m.title)}</h2>
+  <form id="f"><div class="fg">
+  <label>Name<input type="text" name="title" required value="${esc(m.title)}"></label>
+  <label>Year<input type="text" name="year" value="${esc(m.year)}" placeholder="2024 or 2020–2025"></label>
+  <label class="full">Tag line: what it is and its style<input type="text" name="format" value="${esc(m.format_en)}" placeholder="Trip-Hop Fusion Album"></label>
+  <label class="full">Description<textarea name="desc" rows="4">${esc(m.description_en)}</textarea><span class="hint">Written as "we" and "our". Claude will tidy it and add Spanish and French when you ask.</span></label>
+  <label class="full">Spotify link<input type="url" name="spotify" value="${esc(m.spotify)}" placeholder="https://open.spotify.com/…"></label>
+  <label class="full">YouTube link<input type="url" name="youtube" value="${esc(m.youtube)}" placeholder="https://"></label>
+  <label class="full">Bandcamp link<input type="url" name="bandcamp" value="${esc(m.bandcamp)}" placeholder="https://"></label>
+  <label>Position on the page<input type="number" name="pos" min="1" max="${n + 1}" value="${m.order || n + 1}"></label>
+  ${photoPicker('mc', 'Cover image (square works best)', m.cover ? src('img/music/' + m.cover + '.webp') : '')}
+  <label class="chk full"><input type="checkbox" name="draft" ${m.draft ? 'checked' : ''}> Keep hidden from the site for now (draft)</label></div>
+  <div class="actions">${i !== '' ? '<button class="btn danger" type="button" data-act="delMusic" data-i="' + i + '">Remove release</button>' : ''}<span class="sp"></span><button class="btn ghost" type="button" data-act="close">Cancel</button><button class="btn" type="submit">Save</button></div></form>`);
+  wirePhoto('mc', 1200, .8, b => blob = b);
+  $('#f').onsubmit = e => {
+    e.preventDefault(); const f = new FormData(e.target), isNew = i === '';
+    const o = isNew ? { order: 0, title: '', year: '', format_en: '', description_en: '', cover: null, spotify: null, youtube: null, bandcamp: null, featured: null } : m;
+    const before = JSON.stringify([o.title, o.format_en, o.description_en]);
+    o.title = f.get('title').trim(); o.year = f.get('year').trim(); o.format_en = f.get('format').trim(); o.description_en = f.get('desc').trim();
+    ['spotify', 'youtube', 'bandcamp'].forEach(k => o[k] = f.get(k).trim() || null);
+    o.draft = f.get('draft') ? true : undefined; if (!o.draft) delete o.draft;
+    if (before !== JSON.stringify([o.title, o.format_en, o.description_en])) o.todo = 'tidy';
+    if (blob) { const p = slug(o.title) + '-' + stamp(); stage('img/music/' + p + '.webp', blob); o.cover = p; }
+    if (isNew) S.data.music.push(o);
+    resequence(S.data.music, o, f.get('pos'));
+    changed((isNew ? 'Added release ' : 'Updated release ') + o.title); closeDlg(); render();
+  };
+}
+
+/* gigs */
+function vGigs() {
+  const g = S.data.gigs, up = g.filter(x => x.status === 'upcoming').sort((a, b) => String(a.date).localeCompare(String(b.date))), past = g.filter(x => x.status !== 'upcoming').sort((a, b) => (b.sort ?? 0) - (a.sort ?? 0));
+  const row = x => { const i = g.indexOf(x), ph = x.gallery ? S.data.gallery.filter(r => r.group === x.gallery).length : 0, vids = (x.videos || []).length;
+    return `<button class="item" data-act="editGig" data-i="${i}"><div class="d">${esc(x.date_text_en || x.date_text || x.year || '')}</div><div class="t"><b>${esc(x.title)}</b><span>${esc([x.venue, x.place].filter(Boolean).join(', '))}</span></div>
+    <div class="x">${ph ? ph + ' photos' : 'No photos yet'}${vids ? ' · ' + vids + ' video' + (vids > 1 ? 's' : '') : ''}</div><div>${x.draft ? chip('Draft', 'draft') : x.status === 'upcoming' ? (x.date && x.date < today() ? chip('Date passed', 'new') : chip('Upcoming', 'up')) : chip('Past', 'draft')}${x.todo ? chip('Needs tidy', 'gold') : ''}</div></button>`; };
+  return `<div class="head"><div><h1>Gigs and voyages</h1><p>Upcoming first, then the voyages behind us. Each one can have photos and videos.</p></div><button class="btn" data-act="newGig">+ Add a gig</button></div>
+  <div class="list">${up.map(row).join('')}${past.map(row).join('')}</div>`;
+}
+function gigDlg(i) {
+  const g = i === '' ? { status: 'upcoming' } : S.data.gigs[i]; let blob = null;
+  const vids = (g.videos || []).map(v => `https://youtu.be/${v.id} | ${v.title || ''}`).join('\n');
+  openDlg(`<button class="close" type="button" data-act="close" aria-label="Close">×</button><h2>${i === '' ? 'New gig' : esc(g.title)}</h2>
+  <form id="f"><div class="fg">
+  <label>Name<input type="text" name="title" required value="${esc(g.title)}"></label>
+  <label>Is it<select name="status"><option value="upcoming" ${g.status === 'upcoming' ? 'selected' : ''}>Upcoming</option><option value="past" ${g.status !== 'upcoming' ? 'selected' : ''}>Past</option></select></label>
+  <label>Date<input type="date" name="date" value="${esc(g.date || '')}"></label>
+  <label>Start time<input type="time" name="time" value="${esc(g.time || '')}"></label>
+  <label>Venue<input type="text" name="venue" value="${esc(g.venue)}"></label>
+  <label>Town and country<input type="text" name="place" value="${esc(g.place)}" placeholder="Pizarra, Málaga"></label>
+  <label>Year, only if there is no exact date<input type="text" name="year" value="${esc(g.date ? '' : g.year)}" placeholder="2025 or 2025–26"></label>
+  <label>Festival dates, if part of one<input type="text" name="fd" value="${esc(g.festival_dates)}"></label>
+  <label class="full">Who is playing<input type="text" name="lineup" value="${esc(g.lineup)}"></label>
+  <label class="full">Description<textarea name="desc" rows="3">${esc(g.description_en)}</textarea><span class="hint">Claude will tidy it and add Spanish and French when you ask.</span></label>
+  <label class="full">Ticket link<input type="url" name="ticket" value="${esc(g.ticket_link)}" placeholder="https://"></label>
+  <label class="full">Videos, one per line: YouTube link | title<textarea name="vids" rows="3" placeholder="https://youtu.be/… | Our first night">${esc(vids)}</textarea></label>
+  ${photoPicker('gp', 'Poster (optional)', g.poster ? src('img/photos/' + g.poster + '.webp') : '')}
+  <label class="chk full"><input type="checkbox" name="draft" ${g.draft ? 'checked' : ''}> Keep hidden from the site for now (draft)</label></div>
+  <p class="hint">Photos for this gig are added in the Gallery section.</p>
+  <div class="actions">${i !== '' ? '<button class="btn danger" type="button" data-act="delGig" data-i="' + i + '">Remove gig</button>' : ''}<span class="sp"></span><button class="btn ghost" type="button" data-act="close">Cancel</button><button class="btn" type="submit">Save</button></div></form>`);
+  wirePhoto('gp', 1000, .8, b => blob = b);
+  $('#f').onsubmit = e => {
+    e.preventDefault(); const f = new FormData(e.target), isNew = i === '';
+    const o = isNew ? { id: '', sort: 0, year: '', title: '', place: '', venue: '', description_en: '' } : g;
+    const before = JSON.stringify([o.title, o.description_en]);
+    o.title = f.get('title').trim(); o.status = f.get('status'); o.venue = f.get('venue').trim(); o.place = f.get('place').trim();
+    o.description_en = f.get('desc').trim(); o.lineup = f.get('lineup').trim() || undefined; o.festival_dates = f.get('fd').trim() || undefined;
+    o.ticket_link = f.get('ticket').trim() || undefined; o.time = f.get('time') || undefined;
+    const d = f.get('date');
+    if (d) { o.date = d; o.year = Number(d.slice(0, 4)); o.date_text_en = o.date_text = dateLong(d, 'en-GB'); o.date_text_es = dateLong(d, 'es-ES'); o.date_text_fr = dateLong(d, 'fr-FR'); }
+    else { delete o.date; delete o.date_text; delete o.date_text_en; delete o.date_text_es; delete o.date_text_fr; o.year = f.get('year').trim(); }
+    if (isNew) o.id = slug(o.title) + '-' + (o.year || stamp());
+    o.sort = o.status === 'upcoming' ? 0 : (parseInt(o.year, 10) || 2000) + (d ? (new Date(d) - new Date(d.slice(0, 4) + '-01-01')) / 864e5 / 400 : .5);
+    o.videos = f.get('vids').split('\n').map(l => l.trim()).filter(Boolean).map(l => { const [u, ...t] = l.split('|'); return { id: ytId(u), title: t.join('|').trim() }; }).filter(v => v.id);
+    if (!o.videos.length) delete o.videos;
+    o.draft = f.get('draft') ? true : undefined; if (!o.draft) delete o.draft;
+    if (before !== JSON.stringify([o.title, o.description_en])) o.todo = 'tidy';
+    if (blob) { const p = slug(o.title) + '-poster-' + stamp(); stage('img/photos/' + p + '.webp', blob); o.poster = p; }
+    Object.keys(o).forEach(k => o[k] === undefined && delete o[k]);
+    if (isNew) S.data.gigs.push(o);
+    changed((isNew ? 'Added gig ' : 'Updated gig ') + o.title); closeDlg(); render();
+  };
+}
+
+/* gallery */
+function setsList() { const d = S.data; return [...new Set(d.gallery.map(r => r.group))].sort((a, b) => a - b); }
+function vGallery() {
+  const d = S.data, sets = setsList();
+  return `<div class="head"><div><h1>Gallery</h1><p>Drop photos onto a set, link the set to a gig, and star the best one. Starred photos appear as favourites on the Gallery page.</p></div><button class="btn" data-act="newSet">+ New photo set</button></div>
+  ${sets.map(g => { const rows = sortBy(d.gallery.filter(r => r.group === g), 'order'), gig = d.gigs.find(x => x.gallery === g);
+    return `<section class="set" data-set="${g}"><div class="sh"><b>${esc(gig ? gig.title + (gig.year ? ', ' + gig.year : '') : 'Set ' + g + ': venue to confirm')}</b>
+    <label style="margin:0">Which gig was this?<select data-act="linkSet" data-g="${g}"><option value="">Not linked yet</option>${d.gigs.map((x, i) => `<option value="${i}" ${x === gig ? 'selected' : ''}>${esc(x.title)} (${esc(x.year)})</option>`).join('')}</select></label></div>
+    <div class="tiles">${rows.map(r => `<div class="tile ${r.top_pick === 'yes' ? 'top' : ''}"><img loading="lazy" alt="" src="${esc(src('img/photos/t/' + r.photo + '.webp'))}"><button class="star" data-act="star" data-p="${esc(r.photo)}" aria-label="${r.top_pick === 'yes' ? 'Top pick' : 'Make top pick'}">${r.top_pick === 'yes' ? '★' : '☆'}</button><button class="del" data-act="delPhoto" data-p="${esc(r.photo)}" aria-label="Remove photo">×</button></div>`).join('')}
+    <button class="add" data-act="addPhotos" data-g="${g}">+ Add photos</button></div></section>`; }).join('') || '<p class="muted">No photo sets yet.</p>'}`;
+}
+function wireGallery() { document.querySelectorAll('.set').forEach(el => bindDrop(el, f => addPhotos(Number(el.dataset.set), f))); }
+async function addPhotos(g, files) {
+  toast('Resizing ' + files.length + ' photo' + (files.length > 1 ? 's' : '') + '…');
+  const gig = S.data.gigs.find(x => x.gallery === g), base = gig ? slug(gig.title) : 'set-' + g;
+  let max = Math.max(0, ...S.data.gallery.filter(r => r.group === g).map(r => r.order || 0)), added = 0;
+  const has = S.data.gallery.some(r => r.group === g && r.top_pick === 'yes');
+  for (const f of files) {
+    try {
+      const name = base + '-' + stamp() + (added || '');
+      stage('img/photos/' + name + '.webp', await toWebp(f, 1600, .75)); stage('img/photos/t/' + name + '.webp', await toWebp(f, 700, .72));
+      S.data.gallery.push({ photo: name, group: g, place: '', year: '', top_pick: !has && !added ? 'yes' : '', order: ++max }); added++;
+    } catch { toast('Skipped a file that is not a picture.', true); }
+  }
+  if (added) { changed('Added ' + added + ' photo' + (added > 1 ? 's' : '') + ' to ' + (gig ? gig.title : 'set ' + g)); toast(added + ' added'); }
+  render();
+}
+function newSetDlg() {
+  openDlg(`<button class="close" type="button" data-act="close" aria-label="Close">×</button><h2>New photo set</h2><form id="f"><label>Which gig were these from?<select name="gig"><option value="">I will choose later</option>${S.data.gigs.map((x, i) => `<option value="${i}">${esc(x.title)} (${esc(x.year)})</option>`).join('')}</select></label>
+  <div class="drop" id="ns" tabindex="0" role="button"><b>Drop photos here</b>or click to choose them. Any size or format.</div><div class="actions"><span class="sp"></span><button class="btn ghost" type="button" data-act="close">Cancel</button></div></form>`);
+  const go = files => { const sel = $('#f select').value, d = S.data; let g;
+    if (sel !== '' && d.gigs[sel].gallery) g = d.gigs[sel].gallery; else { g = Math.max(0, ...setsList()) + 1; if (sel !== '') d.gigs[sel].gallery = g; }
+    closeDlg(); S.tab = 'gallery'; addPhotos(g, files); };
+  $('#ns').onclick = () => pickFiles(true, go); bindDrop($('#ns'), go);
+}
+
+/* contact details */
+function vSettings() {
+  const s = S.data.settings, dn = S.data.dance;
+  return `<div class="head"><div><h1>Contact details</h1><p>Used on the Book page and in the footer.</p></div></div>
+  <form id="sf" class="panel" style="max-width:640px"><label>Booking email<input type="email" name="email" value="${esc(s.booking_email)}"></label>
+  <label>Instagram (no @)<input type="text" name="ig" value="${esc(s.instagram)}"></label>
+  <label>Phone<input type="text" name="phone" value="${esc(s.phone)}"></label>
+  <label>The Cosmic Dance ticket link<input type="url" name="tix" value="${esc(s.cosmic_dance_booking_url || dn.booking_link)}"></label>
+  <div class="actions"><button class="btn" type="submit">Save</button></div></form>`;
+}
+document.addEventListener('submit', e => {
+  if (e.target.id !== 'sf') return; e.preventDefault(); const f = new FormData(e.target), s = S.data.settings;
+  s.booking_email = f.get('email').trim() || null; s.instagram = f.get('ig').trim().replace(/^@/, '') || null; s.phone = f.get('phone').trim() || null; s.cosmic_dance_booking_url = f.get('tix').trim() || null;
+  changed('Updated contact details'); toast('Saved. Publish when ready.'); render();
+});
+
+/* ---------- actions ---------- */
+const ACT = {
+  close: closeDlg,
+  newMember: () => memberDlg(''), editMember: d => memberDlg(d.i),
+  delMember: d => { const m = S.data.members[d.i]; if (!confirm('Remove ' + (m.name || 'this member') + ' from the site?')) return; S.data.members.splice(d.i, 1); changed('Removed member ' + m.name); closeDlg(); render(); },
+  newMusic: () => musicDlg(''), editMusic: d => musicDlg(d.i),
+  delMusic: d => { const m = S.data.music[d.i]; if (!confirm('Remove ' + m.title + ' from the site?')) return; S.data.music.splice(d.i, 1); changed('Removed release ' + m.title); closeDlg(); render(); },
+  newGig: () => gigDlg(''), editGig: d => gigDlg(d.i),
+  delGig: d => { const g = S.data.gigs[d.i]; if (!confirm('Remove ' + g.title + '? Its photos stay in the gallery as an unlinked set.')) return; S.data.gigs.splice(d.i, 1); changed('Removed gig ' + g.title); closeDlg(); render(); },
+  newSet: newSetDlg,
+  addPhotos: d => pickFiles(true, f => addPhotos(Number(d.g), f)),
+  star: d => { const r = S.data.gallery.find(x => x.photo === d.p); S.data.gallery.filter(x => x.group === r.group).forEach(x => x.top_pick = x === r && r.top_pick !== 'yes' ? 'yes' : ''); changed('Changed top pick in set ' + r.group); render(); },
+  delPhoto: d => { if (!confirm('Remove this photo from the gallery?')) return; const k = S.data.gallery.findIndex(x => x.photo === d.p), r = S.data.gallery[k];
+    S.data.gallery.splice(k, 1); unstage('img/photos/' + r.photo + '.webp'); unstage('img/photos/t/' + r.photo + '.webp');
+    if (r.top_pick === 'yes') { const n = sortBy(S.data.gallery.filter(x => x.group === r.group), 'order')[0]; if (n) n.top_pick = 'yes'; }
+    changed('Removed a photo from set ' + r.group); render(); },
+  publish
+};
+document.addEventListener('change', e => {
+  const s = e.target.closest('select[data-act=linkSet]'); if (!s) return; const g = Number(s.dataset.g), d = S.data;
+  d.gigs.forEach(x => { if (x.gallery === g) delete x.gallery; });
+  if (s.value !== '') { const gig = d.gigs[s.value]; if (gig.gallery && gig.gallery !== g) { d.gallery.filter(r => r.group === g).forEach(r => r.group = gig.gallery); } else gig.gallery = g; }
+  changed('Linked photo set ' + g + (s.value !== '' ? ' to ' + d.gigs[s.value].title : ' to no gig')); render();
+});
+
+async function publish() {
+  if (S.publishing || !S.log.length) return;
+  S.publishing = true; render();
+  const bar = p => { const el = $('#barfill'); if (el) el.style.width = p + '%'; };
+  try {
+    const files = []; for (const p of S.pending) files.push({ path: p, content: await b64(S.files.get(p).blob) }); for (const p of S.deletes) files.push({ path: p, delete: true });
+    const message = S.log.slice(0, 3).join('; ') + (S.log.length > 3 ? ` (+${S.log.length - 3} more)` : '');
+    const chunks = []; for (let i = 0; i < files.length; i += 24) chunks.push(files.slice(i, i + 24));
+    for (let i = 0; i < chunks.length; i++) { bar(Math.round(i / (chunks.length + 1) * 100)); await api('commit', { files: chunks[i], message: 'Photos: ' + message }); }
+    bar(90);
+    const r = await api('commit', { files: [], data: S.data, baseSha: S.sha, message });
+    S.sha = r.sha; S.pending.clear(); S.deletes.clear(); S.log = []; S.activity = null;
+    S.msg = 'Published. thecosmicboat.com will show the changes in about a minute.'; toast('Published!');
+  } catch (e) {
+    toast(e.code === 'conflict' ? e.message : 'Could not publish: ' + e.message, true);
+  }
+  S.publishing = false; render();
+}
+
+/* ---------- start ---------- */
+function setup(code) {
+  $('#nav').innerHTML = '';
+  const forbidden = code === 'forbidden' || code === 'unauthorized';
+  $('#main').innerHTML = forbidden
+    ? `<h1>You are not on the guest list</h1><p class="muted">This email address has not been given access. Ask the site owner to add it in Cloudflare Access.</p>`
+    : `<div class="setup"><h1>Almost there</h1><p class="muted">The Studio is built, but it needs three one-off settings before it can publish. They are in Cloudflare, and the full steps are in <code>admin/SETUP.md</code> in the site repository.</p>
+    <div class="panel"><ol><li>Create a GitHub access token for this repository (Contents: read and write).</li><li>Add it to Cloudflare Pages as the secret <code>GITHUB_TOKEN</code>.</li><li>Protect <code>/admin</code> and <code>/api</code> with Cloudflare Access, then add <code>CF_ACCESS_TEAM_DOMAIN</code>, <code>CF_ACCESS_AUD</code> and <code>ALLOWED_EMAILS</code>.</li></ol></div></div>`;
+  $('#who').textContent = 'Not signed in';
+}
+(async () => {
+  try {
+    S.me = (await api('me')).email; $('#who').textContent = 'Signed in as ' + S.me + '. Changes stay here until you press Publish.';
+    const r = await api('data'); S.data = r.data; S.sha = r.sha; render();
+  } catch (e) { setup(e.code); }
+})();

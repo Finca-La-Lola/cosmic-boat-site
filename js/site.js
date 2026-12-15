@@ -558,7 +558,7 @@ function boot() {
   addEventListener('hashchange', route);
   $('#lang').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; lang = b.dataset.l; try { localStorage.setItem('cb-lang', lang); } catch (x) {} render(true); });
   $('#burger').addEventListener('click', () => { const o = $('#links').classList.toggle('open'); $('#burger').setAttribute('aria-expanded', o); });
-  fetch('data/data.json').then(r => r.json()).then(d => { D = d; sizeSky(); route(); requestAnimationFrame(frame); });
+  fetch('data/data.json').then(r => r.json()).then(d => { ['members', 'music', 'gigs'].forEach(k => d[k] = (d[k] || []).filter(x => !x.draft)); D = d; sizeSky(); route(); requestAnimationFrame(frame); });
 }
 boot();
 })();
