@@ -5,3 +5,4 @@ README.md
 admin/SETUP.md
 node_modules
 .git
+.wrangler
