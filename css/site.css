@@ -389,3 +389,5 @@ form.bf{display:grid;grid-template-columns:1fr 1fr;gap:16px;background:var(--pan
 .vc .chips{margin-top:auto;display:flex;flex-wrap:wrap;gap:12px}
 .upc .uimg{display:block}.upc img{aspect-ratio:3/4;object-fit:cover;object-position:center 6%}
 .upc .chips{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}
+
+.vm{flex-direction:column;gap:14px}.vm .vlink{color:var(--gold);font-weight:700;font-size:.9rem;letter-spacing:.06em;text-decoration:none}.vm .vlink:hover{text-decoration:underline}

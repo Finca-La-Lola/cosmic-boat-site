@@ -60,7 +60,8 @@ function vfacade(id, title, i = 0, date = '') {
 }
 function openVid(id, title) {
   const m = $('#vm'); vmFocus = document.activeElement;
-  $('.vbox', m).innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0" title="${esc(title || 'Video')}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+  $('.vbox', m).innerHTML = `<iframe src="https://www.youtube.com/embed/${id}?autoplay=1&rel=0&playsinline=1" title="${esc(title || 'Video')}" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+  $('.vlink', m).href = `https://www.youtube.com/watch?v=${id}`;
   m.classList.add('open'); document.documentElement.style.overflow = 'hidden'; $('.xbtn', m).focus();
 }
 function closeVid() {
