@@ -1074,30 +1074,6 @@
    "order": 6
   },
   {
-   "photo": "gallery-group-3-a",
-   "group": 3,
-   "place": "",
-   "year": "",
-   "top_pick": "yes",
-   "order": 7
-  },
-  {
-   "photo": "gallery-group-3-b",
-   "group": 3,
-   "place": "",
-   "year": "",
-   "top_pick": "no",
-   "order": 8
-  },
-  {
-   "photo": "gallery-group-3-c",
-   "group": 3,
-   "place": "",
-   "year": "",
-   "top_pick": "no",
-   "order": 9
-  },
-  {
    "photo": "gallery-group-4-a",
    "group": 4,
    "place": "",
@@ -1160,6 +1136,398 @@
    "year": "",
    "top_pick": "no",
    "order": 17
+  },
+  {
+   "photo": "set-7-mxozfr9c",
+   "group": 7,
+   "place": "",
+   "year": "",
+   "top_pick": "yes",
+   "order": 1
+  },
+  {
+   "photo": "set-7-mxozfrdi1",
+   "group": 7,
+   "place": "",
+   "year": "",
+   "top_pick": "",
+   "order": 2
+  },
+  {
+   "photo": "set-7-mxozfrig2",
+   "group": 7,
+   "place": "",
+   "year": "",
+   "top_pick": "",
+   "order": 3
+  },
+  {
+   "photo": "set-7-mxozfrmp3",
+   "group": 7,
+   "place": "",
+   "year": "",
+   "top_pick": "",
+   "order": 4
+  },
+  {
+   "photo": "set-7-mxozfrqv4",
+   "group": 7,
+   "place": "",
+   "year": "",
+   "top_pick": "",
+   "order": 5
+  },
+  {
+   "photo": "set-7-mxozfruo5",
+   "group": 7,
+   "place": "",
+   "year": "",
+   "top_pick": "",
+   "order": 6
+  },
+  {
+   "photo": "set-7-mxozfryh6",
+   "group": 7,
+   "place": "",
+   "year": "",
+   "top_pick": "",
+   "order": 7
+  },
+  {
+   "photo": "set-7-mxozfs2o7",
+   "group": 7,
+   "place": "",
+   "year": "",
+   "top_pick": "",
+   "order": 8
+  },
+  {
+   "photo": "jardin-amara-malaga-mxozqzjh",
+   "group": 4,
+   "place": "",
+   "year": "",
+   "top_pick": "",
+   "order": 13
+  },
+  {
+   "photo": "jardin-amara-malaga-mxozqzoh1",
+   "group": 4,
+   "place": "",
+   "year": "",
+   "top_pick": "",
+   "order": 14
+  },
+  {
+   "photo": "jardin-amara-malaga-mxozqzsb2",
+   "group": 4,
+   "place": "",
+   "year": "",
+   "top_pick": "",
+   "order": 15
+  },
+  {
+   "photo": "jardin-amara-malaga-mxozqzw33",
+   "group": 4,
+   "place": "",
+   "year": "",
+   "top_pick": "",
+   "order": 16
+  },
+  {
+   "photo": "jardin-amara-malaga-mxozqzzo4",
+   "group": 4,
+   "place": "",
+   "year": "",
+   "top_pick": "",
+   "order": 17
+  },
+  {
+   "photo": "set-2-mxozy9uh",
+   "group": 2,
+   "place": "",
+   "year": "",
+   "top_pick": "",
+   "order": 7
+  },
+  {
+   "photo": "set-2-mxozyabk1",
+   "group": 2,
+   "place": "",
+   "year": "",
+   "top_pick": "",
+   "order": 8
+  },
+  {
+   "photo": "set-2-mxozyavm2",
+   "group": 2,
+   "place": "",
+   "year": "",
+   "top_pick": "",
+   "order": 9
+  },
+  {
+   "photo": "set-2-mxozybct3",
+   "group": 2,
+   "place": "",
+   "year": "",
+   "top_pick": "",
+   "order": 10
+  },
+  {
+   "photo": "set-2-mxozybss4",
+   "group": 2,
+   "place": "",
+   "year": "",
+   "top_pick": "",
+   "order": 11
+  },
+  {
+   "photo": "set-2-mxozycce5",
+   "group": 2,
+   "place": "",
+   "year": "",
+   "top_pick": "",
+   "order": 12
+  },
+  {
+   "photo": "aho-cultura-malaga-mxp014ls",
+   "group": 8,
+   "place": "",
+   "year": "",
+   "top_pick": "yes",
+   "order": 1
+  },
+  {
+   "photo": "aho-cultura-malaga-mxp015cl1",
+   "group": 8,
+   "place": "",
+   "year": "",
+   "top_pick": "",
+   "order": 2
+  },
+  {
+   "photo": "aho-cultura-malaga-mxp0164f2",
+   "group": 8,
+   "place": "",
+   "year": "",
+   "top_pick": "",
+   "order": 3
+  },
+  {
+   "photo": "aho-cultura-malaga-mxp0172k3",
+   "group": 8,
+   "place": "",
+   "year": "",
+   "top_pick": "",
+   "order": 4
+  },
+  {
+   "photo": "aho-cultura-malaga-mxp017z64",
+   "group": 8,
+   "place": "",
+   "year": "",
+   "top_pick": "",
+   "order": 5
+  },
+  {
+   "photo": "aho-cultura-malaga-mxp018rp5",
+   "group": 8,
+   "place": "",
+   "year": "",
+   "top_pick": "",
+   "order": 6
+  },
+  {
+   "photo": "aho-cultura-malaga-mxp019og6",
+   "group": 8,
+   "place": "",
+   "year": "",
+   "top_pick": "",
+   "order": 7
+  },
+  {
+   "photo": "aho-cultura-malaga-mxp01am97",
+   "group": 8,
+   "place": "",
+   "year": "",
+   "top_pick": "",
+   "order": 8
+  },
+  {
+   "photo": "aho-cultura-malaga-mxp01bij8",
+   "group": 8,
+   "place": "",
+   "year": "",
+   "top_pick": "",
+   "order": 9
+  },
+  {
+   "photo": "aho-cultura-malaga-mxp01cja9",
+   "group": 8,
+   "place": "",
+   "year": "",
+   "top_pick": "",
+   "order": 10
+  },
+  {
+   "photo": "aho-cultura-malaga-mxp01dh110",
+   "group": 8,
+   "place": "",
+   "year": "",
+   "top_pick": "",
+   "order": 11
+  },
+  {
+   "photo": "the-cosmic-dance-mxp08hz9",
+   "group": 9,
+   "place": "",
+   "year": "",
+   "top_pick": "yes",
+   "order": 1
+  },
+  {
+   "photo": "the-cosmic-dance-mxp08i6g1",
+   "group": 9,
+   "place": "",
+   "year": "",
+   "top_pick": "",
+   "order": 2
+  },
+  {
+   "photo": "the-cosmic-dance-mxp08ici2",
+   "group": 9,
+   "place": "",
+   "year": "",
+   "top_pick": "",
+   "order": 3
+  },
+  {
+   "photo": "the-cosmic-dance-mxp08ijf3",
+   "group": 9,
+   "place": "",
+   "year": "",
+   "top_pick": "",
+   "order": 4
+  },
+  {
+   "photo": "the-cosmic-dance-mxp08ipa4",
+   "group": 9,
+   "place": "",
+   "year": "",
+   "top_pick": "",
+   "order": 5
+  },
+  {
+   "photo": "the-cosmic-dance-mxp08iuh5",
+   "group": 9,
+   "place": "",
+   "year": "",
+   "top_pick": "",
+   "order": 6
+  },
+  {
+   "photo": "the-cosmic-dance-mxp08izi6",
+   "group": 9,
+   "place": "",
+   "year": "",
+   "top_pick": "",
+   "order": 7
+  },
+  {
+   "photo": "the-cosmic-dance-mxp08j4d7",
+   "group": 9,
+   "place": "",
+   "year": "",
+   "top_pick": "",
+   "order": 8
+  },
+  {
+   "photo": "the-cosmic-dance-mxp08j8w8",
+   "group": 9,
+   "place": "",
+   "year": "",
+   "top_pick": "",
+   "order": 9
+  },
+  {
+   "photo": "the-cosmic-dance-mxp08je09",
+   "group": 9,
+   "place": "",
+   "year": "",
+   "top_pick": "",
+   "order": 10
+  },
+  {
+   "photo": "the-cosmic-dance-mxp08jiq10",
+   "group": 9,
+   "place": "",
+   "year": "",
+   "top_pick": "",
+   "order": 11
+  },
+  {
+   "photo": "the-cosmic-dance-mxp08jml11",
+   "group": 9,
+   "place": "",
+   "year": "",
+   "top_pick": "",
+   "order": 12
+  },
+  {
+   "photo": "the-cosmic-dance-mxp08jr112",
+   "group": 9,
+   "place": "",
+   "year": "",
+   "top_pick": "",
+   "order": 13
+  },
+  {
+   "photo": "meknes-mxp0bnp1",
+   "group": 6,
+   "place": "",
+   "year": "",
+   "top_pick": "",
+   "order": 18
+  },
+  {
+   "photo": "meknes-mxp0bo5p1",
+   "group": 6,
+   "place": "",
+   "year": "",
+   "top_pick": "",
+   "order": 19
+  },
+  {
+   "photo": "meknes-mxp0bolm2",
+   "group": 6,
+   "place": "",
+   "year": "",
+   "top_pick": "",
+   "order": 20
+  },
+  {
+   "photo": "meknes-mxp0boz33",
+   "group": 6,
+   "place": "",
+   "year": "",
+   "top_pick": "",
+   "order": 21
+  },
+  {
+   "photo": "meknes-mxp0bpau4",
+   "group": 6,
+   "place": "",
+   "year": "",
+   "top_pick": "",
+   "order": 22
+  },
+  {
+   "photo": "meknes-mxp0bprb5",
+   "group": 6,
+   "place": "",
+   "year": "",
+   "top_pick": "",
+   "order": 23
   }
  ],
  "gigs": [
@@ -1223,15 +1591,6 @@
    "description_en": ""
   },
   {
-   "id": "tours22",
-   "sort": 2022.3,
-   "year": "2022",
-   "title": "Tours",
-   "place": "Tours, France",
-   "venue": "",
-   "description_en": ""
-  },
-  {
    "id": "tours23",
    "sort": 2023.1,
    "year": "2023",
@@ -1283,9 +1642,9 @@
   },
   {
    "id": "amara",
-   "sort": 2024.1,
-   "year": "2024",
-   "title": "Málaga",
+   "sort": 2025.6725,
+   "year": 2025,
+   "title": "Jardín Amara, Málaga",
    "place": "Málaga, Spain",
    "venue": "Jardín Amara",
    "description_en": "",
@@ -1296,7 +1655,15 @@
      "title": "Introduction Amara"
     }
    ],
-   "gallery_caption": "Jardín Amara, Málaga"
+   "gallery_caption": "Jardín Amara, Málaga",
+   "status": "past",
+   "date": "2025-09-27",
+   "date_text": "27 September 2025",
+   "date_text_en": "27 September 2025",
+   "date_text_es": "27 de septiembre de 2025",
+   "date_text_fr": "27 septembre 2025",
+   "todo": "tidy",
+   "poster": "jardin-amara-malaga-poster-mxozqhco"
   },
   {
    "id": "monaco",
@@ -1337,19 +1704,22 @@
   },
   {
    "id": "aho",
-   "sort": 2025.2,
+   "sort": 2025.5,
    "year": "2025",
-   "title": "Málaga",
+   "title": "Aho Cultura, Málaga",
    "place": "Málaga, Spain",
    "venue": "Aho Cultura",
-   "description_en": ""
+   "description_en": "",
+   "status": "past",
+   "todo": "tidy",
+   "poster": "aho-cultura-malaga-poster-mxozsx61",
+   "gallery": 8
   },
   {
    "id": "navis",
-   "sort": 2025.3,
+   "sort": 2025.5,
    "year": "2025",
-   "date_text": "29 Nov 2025",
-   "title": "Mijas",
+   "title": "Espacio Navis, Mijas",
    "place": "Mijas, Málaga",
    "venue": "Espacio Navis",
    "description_en": "An improvisation night at Espacio Navis.",
@@ -1361,9 +1731,10 @@
    ],
    "description_es": "Una noche de improvisación en Espacio Navis.",
    "description_fr": "Une soirée d'improvisation à l'Espacio Navis.",
-   "date_text_en": "29 Nov 2025",
-   "date_text_es": "29 nov 2025",
-   "date_text_fr": "29 nov. 2025"
+   "status": "past",
+   "todo": "tidy",
+   "poster": "espacio-navis-mijas-poster-mxozmqoe",
+   "gallery": 7
   },
   {
    "id": "meknes",
@@ -1388,6 +1759,26 @@
    "date_text_en": "Nov 2025 to Jan 2026",
    "date_text_es": "De noviembre de 2025 a enero de 2026",
    "date_text_fr": "De novembre 2025 à janvier 2026"
+  },
+  {
+   "id": "the-cosmic-dance-2026",
+   "sort": 2026.74,
+   "year": 2026,
+   "title": "The Cosmic Dance",
+   "place": "Archidona, Spain",
+   "venue": "Finca La Lola",
+   "description_en": "The Cosmic Dance is our gathering at Finca La Lola in the hills above Archidona, near Málaga. Musicians, dancers, artists and dreamers arrive from around the world for a day of song, dance and play.",
+   "status": "past",
+   "lineup": "The Cosmic Boat",
+   "time": "12:00",
+   "date": "2026-10-24",
+   "date_text": "24 October 2026",
+   "date_text_en": "24 October 2026",
+   "date_text_es": "24 de octubre de 2026",
+   "date_text_fr": "24 octobre 2026",
+   "todo": "tidy",
+   "poster": "the-cosmic-dance-poster-mxp074g0",
+   "gallery": 9
   }
  ],
  "dance": {
@@ -1552,5 +1943,17 @@
     "show": false
    }
   ]
+ },
+ "gallery_sets": {
+  "1": {
+   "title": "Morocco 2025"
+  },
+  "2": {
+   "title": "Alvaro House"
+  },
+  "7": {
+   "title": "Espacio Nevis",
+   "year": "2025"
+  }
  }
 }
