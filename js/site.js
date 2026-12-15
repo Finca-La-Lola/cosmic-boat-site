@@ -531,7 +531,7 @@ function updateRail(p) {
   rail.boat.style.transform = `translate(${pt.x}px,${pt.y}px)`;
   const hero = $('.hero'), box = $('#rail');
   if (rail.sail) {
-    if (!hero || reduce) { rail.sail.style.display = 'none'; rail.boat.style.opacity = 1; }
+    if (!hero || reduce || view !== 'home') { rail.sail.style.display = 'none'; rail.boat.style.opacity = 1; }
     else {
       const br = box.getBoundingClientRect(), W0 = hero.offsetTop + hero.offsetHeight - 34, D = W0 - (br.top + 12), e = D > 0 ? clamp(scrollY / D, 0, 1) : 1;
       if (e >= 1) { rail.sail.style.display = 'none'; rail.boat.style.opacity = 1; }
@@ -645,7 +645,7 @@ function sizeSky() {
   const dpr = Math.min(2, devicePixelRatio || 1); W = innerWidth; Hh = innerHeight;
   cv.width = W * dpr; cv.height = Hh * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0);
   stars = Array.from({ length: Math.min(190, Math.round(W * Hh / 8500)) }, () => ({ x: Math.random() * W, y: Math.random() * Hh, r: .4 + Math.random() * 1.3, ph: Math.random() * 6.28, sp: .6 + Math.random() * 1.6, ly: .02 + Math.random() * .12, gold: Math.random() < .12 }));
-  neb = mkNebula(Math.round(W * .6), Math.round(Hh * .6)); river = mkRiver(Math.round(W * 1.5), Math.round(Hh * 1.4)); swirl = mkSwirl(380); worm = mkWorm(460); aur = mkAurora(Math.round(W * 1.4), Math.round(Hh * .9));
+  neb = mkNebula(Math.round(W * .6), Math.round(Hh * .6)); river = mkRiver(Math.round(W * 1.5), Math.round(Hh * 1.4)); swirl = mkSwirl(380); aur = mkAurora(Math.round(W * 1.4), Math.round(Hh * .9));
 }
 function drawSky(ts, p) {
   const [c1, c2] = skyCols(p), g = cx.createLinearGradient(0, 0, 0, Hh);
@@ -658,8 +658,6 @@ function drawSky(ts, p) {
     const s = Math.min(W, Hh) * sc * (W < 700 ? 1.1 : 1), x = W * fx + Math.sin(T / 11 + ph) * 18, y = Hh * fy + Math.sin(scrollY / 800 + ph) * 50 + Math.cos(T / 13 + ph) * 12;
     cx.save(); cx.translate(x, y); cx.rotate(dir * ts * sp * 60 + ph); cx.globalAlpha = .3; cx.drawImage(swirl, -s / 2, -s / 2, s, s); cx.restore();
   });
-  { const s = Math.min(W, Hh) * (W < 700 ? .7 : .55), x = W * .66 + Math.sin(T / 17) * 14, y = Hh * .64 + Math.sin(scrollY / 900 + 1) * 60 + Math.cos(T / 19) * 10;
-    cx.save(); cx.translate(x, y); cx.rotate(-.35 + Math.sin(T / 25) * .05); cx.globalAlpha = .55; cx.drawImage(worm, -s / 2, -s / 2, s, s); cx.restore(); }
   cx.lineWidth = .8; CONS.forEach((pts, ci) => {
     const oy = -((scrollY * (.025 + ci * .01)) % (Hh * 1.2)); cx.strokeStyle = 'rgba(190,215,255,.16)'; cx.beginPath();
     pts.forEach(([fx, fy], i) => { const px = W * fx, py = ((Hh * fy + oy) % Hh + Hh) % Hh; i ? cx.lineTo(px, py) : cx.moveTo(px, py); }); cx.stroke();
