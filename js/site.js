@@ -496,15 +496,18 @@ let rail = { len: 0, chapters: [], wk: null, boat: null };
 function buildRail() {
   const box = $('#rail'); if (!box || getComputedStyle(box).display === 'none') return;
   const H = box.clientHeight; let d = '';
-  for (let y = 0; y <= H; y += 5) d += (y ? 'L' : 'M') + (22 + 8 * Math.sin(y / 34)).toFixed(1) + ' ' + y + ' ';
-  box.innerHTML = `<svg viewBox="0 0 44 ${H}" aria-hidden="true"><path class="trk" d="${d}"/><path class="wk" d="${d}"/><g id="stops"></g></svg><div id="boat">${BOAT}</div><div id="sail">${BOAT}</div>`;
+  for (let y = 0; y <= H; y += 5) d += (y ? 'L' : 'M') + (22 + 9 * Math.sin(y / 34) + 4 * Math.sin(y / 13 + 1)).toFixed(1) + ' ' + y + ' ';
+  let deco = ''; for (let y = 60; y < H - 20; y += 78) { const x = (y / 78 | 0) % 2 ? 4 : 36; deco += `<path class="wv" d="M${x - 5} ${y} q2.5 -3.5 5 0 t5 0"/>`; }
+  const compass = `<g class="cmp" transform="translate(22 -26)"><circle r="12"/><path d="M0 -11 L2.4 0 L0 11 L-2.4 0Z M-11 0 L0 -2.4 L11 0 L0 2.4Z"/><text y="-15" text-anchor="middle">N</text></g>`;
+  const end = `<g class="xend" transform="translate(${(22 + 9 * Math.sin(H / 34) + 4 * Math.sin(H / 13 + 1)).toFixed(1)} ${H + 14})"><path d="M-6 -6 L6 6 M6 -6 L-6 6"/></g>`;
+  box.innerHTML = `<svg viewBox="0 0 44 ${H}" aria-hidden="true">${deco}${compass}<path class="trk" d="${d}"/><path class="wk" d="${d}"/>${end}<g id="stops"></g></svg><div id="boat">${BOAT}</div><div id="sail">${BOAT}</div>`;
   const wk = $('.wk', box); rail.wk = wk; rail.len = wk.getTotalLength(); rail.boat = $('#boat', box); rail.sail = $('#sail', box); wk.style.strokeDasharray = rail.len;
   const docH = document.documentElement.scrollHeight - innerHeight, g = $('#stops', box);
   rail.chapters = $$('[data-chapter]').map(el => ({ name: el.dataset.chapter, top: el.getBoundingClientRect().top + scrollY }));
   rail.chapters.forEach(c => {
     c.p = clamp(c.top / Math.max(1, docH), 0, 1); const pt = wk.getPointAtLength(c.p * rail.len);
-    const ci = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
-    ci.setAttribute('cx', pt.x); ci.setAttribute('cy', pt.y); ci.setAttribute('r', 5.5); ci.setAttribute('class', 'stop');
+    const ci = document.createElementNS('http://www.w3.org/2000/svg', 'g'); ci.setAttribute('class', 'stop'); ci.setAttribute('transform', `translate(${pt.x} ${pt.y})`);
+    ci.innerHTML = '<circle r="7.5"/><path d="M-3 -3 L3 3 M3 -3 L-3 3"/>';
     ci.addEventListener('click', () => scrollTo({ top: Math.max(0, c.top - 60), behavior: reduce ? 'instant' : 'smooth' }));
     g.appendChild(ci); c.dot = ci;
     const lb = document.createElement('div'); lb.className = 'lbl'; lb.style.top = (pt.y - 12) + 'px'; lb.textContent = c.name; box.appendChild(lb); c.lbl = lb;
