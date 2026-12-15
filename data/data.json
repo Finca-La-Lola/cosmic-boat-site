@@ -253,7 +253,7 @@
   {
    "order": 1,
    "title": "Corasol",
-   "year": 2017,
+   "year": "2017",
    "format_en": "Trip-Hop Fusion Album",
    "format_es": "Álbum de fusión trip-hop",
    "description_en": "Our first album, born through crowdfunding and shaped by 22 artists from around the world.",
@@ -261,7 +261,7 @@
    "cover": "corasol",
    "spotify": null,
    "youtube": null,
-   "bandcamp": null,
+   "bandcamp": "https://thecosmicboat.bandcamp.com/album/the-cosmic-boat-corasol",
    "featured": null,
    "format_fr": "Album de fusion trip-hop",
    "description_fr": "Notre premier album, né d'un financement participatif et façonné par 22 artistes du monde entier."
@@ -325,15 +325,15 @@
   {
    "order": 4,
    "title": "Caohagan Island",
-   "year": 2019,
+   "year": "2019",
    "format_en": "Charity World Album",
    "format_es": "Álbum solidario de música del mundo",
    "description_en": "Made with 15 artists to fund school supplies and medical resources for a small island community in the Philippines.",
    "description_es": "Creado con 15 artistas para financiar material escolar y recursos médicos para una pequeña comunidad insular en Filipinas.",
-   "cover": null,
+   "cover": "caohagan-island-mxoyx9ok",
    "spotify": null,
    "youtube": null,
-   "bandcamp": null,
+   "bandcamp": "https://thecosmicboat.bandcamp.com/album/caohagan-island",
    "featured": null,
    "format_fr": "Album solidaire de musiques du monde",
    "description_fr": "Réalisé avec 15 artistes pour financer des fournitures scolaires et des ressources médicales pour une petite communauté insulaire des Philippines."
@@ -346,29 +346,13 @@
    "format_es": "Viaje sonoro ambiental",
    "description_en": "A sonic journey blending improvisation, musical relaxation, and poetry inspired by the elements of nature.",
    "description_es": "Un viaje sonoro que mezcla improvisación, relajación musical y poesía inspirada en los elementos de la naturaleza.",
-   "cover": null,
+   "cover": "graines-de-reves-semillas-de-suenos-mxoyxlz6",
    "spotify": null,
    "youtube": null,
-   "bandcamp": null,
+   "bandcamp": "https://thecosmicboat.bandcamp.com/album/resonance-april-8th-2020-graines-de-r-ves",
    "featured": null,
    "format_fr": "Voyage sonore ambient",
    "description_fr": "Un voyage sonore mêlant improvisation, relaxation musicale et poésie inspirée des éléments de la nature."
-  },
-  {
-   "order": 6,
-   "title": "Singles",
-   "year": "2020-2026",
-   "format_en": "8-Track Collection",
-   "format_es": "Colección de 8 temas",
-   "description_en": "Standalone singles shaped by different collaborators, spanning a genuinely eclectic musical range.",
-   "description_es": "Sencillos independientes marcados por distintos colaboradores, con un abanico musical verdaderamente ecléctico.",
-   "cover": null,
-   "spotify": null,
-   "youtube": null,
-   "bandcamp": "https://thecosmicboat.bandcamp.com/music",
-   "featured": null,
-   "format_fr": "Collection de 8 titres",
-   "description_fr": "Des singles indépendants façonnés par différents collaborateurs, couvrant un éventail musical véritablement éclectique."
   },
   {
    "title": "Isla Baja Tenerife",
@@ -719,9 +703,17 @@
   "tagline_en": null,
   "tagline_es": null,
   "hero_video_url": null,
-  "cosmic_dance_booking_url": null,
+  "cosmic_dance_booking_url": "https://fincalalola.com/the-cosmic-dance/",
   "website_url": null,
-  "web3forms_key": "74ac781f-4159-4930-b5ae-5df646473602"
+  "web3forms_key": "74ac781f-4159-4930-b5ae-5df646473602",
+  "spotify": "https://open.spotify.com/artist/39kqnDreHobQIToGwOZm3s?si=CWcPouBNQA2G3njdXEIgxA",
+  "promo_bio_en": null,
+  "promo_facts_en": null,
+  "press_kit_url": null,
+  "analytics_token": null,
+  "legal_name": null,
+  "legal_id": null,
+  "legal_address": null
  },
  "text": {
   "home-title": {
