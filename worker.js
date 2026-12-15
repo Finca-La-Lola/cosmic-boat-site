@@ -1,4 +1,4 @@
-// Cosmic Boat admin API (Cloudflare Pages Function).
+// Cosmic Boat admin API (Cloudflare Worker, runs only for /api/*; everything else is static files).
 // Every request must carry a valid Cloudflare Access login for an allowed email.
 // Changes are committed to GitHub; Cloudflare Pages then rebuilds the live site.
 
@@ -106,7 +106,7 @@ async function commit(env, body, who) {
   return out({ ok: true, commit: c.sha, sha: nd });
 }
 
-export async function onRequest({ request, env }) {
+async function handle(request, env) {
   try {
     const url = new URL(request.url);
     const route = url.pathname.replace(/^\/api\/?/, '').replace(/\/$/, '');
@@ -132,3 +132,11 @@ export async function onRequest({ request, env }) {
     return out({ error: 'Something went wrong talking to GitHub: ' + (e.message || e) }, 502);
   }
 }
+
+export default {
+  async fetch(request, env) {
+    const p = new URL(request.url).pathname;
+    if (p === '/api' || p.startsWith('/api/')) return handle(request, env);
+    return env.ASSETS ? env.ASSETS.fetch(request) : new Response('Not found', { status: 404 });
+  }
+};

@@ -8,4 +8,4 @@ Static site, no build step. Deployed with Cloudflare Pages.
 
 ## The Studio (admin)
 
-`/admin` is a private dashboard for members, music, gigs, gallery and contact details. It edits `data/data.json` and the photos, then publishes everything as a single commit (Cloudflare rebuilds the site). The login is Cloudflare Access; the save step (`functions/api/[[path]].js`) verifies it again. Setup steps: `admin/SETUP.md`. Entries flagged `"todo": "tidy"` are waiting for Claude to tidy the wording and add Spanish and French; `"draft": true` hides an entry from the live site.
+`/admin` is a private dashboard for members, music, gigs, gallery and contact details. It edits `data/data.json` and the photos, then publishes everything as a single commit (Cloudflare rebuilds the site). The login is Cloudflare Access; the save step (`worker.js`) verifies it again. Setup steps: `admin/SETUP.md`. Entries flagged `"todo": "tidy"` are waiting for Claude to tidy the wording and add Spanish and French; `"draft": true` hides an entry from the live site.
