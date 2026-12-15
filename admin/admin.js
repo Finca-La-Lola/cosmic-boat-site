@@ -78,7 +78,7 @@ function counts() { const d = S.data; return { members: d.members.length, music:
 function renderNav() {
   if (!S.data) return;
   const c = counts(), n = S.log.length;
-  const items = [['overview', 'Overview', n ? n : '', n], ['pages', 'Pages', ''], ['members', 'Members', c.members], ['music', 'Music', c.music], ['gigs', 'Gigs', c.gigs], ['gallery', 'Gallery', c.gallery + ' sets'], ['settings', 'Contact details', '']];
+  const items = [['overview', 'Overview', n ? n : '', n], ['pages', 'Pages', ''], ['members', 'Members', c.members], ['music', 'Music', c.music], ['gigs', 'Gigs', c.gigs], ['enquiries', 'Enquiries', unread() || '', unread()], ['gallery', 'Gallery', c.gallery + ' sets'], ['settings', 'Contact details', '']];
   $('#nav').innerHTML = items.map(([k, l, b, hot]) => `<button data-tab="${k}" ${S.tab === k ? 'aria-current="page"' : ''}><span>${l}</span>${b !== '' ? `<span class="n ${hot ? 'hot' : ''}">${esc(b)}</span>` : ''}</button>`).join('');
 }
 document.addEventListener('click', e => {
@@ -90,11 +90,17 @@ window.addEventListener('beforeunload', e => { if (S.log.length) { e.preventDefa
 /* ---------- views ---------- */
 function render() {
   renderNav();
-  const v = { overview: vOverview, pages: vPages, members: vMembers, music: vMusic, gigs: vGigs, gallery: vGallery, settings: vSettings }[S.tab];
+  const v = { overview: vOverview, pages: vPages, members: vMembers, music: vMusic, gigs: vGigs, enquiries: vEnquiries, gallery: vGallery, settings: vSettings }[S.tab];
   $('#main').innerHTML = v(); $('#main').classList.toggle('ov', S.tab === 'overview');
   if (S.tab === 'gallery') wireGallery();
   if (S.tab === 'overview' && !S.activity) loadActivity();
 }
+async function loadExtra() {
+  try { S.stats = await api('stats?days=30'); } catch { S.stats = { enabled: false }; }
+  try { S.enq = await api('enquiries'); } catch { S.enq = { enabled: false, items: [] }; }
+  render();
+}
+const unread = k => ((S.enq && S.enq.items) || []).filter(x => x.status === 'new' && (!k || x.kind === k)).length;
 async function loadActivity() { try { S.activity = (await api('log')).log; } catch { S.activity = []; } if (S.tab === 'overview') { const el = $('#activity'); if (el) el.innerHTML = activityHtml(); } }
 const activityHtml = () => (S.activity || []).map(l => `<div class="log">${esc(l.message.replace(/^Admin: /, ''))}<small>${esc(new Date(l.date).toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short' }))}${l.admin ? '' : ' · site update by Claude'}</small></div>`).join('') || '<div class="log muted">Nothing yet.</div>';
 
@@ -119,11 +125,57 @@ function todoPanel(td) {
   return `<div class="ttabs" role="tablist">${TT.filter(([k]) => n(k)).map(([k, l]) => `<button type="button" role="tab" data-act="ttab" data-k="${k}" aria-selected="${k === S.ttab}">${l} <span>${n(k)}</span></button>`).join('')}</div>`
     + td.filter(x => x[2] === S.ttab).map(x => `<div class="todo"><i></i><div style="flex:1;min-width:0"><b>${esc(x[0])}</b><small>${esc(x[1])}</small></div><button class="btn ghost" data-tab="${x[2]}" style="padding:6px 16px;min-height:36px">Open</button></div>`).join('');
 }
+const sum = (rows, k) => rows.reduce((n, r) => n + (r[k] || 0), 0);
+function topOf(rows, k, n = 4) { const m = {}; rows.forEach(r => Object.entries(r[k] || {}).forEach(([x, v]) => m[x] = (m[x] || 0) + v)); return Object.entries(m).sort((a, b) => b[1] - a[1]).slice(0, n); }
+function spark(rows) {
+  const v = rows.map(r => r.visits || 0), mx = Math.max(1, ...v), w = 300, h = 54;
+  const pts = v.map((y, i) => [(i / Math.max(1, v.length - 1)) * w, h - 4 - (y / mx) * (h - 10)]);
+  const d = pts.map((p, i) => (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join(' ');
+  return `<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" class="spark"><path d="${d} L${w} ${h} L0 ${h}Z" fill="rgba(227,183,91,.14)"/><path d="${d}" fill="none" stroke="#E3B75B" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>`;
+}
+function nextGig() {
+  const up = S.data.gigs.filter(g => g.status === 'upcoming' && !g.draft && g.date && g.date >= today()).sort((a, b) => a.date.localeCompare(b.date))[0];
+  if (!up) return null; const days = Math.round((new Date(up.date) - new Date(today())) / 864e5);
+  return { g: up, days };
+}
+function statsHead() {
+  const st = S.stats, rows = (st && st.days) || [], last7 = rows.slice(-7), prev7 = rows.slice(-14, -7), ng = nextGig();
+  const v7 = sum(last7, 'visits'), p7 = sum(prev7, 'visits'), delta = p7 ? Math.round((v7 - p7) / p7 * 100) : null;
+  const card = (b, s, extra = '') => `<div class="stat"><b>${b}</b><span>${s}</span>${extra}</div>`;
+  const off = !st ? card('…', 'Loading visitor counts') : st.enabled ? '' : '<div class="stat" style="grid-column:span 2"><span>Visitor counts need the Cloudflare KV store. They switch on by themselves after the next deploy.</span></div>';
+  return `<div class="stats">${st && st.enabled ? card(v7, 'Visits, last 7 days', delta === null ? '' : `<small class="${delta >= 0 ? 'up' : 'dn'}">${delta >= 0 ? '▲' : '▼'} ${Math.abs(delta)}% on the week before</small>`) + card(sum(last7, 'views'), 'Page views, last 7 days') : off}
+    ${card(unread('book'), 'New gig enquiries', unread('book') ? '<button class="lnk" data-tab="enquiries">Open</button>' : '')}${card(unread('hello'), 'New messages', unread('hello') ? '<button class="lnk" data-tab="enquiries">Open</button>' : '')}
+    ${ng ? card(ng.days === 0 ? 'Today' : ng.days + ' day' + (ng.days > 1 ? 's' : ''), 'Until ' + esc(ng.g.title), `<small>${esc(ng.g.date_text_en || ng.g.date)}</small>`) : card('None', 'Upcoming gigs listed', '<button class="lnk" data-tab="gigs">Add one</button>')}</div>
+  ${st && st.enabled && rows.length ? `<div class="statrow"><div class="panel"><h2 style="font-size:20px;margin-bottom:4px">Visits, last 30 days</h2>${spark(rows)}<div class="muted" style="font-size:12px">${sum(rows, 'visits')} visits · ${sum(rows, 'views')} page views</div></div>
+    <div class="panel"><h2 style="font-size:20px;margin-bottom:6px">Most visited</h2>${topOf(rows, 'pages').map(([k, n]) => `<div class="mini"><span>${esc(k)}</span><b>${n}</b></div>`).join('') || '<span class="muted">Nothing yet</span>'}</div>
+    <div class="panel"><h2 style="font-size:20px;margin-bottom:6px">Where from</h2>${topOf(rows, 'countries').map(([k, n]) => `<div class="mini"><span>${esc(k)}</span><b>${n}</b></div>`).join('') || '<span class="muted">Nothing yet</span>'}${topOf(rows, 'refs', 3).map(([k, n]) => `<div class="mini"><span>${esc(k)}</span><b>${n}</b></div>`).join('')}</div></div>` : ''}`;
+}
+function vEnquiries() {
+  const e = S.enq; if (!e) return '<div class="head"><div><h1>Enquiries</h1></div></div><p class="muted">Loading…</p>';
+  if (!e.enabled) return '<div class="head"><div><h1>Enquiries</h1></div></div><div class="panel"><p>Messages from the website forms will be kept here once the Cloudflare KV store is switched on (it happens by itself after the next deploy). Until then they only arrive by email.</p></div>';
+  S.etab = S.etab || 'book';
+  const items = e.items.filter(x => x.kind === S.etab), nb = unread('book'), nh = unread('hello');
+  const fmt = iso => new Date(iso).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+  return `<div class="head"><div><h1>Enquiries</h1><p>Everything sent through the forms on the Contact page. Each one also arrives by email.</p></div></div>
+  <div class="ttabs"><button type="button" role="tab" data-act="etab" data-k="book" aria-selected="${S.etab === 'book'}">Gig enquiries ${nb ? `<span>${nb}</span>` : ''}</button><button type="button" role="tab" data-act="etab" data-k="hello" aria-selected="${S.etab === 'hello'}">Messages ${nh ? `<span>${nh}</span>` : ''}</button></div>
+  <div class="list">${items.map(x => `<button class="item" data-act="openEnq" data-id="${esc(x.id)}"><div class="d">${esc(fmt(x.at))}</div><div class="t"><b>${esc(x.name)}${x.status === 'new' ? ' ' + chip('New', 'new') : x.status === 'done' ? ' ' + chip('Done', 'live') : ''}</b><span>${esc(x.kind === 'book' ? [x.type, x.date, x.place].filter(Boolean).join(' · ') : x.msg.slice(0, 90))}</span></div></button>`).join('') || '<p class="muted">Nothing here yet.</p>'}</div>`;
+}
+function enqDlg(id) {
+  const x = S.enq.items.find(i => i.id === id); if (!x) return;
+  if (x.status === 'new') { x.status = 'read'; api('enquiries', { id, status: 'read' }).catch(() => {}); renderNav(); }
+  const subj = encodeURIComponent('Re: ' + (x.kind === 'book' ? 'your booking enquiry' : 'your message to The Cosmic Boat'));
+  openDlg(`<button class="close" type="button" data-act="close" aria-label="Close">×</button><h2>${esc(x.name)}</h2>
+  <p class="muted" style="margin:0 0 14px">${esc(new Date(x.at).toLocaleString('en-GB'))} · <a class="link" href="mailto:${esc(x.email)}">${esc(x.email)}</a></p>
+  ${x.kind === 'book' ? `<p><b>${esc(x.type)}</b>${x.date ? ' · ' + esc(x.date) : ''}${x.place ? ' · ' + esc(x.place) : ''}</p>` : ''}
+  <p style="white-space:pre-wrap">${esc(x.msg)}</p>
+  <div class="actions"><button class="btn danger" type="button" data-act="enqDel" data-id="${esc(id)}">Delete</button><span class="sp"></span><button class="btn ghost" type="button" data-act="enqDone" data-id="${esc(id)}">${x.status === 'done' ? 'Mark as not done' : 'Mark as done'}</button><a class="btn" href="mailto:${esc(x.email)}?subject=${subj}">Reply by email</a></div>`);
+}
+
 function vOverview() {
   const d = S.data, c = counts(), photos = d.gallery.length, n = S.log.length, td = todos();
   const waiting = [...d.members, ...d.music, ...d.gigs].filter(x => x.todo === 'tidy').length + Object.values(d.text || {}).filter(x => x && x.todo).length + ((d.home && d.home.sections) || []).filter(x => x.todo).length;
   return `<div class="head"><div><h1>Good to see you${S.me ? ', ' + esc(S.me.split('@')[0].replace(/^./, c => c.toUpperCase())) : ''}</h1><p>Here is what is waiting on the boat today.</p></div></div>
-  <div class="stats"><div class="stat"><b>${c.members}</b><span>Members</span></div><div class="stat"><b>${c.music}</b><span>Releases</span></div><div class="stat"><b>${c.gigs}</b><span>Gigs and voyages</span></div><div class="stat"><b>${photos}</b><span>Gallery photos</span></div></div>
+  ${statsHead()}
   <div class="row ovrow"><section class="panel scr"><h2>Needs your attention</h2>${todoPanel(td)}</section>
   <section class="panel scr"><h2>Publish to the live site</h2>
    <p class="muted" style="margin:0 0 6px">${n ? `<b style="color:var(--cream)">${n} change${n > 1 ? 's are' : ' is'} ready.</b> Publishing updates thecosmicboat.com in about a minute.` : (S.msg || 'Nothing waiting. Make a change and it will show up here.')}</p>
@@ -360,7 +412,7 @@ function gigDlg(i) {
 function setsList() { const d = S.data; return [...new Set(d.gallery.map(r => r.group))].sort((a, b) => a - b); }
 function vGallery() {
   const d = S.data, sets = setsList(), gsets = d.gallery_sets || {};
-  return `<div class="head"><div><h1>Gallery</h1><p>Drop photos onto a set, link the set to a gig, and star the best one. Starred photos appear as favourites on the Gallery page.</p></div><button class="btn" data-act="newSet">+ New photo set</button></div>
+  return `<div class="head"><div><h1>Gallery</h1><p>Drop photos onto a set, link the set to a gig or name it, and star the photos you want at the top of the Gallery page. You can star as many as you like.</p></div><button class="btn" data-act="newSet">+ New photo set</button></div>
   ${sets.map(g => { const rows = sortBy(d.gallery.filter(r => r.group === g), 'order'), gig = d.gigs.find(x => x.gallery === g);
     return `<section class="set" data-set="${g}"><div class="sh"><b>${esc(gig ? gig.title + (gig.year ? ', ' + gig.year : '') : ((gsets[g] || {}).title ? gsets[g].title + (gsets[g].year ? ', ' + gsets[g].year : '') : 'Set ' + g + ': venue to confirm'))}</b>
     <label style="margin:0">Which gig was this?<select data-act="linkSet" data-g="${g}"><option value="">Not linked yet</option>${d.gigs.map((x, i) => `<option value="${i}" ${x === gig ? 'selected' : ''}>${esc(x.title)} (${esc(x.year)})</option>`).join('')}</select></label>
@@ -425,7 +477,9 @@ document.addEventListener('submit', e => {
 
 /* ---------- actions ---------- */
 const ACT = {
-  close: closeDlg, ttab: d => { S.ttab = d.k; render(); },
+  close: closeDlg, etab: d => { S.etab = d.k; render(); }, openEnq: d => enqDlg(d.id),
+  enqDone: async d => { const x = S.enq.items.find(i => i.id === d.id); x.status = x.status === 'done' ? 'read' : 'done'; closeDlg(); render(); try { await api('enquiries', { id: d.id, status: x.status }); } catch { toast('Could not update', true); } },
+  enqDel: async d => { if (!confirm('Delete this message for good?')) return; S.enq.items = S.enq.items.filter(i => i.id !== d.id); closeDlg(); render(); try { await api('enquiries', { id: d.id, delete: true }); } catch { toast('Could not delete', true); } }, ttab: d => { S.ttab = d.k; render(); },
   editPage: d => pageDlg(d.k), secEdit: d => secDlg(Number(d.i)),
   secShow: (d, e) => { const x = homeSecs()[d.i]; x.show = e.target.checked; changed((x.show ? 'Showed ' : 'Hid ') + HOME_TYPES[x.type][0] + ' on Home'); render(); },
   secUp: d => moveSec(Number(d.i), -1), secDown: d => moveSec(Number(d.i), 1),
@@ -437,10 +491,9 @@ const ACT = {
   delGig: d => { const g = S.data.gigs[d.i]; if (!confirm('Remove ' + g.title + '? Its photos stay in the gallery as an unlinked set.')) return; S.data.gigs.splice(d.i, 1); changed('Removed gig ' + g.title); closeDlg(); render(); },
   newSet: newSetDlg,
   addPhotos: d => pickFiles(true, f => addPhotos(Number(d.g), f)),
-  star: d => { const r = S.data.gallery.find(x => x.photo === d.p); S.data.gallery.filter(x => x.group === r.group).forEach(x => x.top_pick = x === r && r.top_pick !== 'yes' ? 'yes' : ''); changed('Changed top pick in set ' + r.group); render(); },
+  star: d => { const r = S.data.gallery.find(x => x.photo === d.p); r.top_pick = r.top_pick === 'yes' ? '' : 'yes'; changed((r.top_pick === 'yes' ? 'Added to' : 'Removed from') + ' the top of the Gallery page: a photo in set ' + r.group); render(); },
   delPhoto: d => { if (!confirm('Remove this photo from the gallery?')) return; const k = S.data.gallery.findIndex(x => x.photo === d.p), r = S.data.gallery[k];
     S.data.gallery.splice(k, 1); unstage('img/photos/' + r.photo + '.webp'); unstage('img/photos/t/' + r.photo + '.webp');
-    if (r.top_pick === 'yes') { const n = sortBy(S.data.gallery.filter(x => x.group === r.group), 'order')[0]; if (n) n.top_pick = 'yes'; }
     changed('Removed a photo from set ' + r.group); render(); },
   publish
 };
@@ -489,6 +542,6 @@ function setup(code, err) {
 (async () => {
   try {
     S.me = (await api('me')).email; $('#who').textContent = 'Signed in as ' + S.me + '. Changes stay here until you press Publish.';
-    const r = await api('data'); S.data = r.data; S.sha = r.sha; render();
+    const r = await api('data'); S.data = r.data; S.sha = r.sha; render(); loadExtra();
   } catch (e) { setup(e.code, e); }
 })();

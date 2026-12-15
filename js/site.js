@@ -10,21 +10,21 @@ if (!['en', 'es', 'fr'].includes(lang)) { const nl = (navigator.language || 'en'
 
 const UI = {
   en: { home:'Home', collective:'The Collective', music:'Music', gigs:'Gigs', gallery:'Gallery', dance:'The Cosmic Dance', book:'Book', contact:'Contact',
-        gigsLink:'See our past and upcoming gigs', skipBook:'Skip to booking', allGigs:'All Gigs', type_single:'Singles', type_album:'Albums', type_other:'Other', spotifyBtn:'Listen on Spotify', sending:'Sending…', fillIn:'Please add your name, a valid email and a message.', failMsg:'Sorry, that did not go through. Please email us directly.', privacy:'Privacy', legal:'Legal notice', promo:'For promoters', pressKit:'Press kit', tracklist:'Tracklist', back:'Back to home', soon:'Built in the next round', madeWith:'Design mockup',
+        gigsLink:'See our past and upcoming gigs', skipBook:'Skip to booking', prev:'Previous photos', next:'More photos', allGigs:'All Gigs', type_single:'Singles', type_album:'Albums', type_other:'Other', spotifyBtn:'Listen on Spotify', sending:'Sending…', fillIn:'Please add your name, a valid email and a message.', failMsg:'Sorry, that did not go through. Please email us directly.', privacy:'Privacy', legal:'Legal notice', promo:'For promoters', pressKit:'Press kit', tracklist:'Tracklist', back:'Back to home', soon:'Built in the next round', madeWith:'Design mockup',
         video:'What is The Cosmic Boat?', soonBio:'Bio coming soon', tbc:'Venue to confirm', lineup:'Lineup', photosSoon:'More photos coming soon.',
         storySoon:'The story of this stop is coming soon.', close:'Close', follow:'Follow us on Instagram', bookUs:'Book us', watch:'Watch video',
         fName:'Your name', fEmail:'Email', fType:'Type of event', fDate:'Date', fPlace:'Where', fMsg:'Tell us more', send:'Send message',
         okMsg:'Thank you. Your message is on its way to Sandy and we will reply soon.', or:'Or email us directly',
         types:['Festival','Private party or wedding','Venue or concert','Residency or workshop','Something else'], stop:'stop', of:'of', ticket:'Get your ticket', more:'Find out more', planets:['Song','Dance','Workshops','Art','Play'], lastPh:'Photo from the last voyage', whereLbl:'Where', whenLbl:'When' },
   es: { home:'Inicio', collective:'El Colectivo', music:'Música', gigs:'Conciertos', gallery:'Galería', dance:'The Cosmic Dance', book:'Contacto', contact:'Contacto',
-        gigsLink:'Ver conciertos pasados y próximos', skipBook:'Ir a contacto', allGigs:'Todos los conciertos', type_single:'Sencillos', type_album:'Álbumes', type_other:'Otros', spotifyBtn:'Escúchanos en Spotify', sending:'Enviando…', fillIn:'Añade tu nombre, un correo válido y un mensaje.', failMsg:'Lo sentimos, no se envió. Escríbenos directamente por correo.', privacy:'Privacidad', legal:'Aviso legal', promo:'Para promotores', pressKit:'Dosier de prensa', tracklist:'Lista de temas', back:'Volver al inicio', soon:'Se construye en la siguiente fase', madeWith:'Maqueta de diseño',
+        gigsLink:'Ver conciertos pasados y próximos', skipBook:'Ir a contacto', prev:'Fotos anteriores', next:'Más fotos', allGigs:'Todos los conciertos', type_single:'Sencillos', type_album:'Álbumes', type_other:'Otros', spotifyBtn:'Escúchanos en Spotify', sending:'Enviando…', fillIn:'Añade tu nombre, un correo válido y un mensaje.', failMsg:'Lo sentimos, no se envió. Escríbenos directamente por correo.', privacy:'Privacidad', legal:'Aviso legal', promo:'Para promotores', pressKit:'Dosier de prensa', tracklist:'Lista de temas', back:'Volver al inicio', soon:'Se construye en la siguiente fase', madeWith:'Maqueta de diseño',
         video:'¿Qué es The Cosmic Boat?', soonBio:'Biografía próximamente', tbc:'Lugar por confirmar', lineup:'Músicos', photosSoon:'Más fotos próximamente.',
         storySoon:'La historia de esta parada llegará pronto.', close:'Cerrar', follow:'Síguenos en Instagram', bookUs:'Contrátanos', watch:'Ver vídeo',
         fName:'Tu nombre', fEmail:'Correo', fType:'Tipo de evento', fDate:'Fecha', fPlace:'Dónde', fMsg:'Cuéntanos más', send:'Enviar mensaje',
         okMsg:'Gracias. Tu mensaje va de camino a Sandy y responderemos pronto.', or:'O escríbenos directamente',
         types:['Festival','Fiesta privada o boda','Sala o concierto','Residencia o taller','Otra cosa'], stop:'parada', of:'de', ticket:'Consigue tu entrada', more:'Descubre más', planets:['Canto','Danza','Talleres','Arte','Juego'], lastPh:'Foto del último viaje', whereLbl:'Dónde', whenLbl:'Cuándo' },
   fr: { home:'Accueil', collective:'Le Collectif', music:'Musique', gigs:'Concerts', gallery:'Galerie', dance:'The Cosmic Dance', book:'Contact', contact:'Contact',
-        gigsLink:'Voir nos concerts passés et à venir', skipBook:'Aller à la réservation', allGigs:'Tous les concerts', type_single:'Singles', type_album:'Albums', type_other:'Autres', spotifyBtn:'Écouter sur Spotify', sending:'Envoi…', fillIn:'Ajoutez votre nom, un e-mail valide et un message.', failMsg:"Désolé, l'envoi a échoué. Écrivez-nous directement par e-mail.", privacy:'Confidentialité', legal:'Mentions légales', promo:'Pour les organisateurs', pressKit:'Dossier de presse', tracklist:'Liste des titres', back:"Retour à l'accueil", soon:'Construit à la prochaine étape', madeWith:'Maquette',
+        gigsLink:'Voir nos concerts passés et à venir', skipBook:'Aller à la réservation', prev:'Photos précédentes', next:'Plus de photos', allGigs:'Tous les concerts', type_single:'Singles', type_album:'Albums', type_other:'Autres', spotifyBtn:'Écouter sur Spotify', sending:'Envoi…', fillIn:'Ajoutez votre nom, un e-mail valide et un message.', failMsg:"Désolé, l'envoi a échoué. Écrivez-nous directement par e-mail.", privacy:'Confidentialité', legal:'Mentions légales', promo:'Pour les organisateurs', pressKit:'Dossier de presse', tracklist:'Liste des titres', back:"Retour à l'accueil", soon:'Construit à la prochaine étape', madeWith:'Maquette',
         video:"Qu'est-ce que The Cosmic Boat ?", soonBio:'Biographie à venir', tbc:'Lieu à confirmer', lineup:'Musiciens', photosSoon:'Plus de photos bientôt.',
         storySoon:"L'histoire de cette escale arrive bientôt.", close:'Fermer', follow:'Suivez-nous sur Instagram', bookUs:'Nous réserver', watch:'Voir la vidéo',
         fName:'Votre nom', fEmail:'E-mail', fType:"Type d'événement", fDate:'Date', fPlace:'Où', fMsg:'Dites-nous en plus', send:'Envoyer',
@@ -225,19 +225,23 @@ function galleryGroups() {
 const phBtn = (set, i, f, cap, x = '') => `<button class="ph-btn ${x}" data-set="${esc(set)}" data-i="${i}" aria-label="${esc(cap || 'Photo')}">${img('photos/t/' + f, cap)}</button>`;
 function viewGallery() {
   const groups = galleryGroups();
-  const best = groups.map(g => g.rs.find(r => r.top_pick === 'yes')).filter(Boolean);
-  LB.best = best.map(r => ({ src: `img/photos/${r.photo}.webp`, cap: [groups.find(x => x.g === r.group).place, groups.find(x => x.g === r.group).year].filter(Boolean).join(' · ') }));
+  let best = groups.flatMap(g => g.rs.filter(r => r.top_pick === 'yes').map(r => ({ r, g })));
+  if (!best.length) best = groups.map(g => ({ r: g.rs[0], g })).filter(x => x.r);
+  const cap = g => [g.place, g.year].filter(Boolean).join(' · ');
+  LB.best = best.map(x => ({ src: `img/photos/${x.r.photo}.webp`, cap: cap(x.g) }));
   const places = groups.map(g => {
-    const set = 'g' + g.g, title = g.place || u('tbc');
+    const set = 'g' + g.g, title = g.place || '';
     const rs = [...g.rs].sort((a, b) => (b.top_pick === 'yes') - (a.top_pick === 'yes'));
     LB[set] = rs.map(r => ({ src: `img/photos/${r.photo}.webp`, cap: title }));
-    return `<div class="place rv"><div class="head"><h3 ${g.place ? '' : 'style="opacity:.6"'}>${esc(title)}</h3><span class="yr">${esc(g.year || '')}</span></div>
-      <div class="tri ${rs.length < 3 ? 'two' : ''}">${rs.slice(0, 3).map((r, i) => phBtn(set, i, r.photo, title)).join('')}</div></div>`;
+    const many = rs.length > 3, head = title || g.year ? `<div class="head"><h3>${esc(title)}</h3><span class="yr">${esc(g.year || '')}</span></div>` : '';
+    return `<div class="place rv">${head}
+      <div class="strip-wrap">${many ? `<button class="sarr l" type="button" data-scroll="-1" aria-label="${esc(u('prev'))}">‹</button><button class="sarr r" type="button" data-scroll="1" aria-label="${esc(u('next'))}">›</button>` : ''}
+      <div class="strip ${rs.length < 3 ? 'few' : ''}">${rs.map((r, i) => phBtn(set, i, r.photo, title)).join('')}</div></div></div>`;
   }).join('');
   return `${hero('gallery-hero', t('gallery-title'), '', true, ch('gallery', 0))}
   <section class="intro" data-chapter="${esc(ch('gallery', 1))}"><div class="wrap"><div class="rv"><p class="eyebrow">${esc(ch('gallery', 1))}</p>
     <p class="lead">${esc(t('gallery-intro-text'))}</p></div>
-    <div class="best">${best.map((r, i) => phBtn('best', i, r.photo, LB.best[i].cap, 'rv')).join('')}</div></div></section>
+    <div class="best ${best.length > 5 ? 'many' : ''}">${best.map((x, i) => phBtn('best', i, x.r.photo, LB.best[i].cap, 'rv')).join('')}</div></div></section>
   <section data-chapter="${esc(ch('gallery', 2))}" style="padding-top:30px"><div class="wrap">
     <div class="rv"><p class="eyebrow">${esc(ch('gallery', 2))}</p><h2>${esc(t('gallery-places-heading'))}</h2></div>${places}</div></section>
   ${booking(ch('gallery', 3))}`;
@@ -451,6 +455,7 @@ function render(keepScroll) {
   const v = { privacy: () => viewLegal('privacy'), legal: () => viewLegal('legal'), home: viewHome, collective: viewCollective, music: viewMusic, gigs: viewGigs, gallery: viewGallery, contact: viewContact, dance: viewDance }[view];
   $('#app').innerHTML = (v ? v() : viewStub(view)) + footer();
   nav(); scrollTo({ top: keepScroll ? y : 0, behavior: 'instant' });
+  try { const first = !sessionStorage.getItem('cb-s'); sessionStorage.setItem('cb-s', '1'); const ref = first && document.referrer ? new URL(document.referrer).hostname : ''; navigator.sendBeacon('/hit', new Blob([JSON.stringify({ p: view, n: first ? 1 : 0, r: ref && ref !== location.hostname ? ref : '' })], { type: 'application/json' })); } catch (e) {}
   document.title = view === 'home' ? 'The Cosmic Boat · Music, dance and voyages from Málaga' : (u(view) || view) + ' · The Cosmic Boat';
   $$('form.cf').forEach(bf => bf.addEventListener('submit', async e => {
     e.preventDefault(); const kind = bf.dataset.kind, ok = $('.ok', bf), btn = $('button[type=submit]', bf), f = Object.fromEntries(new FormData(bf));
@@ -461,7 +466,8 @@ function render(keepScroll) {
     btn.disabled = true; const old = btn.textContent; btn.textContent = u('sending');
     try {
       const r = await fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ access_key: key, subject, from_name: 'The Cosmic Boat website', name: f.name, email: f.email, type: f.type, date: f.date, place: f.where, message: f.msg, botcheck: f.botcheck || '' }) });
-      const j = await r.json(); if (!j.success) throw 0; ok.textContent = u('okMsg'); bf.reset();
+      const j = await r.json(); if (!j.success) throw 0; ok.textContent = u('okMsg');
+      fetch('/enquiry', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ kind, name: f.name, email: f.email, type: f.type, date: f.date, place: f.where, msg: f.msg }) }).catch(() => {}); bf.reset();
     } catch (x) { ok.textContent = u('failMsg'); }
     ok.classList.add('show'); btn.disabled = false; btn.textContent = old;
   }));
@@ -491,8 +497,8 @@ function buildRail() {
   const box = $('#rail'); if (!box || getComputedStyle(box).display === 'none') return;
   const H = box.clientHeight; let d = '';
   for (let y = 0; y <= H; y += 5) d += (y ? 'L' : 'M') + (22 + 8 * Math.sin(y / 34)).toFixed(1) + ' ' + y + ' ';
-  box.innerHTML = `<svg viewBox="0 0 44 ${H}" aria-hidden="true"><path class="trk" d="${d}"/><path class="wk" d="${d}"/><g id="stops"></g></svg><div id="boat">${BOAT}</div>`;
-  const wk = $('.wk', box); rail.wk = wk; rail.len = wk.getTotalLength(); rail.boat = $('#boat', box); wk.style.strokeDasharray = rail.len;
+  box.innerHTML = `<svg viewBox="0 0 44 ${H}" aria-hidden="true"><path class="trk" d="${d}"/><path class="wk" d="${d}"/><g id="stops"></g></svg><div id="boat">${BOAT}</div><div id="sail">${BOAT}</div>`;
+  const wk = $('.wk', box); rail.wk = wk; rail.len = wk.getTotalLength(); rail.boat = $('#boat', box); rail.sail = $('#sail', box); wk.style.strokeDasharray = rail.len;
   const docH = document.documentElement.scrollHeight - innerHeight, g = $('#stops', box);
   rail.chapters = $$('[data-chapter]').map(el => ({ name: el.dataset.chapter, top: el.getBoundingClientRect().top + scrollY }));
   rail.chapters.forEach(c => {
@@ -503,12 +509,26 @@ function buildRail() {
     g.appendChild(ci); c.dot = ci;
     const lb = document.createElement('div'); lb.className = 'lbl'; lb.style.top = (pt.y - 12) + 'px'; lb.textContent = c.name; box.appendChild(lb); c.lbl = lb;
   });
+  lastY = -1;
 }
 function updateRail(p) {
   if (!rail.wk || !rail.chapters.length) return;
   const pt = rail.wk.getPointAtLength(p * rail.len);
   rail.wk.style.strokeDashoffset = rail.len * (1 - p);
   rail.boat.style.transform = `translate(${pt.x}px,${pt.y}px)`;
+  const hero = $('.hero'), box = $('#rail');
+  if (rail.sail) {
+    if (!hero || reduce) { rail.sail.style.display = 'none'; rail.boat.style.opacity = 1; }
+    else {
+      const br = box.getBoundingClientRect(), W0 = hero.offsetTop + hero.offsetHeight - 34, D = W0 - (br.top + 12), e = D > 0 ? clamp(scrollY / D, 0, 1) : 1;
+      if (e >= 1) { rail.sail.style.display = 'none'; rail.boat.style.opacity = 1; }
+      else {
+        const x0 = innerWidth * .06 - br.left, wy = W0 - scrollY - br.top, bob = Math.sin(performance.now() / 700) * 5 * (1 - e), k = e * e * (3 - 2 * e);
+        const x = x0 + (pt.x - x0) * e, y = wy + (pt.y - wy) * e ** 6 + bob;
+        rail.sail.style.display = 'block'; rail.boat.style.opacity = 0; rail.sail.style.transform = `translate(${x}px,${y}px) rotate(${Math.sin(performance.now() / 900) * 4 * (1 - e)}deg)`;
+      }
+    }
+  }
   let act = 0; const mark = scrollY + innerHeight * .45;
   rail.chapters.forEach((c, i) => { if (c.top <= mark) act = i; });
   rail.chapters.forEach((c, i) => { if (!c.dot) return; c.dot.classList.toggle('on', i <= act); c.lbl.classList.toggle('on', i === act); });
@@ -534,7 +554,7 @@ function buildConstellation() {
 
 /* ---------- cosmic sky ---------- */
 const cv = $('#sky'), cx = cv.getContext('2d');
-let stars = [], W = 0, Hh = 0, shoots = [], nextShoot = 2500, neb, river, swirl;
+let stars = [], W = 0, Hh = 0, shoots = [], nextShoot = 2500, neb, river, swirl, worm;
 const KEYS = [[0, '#02040E', '#050819'], [.35, '#030813', '#050F26'], [.7, '#03050F', '#080C24'], [1, '#070918', '#1C1236']];
 const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
 const mix = (a, b, f) => a.map((v, i) => Math.round(v + (b[i] - v) * f));
@@ -579,11 +599,27 @@ function mkSwirl(s) {
   }
   return c;
 }
+function mkWorm(s) {
+  const c = mk(s, s), x = c.getContext('2d'), R = s / 2;
+  const halo = x.createRadialGradient(R, R, R * .1, R, R, R); halo.addColorStop(0, 'rgba(120,200,255,.0)'); halo.addColorStop(.35, 'rgba(110,90,230,.22)'); halo.addColorStop(.7, 'rgba(70,40,140,.1)'); halo.addColorStop(1, 'rgba(70,40,140,0)');
+  x.fillStyle = halo; x.fillRect(0, 0, s, s);
+  for (let i = 0; i < 16; i++) {
+    const k = i / 15, r = R * (.12 + .82 * k ** 1.25); x.beginPath(); x.ellipse(R, R, r, r * (.34 + .1 * k), 0, 0, 6.283);
+    x.lineWidth = .8 + (1 - k) * 2.2; x.strokeStyle = `rgba(${k < .4 ? '160,225,255' : k < .7 ? '170,140,255' : '227,183,91'},${.5 * (1 - k) + .06})`; x.stroke();
+  }
+  for (let i = 0; i < 900; i++) {
+    const t = Math.random(), th = 7 * t + Math.floor(Math.random() * 4) * 1.571, r = R * (.9 - .78 * t), px = R + Math.cos(th) * r, py = R + Math.sin(th) * r * .38;
+    x.globalAlpha = .15 + .6 * t * Math.random(); x.fillStyle = t > .6 ? '#BFE9FF' : '#C7A8FF'; x.beginPath(); x.arc(px, py, .4 + Math.random() * 1.1, 0, 6.283); x.fill();
+  }
+  x.globalAlpha = 1; const core = x.createRadialGradient(R, R, 0, R, R, R * .2); core.addColorStop(0, 'rgba(2,3,12,1)'); core.addColorStop(.55, 'rgba(2,3,12,.9)'); core.addColorStop(1, 'rgba(160,225,255,.0)'); x.fillStyle = core; x.beginPath(); x.ellipse(R, R, R * .2, R * .09, 0, 0, 6.283); x.fill();
+  const rim = x.createRadialGradient(R, R, R * .03, R, R, R * .16); rim.addColorStop(0, 'rgba(255,255,255,.0)'); rim.addColorStop(.7, 'rgba(190,235,255,.55)'); rim.addColorStop(1, 'rgba(190,235,255,0)'); x.fillStyle = rim; x.beginPath(); x.ellipse(R, R, R * .16, R * .07, 0, 0, 6.283); x.fill();
+  return c;
+}
 function sizeSky() {
   const dpr = Math.min(2, devicePixelRatio || 1); W = innerWidth; Hh = innerHeight;
   cv.width = W * dpr; cv.height = Hh * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0);
   stars = Array.from({ length: Math.min(190, Math.round(W * Hh / 8500)) }, () => ({ x: Math.random() * W, y: Math.random() * Hh, r: .4 + Math.random() * 1.3, ph: Math.random() * 6.28, sp: .6 + Math.random() * 1.6, ly: .02 + Math.random() * .12, gold: Math.random() < .12 }));
-  neb = mkNebula(Math.round(W * .6), Math.round(Hh * .6)); river = mkRiver(Math.round(W * 1.5), Math.round(Hh * 1.4)); swirl = mkSwirl(380);
+  neb = mkNebula(Math.round(W * .6), Math.round(Hh * .6)); river = mkRiver(Math.round(W * 1.5), Math.round(Hh * 1.4)); swirl = mkSwirl(380); worm = mkWorm(460);
 }
 function drawSky(ts, p) {
   const [c1, c2] = skyCols(p), g = cx.createLinearGradient(0, 0, 0, Hh);
@@ -591,10 +627,12 @@ function drawSky(ts, p) {
   const T = reduce ? 0 : ts / 1000;
   cx.globalAlpha = .95; cx.drawImage(neb, -W * .15 + Math.sin(T / 23) * 30, -Hh * .15 - Math.min(scrollY * .03, Hh * .12) + Math.cos(T / 29) * 24, W * 1.3, Hh * 1.3);
   cx.globalAlpha = .9; cx.drawImage(river, -W * .2 + Math.sin(T / 37) * 22, -Hh * .12 - Math.min(scrollY * .05, Hh * .5) + Math.cos(T / 41) * 14);
-  [[.82, .27, .62, 1, .0000003, 0], [.14, .76, .46, -1, .0000004, 2]].forEach(([fx, fy, sc, dir, sp, ph]) => {
+  [[.82, .27, .62, 1, .0000003, 0], [.14, .76, .46, -1, .0000004, 2], [.5, .08, .3, -1, .0000005, 4], [.93, .9, .34, 1, .0000004, 1]].forEach(([fx, fy, sc, dir, sp, ph]) => {
     const s = Math.min(W, Hh) * sc * (W < 700 ? 1.1 : 1), x = W * fx + Math.sin(T / 11 + ph) * 18, y = Hh * fy + Math.sin(scrollY / 800 + ph) * 50 + Math.cos(T / 13 + ph) * 12;
     cx.save(); cx.translate(x, y); cx.rotate(dir * ts * sp * 60 + ph); cx.globalAlpha = .3; cx.drawImage(swirl, -s / 2, -s / 2, s, s); cx.restore();
   });
+  { const s = Math.min(W, Hh) * (W < 700 ? .7 : .55), x = W * .66 + Math.sin(T / 17) * 14, y = Hh * .64 + Math.sin(scrollY / 900 + 1) * 60 + Math.cos(T / 19) * 10;
+    cx.save(); cx.translate(x, y); cx.rotate(-.35 + Math.sin(T / 25) * .05); cx.globalAlpha = .55; cx.drawImage(worm, -s / 2, -s / 2, s, s); cx.restore(); }
   for (const s of stars) {
     const y = (((s.y - scrollY * s.ly) % Hh) + Hh) % Hh, a = reduce ? .7 : .35 + .55 * (.5 + .5 * Math.sin(T * s.sp + s.ph));
     cx.globalAlpha = a; cx.fillStyle = s.gold ? '#E3B75B' : '#F3EBDD'; cx.beginPath(); cx.arc(s.x, y, s.r, 0, 6.283); cx.fill();
@@ -645,6 +683,7 @@ function boot() {
     else if (lbState && e.key === 'ArrowRight') lbStep(1); else if (lbState && e.key === 'ArrowLeft') lbStep(-1);
   });
   document.addEventListener('click', e => {
+    const sa = e.target.closest('.sarr'); if (sa) { const st = $('.strip', sa.parentElement); st.scrollBy({ left: +sa.dataset.scroll * st.clientWidth * .92, behavior: reduce ? 'instant' : 'smooth' }); return; }
     const pb = e.target.closest('.ph-btn[data-set]'); if (pb) { openLb(pb.dataset.set, +pb.dataset.i); return; }
     const pl = e.target.closest('[data-gig]'); if (pl) { openGig(pl.dataset.gig); return; }
     const v = e.target.closest('[data-vid]'); if (v) { e.preventDefault(); openVid(v.dataset.vid, v.dataset.title); return; }

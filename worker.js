@@ -143,6 +143,57 @@ async function commit(env, body, who) {
   return out({ ok: true, commit: c.sha, sha: nd, ...(mergedData ? { data: mergedData } : {}) });
 }
 
+/* ---------- visitor counts and enquiries (Cloudflare KV, binding CB) ---------- */
+const BOT = /bot|crawl|spider|slurp|preview|monitor|headless|curl|wget|python|facebookexternal|whatsapp|telegram/i;
+const dayKey = (d = new Date()) => 'day:' + d.toISOString().slice(0, 10);
+async function recordHit(request, env) {
+  if (!env.CB) return new Response(null, { status: 204 });
+  const ua = request.headers.get('user-agent') || '';
+  if (BOT.test(ua)) return new Response(null, { status: 204 });
+  let b = {}; try { b = await request.json(); } catch (e) {}
+  const page = String(b.p || 'home').replace(/[^a-z]/g, '').slice(0, 20) || 'home';
+  const ref = String(b.r || '').replace(/^www\./, '').slice(0, 60).replace(/[^a-z0-9.\-]/gi, '');
+  const country = (request.cf && request.cf.country) || '??';
+  const k = dayKey(); let d = {}; try { d = (await env.CB.get(k, 'json')) || {}; } catch (e) {}
+  d.views = (d.views || 0) + 1; d.pages = d.pages || {}; d.pages[page] = (d.pages[page] || 0) + 1;
+  if (b.n) { d.visits = (d.visits || 0) + 1; d.countries = d.countries || {}; d.countries[country] = (d.countries[country] || 0) + 1; if (ref) { d.refs = d.refs || {}; d.refs[ref] = (d.refs[ref] || 0) + 1; } }
+  await env.CB.put(k, JSON.stringify(d), { expirationTtl: 60 * 60 * 24 * 400 });
+  return new Response(null, { status: 204 });
+}
+async function recordEnquiry(request, env) {
+  const url = new URL(request.url), origin = request.headers.get('origin');
+  if (!env.CB) return out({ ok: false, stored: false });
+  if (origin && new URL(origin).host !== url.host) return out({ error: 'bad origin' }, 403);
+  let b; try { b = await request.json(); } catch (e) { return out({ error: 'bad request' }, 400); }
+  const f = (v, n) => String(v || '').slice(0, n).trim();
+  if (b.botcheck) return out({ ok: true });
+  const e = { kind: b.kind === 'book' ? 'book' : 'hello', name: f(b.name, 120), email: f(b.email, 160), type: f(b.type, 80), date: f(b.date, 80), place: f(b.place, 200), msg: f(b.msg, 5000), at: new Date().toISOString(), status: 'new' };
+  if (!e.name || !/.+@.+/.test(e.email) || !e.msg) return out({ error: 'missing' }, 400);
+  const id = 'enq:' + e.at + ':' + Math.random().toString(36).slice(2, 7);
+  await env.CB.put(id, JSON.stringify(e), { expirationTtl: 60 * 60 * 24 * 800 });
+  return out({ ok: true });
+}
+async function getStats(env, days) {
+  if (!env.CB) return { enabled: false };
+  const keys = []; for (let i = days - 1; i >= 0; i--) keys.push(dayKey(new Date(Date.now() - i * 864e5)));
+  const rows = await Promise.all(keys.map(async k => ({ date: k.slice(4), ...((await env.CB.get(k, 'json')) || {}) })));
+  return { enabled: true, days: rows };
+}
+async function listEnquiries(env) {
+  if (!env.CB) return { enabled: false, items: [] };
+  const l = await env.CB.list({ prefix: 'enq:', limit: 300 });
+  const items = await Promise.all(l.keys.map(async k => ({ id: k.name, ...((await env.CB.get(k.name, 'json')) || {}) })));
+  return { enabled: true, items: items.sort((a, b) => String(b.at).localeCompare(String(a.at))) };
+}
+async function updateEnquiry(env, b) {
+  if (!env.CB || !/^enq:/.test(b.id || '')) return { ok: false };
+  if (b.delete) { await env.CB.delete(b.id); return { ok: true }; }
+  const cur = await env.CB.get(b.id, 'json'); if (!cur) return { ok: false };
+  cur.status = ['new', 'read', 'done'].includes(b.status) ? b.status : cur.status;
+  await env.CB.put(b.id, JSON.stringify(cur), { expirationTtl: 60 * 60 * 24 * 800 });
+  return { ok: true };
+}
+
 async function handle(request, env) {
   try {
     const url = new URL(request.url);
@@ -163,6 +214,9 @@ async function handle(request, env) {
       const l = await call(`/commits?sha=${branch}&per_page=8`);
       return out({ log: l.map(x => ({ message: x.commit.message.split('\n')[0], date: x.commit.author.date, admin: x.commit.message.startsWith('Admin:') })) });
     }
+    if (route === 'stats' && request.method === 'GET') return out(await getStats(env, Math.min(90, Number(url.searchParams.get('days')) || 30)));
+    if (route === 'enquiries' && request.method === 'GET') return out(await listEnquiries(env));
+    if (route === 'enquiries' && request.method === 'POST') return out(await updateEnquiry(env, await request.json()));
     if (route === 'commit' && request.method === 'POST') return await commit(env, await request.json(), a.email);
     return out({ error: 'not found' }, 404);
   } catch (e) {
@@ -206,6 +260,8 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url), p = url.pathname;
     if (p === '/api' || p.startsWith('/api/')) return handle(request, env);
+    if (p === '/hit' && request.method === 'POST') return recordHit(request, env);
+    if (p === '/enquiry' && request.method === 'POST') return recordEnquiry(request, env);
     if (/^\/book\/?$/.test(p)) return Response.redirect(url.origin + '/contact#book', 301);
     const key = p.replace(/^\/+|\/+$/g, '');
     if ((request.method === 'GET' || request.method === 'HEAD') && Object.prototype.hasOwnProperty.call(PAGES, key) && env.ASSETS) return page(request, env, PAGES[key], key ? '/' + key : '/');
