@@ -9,21 +9,21 @@ try { lang = localStorage.getItem('cb-lang') || 'en'; } catch (e) {}
 
 const UI = {
   en: { home:'Home', collective:'The Collective', music:'Our Music', gigs:'Gigs', gallery:'Gallery', dance:'The Cosmic Dance', book:'Book',
-        gigsLink:'See our past and upcoming gigs', back:'Back to home', soon:'Built in the next round', madeWith:'Design mockup',
+        gigsLink:'See our past and upcoming gigs', skipBook:'Skip to booking', back:'Back to home', soon:'Built in the next round', madeWith:'Design mockup',
         video:'What is The Cosmic Boat?', soonBio:'Bio coming soon', tbc:'Venue to confirm', lineup:'Lineup', photosSoon:'More photos coming soon.',
         storySoon:'The story of this stop is coming soon.', close:'Close', follow:'Follow us on Instagram', bookUs:'Book us', watch:'Watch video',
         fName:'Your name', fEmail:'Email', fType:'Type of event', fDate:'Date', fPlace:'Where', fMsg:'Tell us more', send:'Send message',
         okMsg:'Thank you. This is a mockup, so nothing was sent. On the live site this goes straight to Sandy.', or:'Or email us directly',
         types:['Festival','Private party or wedding','Venue or concert','Residency or workshop','Something else'], stop:'stop', of:'of', ticket:'Get your ticket', more:'Find out more', planets:['Song','Dance','Workshops','Art','Play'], lastPh:'Photo from the last voyage', whereLbl:'Where', whenLbl:'When' },
   es: { home:'Inicio', collective:'El Colectivo', music:'Música', gigs:'Conciertos', gallery:'Galería', dance:'The Cosmic Dance', book:'Contacto',
-        gigsLink:'Ver conciertos pasados y próximos', back:'Volver al inicio', soon:'Se construye en la siguiente fase', madeWith:'Maqueta de diseño',
+        gigsLink:'Ver conciertos pasados y próximos', skipBook:'Ir a contacto', back:'Volver al inicio', soon:'Se construye en la siguiente fase', madeWith:'Maqueta de diseño',
         video:'¿Qué es The Cosmic Boat?', soonBio:'Biografía próximamente', tbc:'Lugar por confirmar', lineup:'Músicos', photosSoon:'Más fotos próximamente.',
         storySoon:'La historia de esta parada llegará pronto.', close:'Cerrar', follow:'Síguenos en Instagram', bookUs:'Contrátanos', watch:'Ver vídeo',
         fName:'Tu nombre', fEmail:'Correo', fType:'Tipo de evento', fDate:'Fecha', fPlace:'Dónde', fMsg:'Cuéntanos más', send:'Enviar mensaje',
         okMsg:'Gracias. Esto es una maqueta, así que no se envió nada. En la web final llegará directo a Sandy.', or:'O escríbenos directamente',
         types:['Festival','Fiesta privada o boda','Sala o concierto','Residencia o taller','Otra cosa'], stop:'parada', of:'de', ticket:'Consigue tu entrada', more:'Descubre más', planets:['Canto','Danza','Talleres','Arte','Juego'], lastPh:'Foto del último viaje', whereLbl:'Dónde', whenLbl:'Cuándo' },
   fr: { home:'Accueil', collective:'Le Collectif', music:'Musique', gigs:'Concerts', gallery:'Galerie', dance:'The Cosmic Dance', book:'Contact',
-        gigsLink:'Voir nos concerts passés et à venir', back:"Retour à l'accueil", soon:'Construit à la prochaine étape', madeWith:'Maquette',
+        gigsLink:'Voir nos concerts passés et à venir', skipBook:'Aller à la réservation', back:"Retour à l'accueil", soon:'Construit à la prochaine étape', madeWith:'Maquette',
         video:"Qu'est-ce que The Cosmic Boat ?", soonBio:'Biographie à venir', tbc:'Lieu à confirmer', lineup:'Musiciens', photosSoon:'Plus de photos bientôt.',
         storySoon:"L'histoire de cette escale arrive bientôt.", close:'Fermer', follow:'Suivez-nous sur Instagram', bookUs:'Nous réserver', watch:'Voir la vidéo',
         fName:'Votre nom', fEmail:'E-mail', fType:"Type d'événement", fDate:'Date', fPlace:'Où', fMsg:'Dites-nous en plus', send:'Envoyer',
@@ -37,18 +37,19 @@ const paras = s => String(s || '').split(/\n+/).filter(Boolean).map(p => `<p>${e
 const roleFmt = s => esc(String(s || '').split('|').map(x => x.trim()).filter(Boolean).join(' · '));
 const img = (p, alt = '') => `<img src="img/${p}.webp" alt="${esc(alt)}" loading="lazy" decoding="async">`;
 const CH = {
-  home:       { en:['Home','Setting sail','The crew','The soundtrack','Upcoming Voyages','Your shores'], es:['Inicio','Zarpamos','La tripulación','La banda sonora','Próximos viajes','Tu orilla'], fr:['Accueil','Cap sur le large',"L'équipage",'La bande-son','Prochains voyages','Vos rivages'] },
-  collective: { en:['The Collective','Our family','Meet us','Your shores'], es:['El Colectivo','Nuestra familia','Conócenos','Tu orilla'], fr:['Le Collectif','Notre famille','Rencontres','Vos rivages'] },
-  music:      { en:['Our Music','Releases','Videos','Your shores'], es:['Música','Lanzamientos','Vídeos','Tu orilla'], fr:['Musique','Sorties','Vidéos','Vos rivages'] },
-  gigs:       { en:['Gigs','Next stops','Past gigs','Your shores'], es:['Conciertos','Próximas paradas','Conciertos pasados','Tu orilla'], fr:['Concerts','Prochaines escales','Concerts passés','Vos rivages'] },
-  gallery:    { en:['Gallery','Favourites','By place','Your shores'], es:['Galería','Nuestras favoritas','Lugar por lugar','Tu orilla'], fr:['Galerie','Nos préférées','Lieu par lieu','Vos rivages'] },
-  book:       { en:['Book','Say hello'], es:['Contacto','Di hola'], fr:['Contact','Dites bonjour'] },
-  dance:      { en:['The Cosmic Dance','The invitation','Creative expression','The last voyage','Find us'], es:['The Cosmic Dance','La invitación','Expresión creativa','El último viaje','Cómo llegar'], fr:['The Cosmic Dance',"L'invitation",'Expression créative','Le dernier voyage','Nous trouver'] }
+  home:       { en:['Home','About us','The Collective','Our Music','Upcoming Voyages','Book us','Gallery','Videos'], es:['Inicio','Sobre nosotros','El Colectivo','Nuestra música','Próximos viajes','Contrátanos','Galería','Vídeos'], fr:['Accueil','À propos','Le Collectif','Notre musique','Prochains voyages','Nous réserver','Galerie','Vidéos'] },
+  collective: { en:['The Collective','Who we are','The crew','Book us'], es:['El Colectivo','Quiénes somos','La tripulación','Contrátanos'], fr:['Le Collectif','Qui nous sommes',"L'équipage",'Nous réserver'] },
+  music:      { en:['Our Music','Releases','Videos','Book us'], es:['Música','Lanzamientos','Vídeos','Contrátanos'], fr:['Musique','Sorties','Vidéos','Nous réserver'] },
+  gigs:       { en:['Gigs','Upcoming gigs','Past gigs','Book us'], es:['Conciertos','Próximos conciertos','Conciertos pasados','Contrátanos'], fr:['Concerts','Concerts à venir','Concerts passés','Nous réserver'] },
+  gallery:    { en:['Gallery','Favourites','Photo sets','Book us'], es:['Galería','Favoritas','Álbumes de fotos','Contrátanos'], fr:['Galerie','Favorites','Albums photo','Nous réserver'] },
+  book:       { en:['Book','Contact'], es:['Contacto','Contacto'], fr:['Contact','Contact'] },
+  dance:      { en:['The Cosmic Dance','About the day','What to expect','The last voyage','Location'], es:['The Cosmic Dance','Sobre el día','Qué esperar','El último viaje','Ubicación'], fr:['The Cosmic Dance','À propos du jour','À quoi s’attendre','Le dernier voyage','Lieu'] }
 };
 const ch = (v, i) => (CH[v][lang] || CH[v].en)[i];
 const PAGES = ['home','collective','music','gigs','gallery','dance','book'];
+const NAV = [['collective'], ['music'], ['gigs', ['dance']], ['gallery'], ['book']];
 const STUB = {};
-const WAVES = '<div class="waves" aria-hidden="true"><i></i><i></i><i></i></div>';
+const WAVES = '<div class="waves" aria-hidden="true"><i></i><i></i><i></i><i></i></div>';
 const SILH = '<svg viewBox="0 0 60 60" fill="none" aria-hidden="true"><circle cx="30" cy="22" r="10" fill="#E3B75B" fill-opacity=".55"/><path d="M8 56c2-14 12-20 22-20s20 6 22 20Z" fill="#E3B75B" fill-opacity=".4"/></svg>';
 const BOAT = '<svg viewBox="0 0 48 48" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M24 6V33" stroke="#F3D58A" stroke-width="1.3"/><path d="M25.5 7.5C38 14 40 26 26 31.5Z" fill="rgba(243,213,138,.55)" stroke="#F3D58A" stroke-width="1.2"/><path d="M22.5 12C14 17 11.5 25 17 30.5L22.5 31Z" fill="rgba(243,235,221,.42)" stroke="#F3EBDD" stroke-width="1.1"/><path d="M6 31.5Q24 47 42 31.5Q24 38 6 31.5Z" fill="#E3B75B" stroke="#F3D58A" stroke-width="1"/><path class="sp" d="M24 1.4l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9Z" fill="#fff" stroke="none"/><circle class="sp s2" cx="9" cy="20" r="1.1" fill="#F3D58A" stroke="none"/><circle class="sp s4" cx="42" cy="19" r=".9" fill="#F3D58A" stroke="none"/></svg>';
 const ytId = s => { const m = String(s || '').match(/(?:v=|youtu\.be\/)([\w-]{11})/); return m ? m[1] : ''; };
@@ -73,6 +74,7 @@ function closeVid() {
 
 /* ---------- shared blocks ---------- */
 function hero(imgName, title, tag, sub, chapter, extra = '', pos = 'center 35%') {
+  if (D.heroes && D.heroes[view]) imgName = D.heroes[view];
   return `<header class="hero ${sub ? 'sub' : ''}" data-chapter="${esc(chapter)}">
     <div class="pw" data-par=".12"><div class="bg" style="background-image:url('img/photos/${imgName}.webp');background-position:${pos}"></div></div>
     <div class="wrap in"><h1 class="rv">${esc(title)}</h1>${tag ? `<p class="tag rv d1">${esc(tag)}</p>` : ''}${extra}</div>
@@ -98,24 +100,55 @@ function featuredMusic() {
       <div><p class="meta">${esc(m.year)} · ${esc(pick(m, 'format'))}</p><h3>${esc(m.title)}</h3><p>${esc(pick(m, 'description'))}</p></div></a>`;
   }).join('');
 }
-function viewHome() {
-  return `${hero('home-hero', t('home-title'), t('home-tag'), false, ch('home', 0))}
-  <section class="welcome" data-chapter="${esc(ch('home', 1))}"><div class="wrap split">
-    <div class="rv"><p class="eyebrow">${esc(ch('home', 1))}</p><h2>${esc(t('home-welcome-heading'))}</h2>${paras(t('home-welcome-text'))}</div>
+const HOME_DEFAULT = ['welcome', 'collective', 'music', 'voyages', 'gallery', 'videos'].map((type, i) => ({ type, show: i < 4 }));
+const HOME_KEYS = { welcome: ['home-welcome-heading', 'home-welcome-text', ''], collective: ['home-collective-heading', 'home-collective-text', 'home-collective-button'], music: ['home-music-heading', 'home-music-text', 'home-music-button'], voyages: ['home-voyages-heading', '', ''], gallery: ['home-gallery-heading', 'home-gallery-text', 'home-gallery-button'], videos: ['home-videos-heading', 'home-videos-text', 'home-videos-button'] };
+const HOME_EB = { welcome: 1, collective: 2, music: 3, voyages: 4, gallery: 6, videos: 7 };
+const stx = (sec, f, type) => { const k = (HOME_KEYS[type] || [])[['heading', 'text', 'button'].indexOf(f)]; return sec['' + f + '_' + lang] ?? sec[f + '_en'] ?? (k ? t(k) : ''); };
+function homeSections() {
+  const saved = (D.home && D.home.sections) || [], out = [...saved];
+  HOME_DEFAULT.forEach(d => { if (!out.some(x => x.type === d.type)) out.push(d); });
+  return out.filter(x => HOME_KEYS[x.type]);
+}
+function homeBlock(sec) {
+  const ty = sec.type, eb = esc(ch('home', HOME_EB[ty])), h = esc(stx(sec, 'heading', ty)), tx = stx(sec, 'text', ty), bt = stx(sec, 'button', ty);
+  if (ty === 'welcome') return `<section class="welcome" data-chapter="${eb}"><div class="wrap split">
+    <div class="rv"><p class="eyebrow">${eb}</p><h2>${h}</h2>${paras(tx)}</div>
     <a class="video rv d1" data-vid="YdJVIOx8LCI" data-title="What is The Cosmic Boat?" href="https://www.youtube.com/watch?v=YdJVIOx8LCI" target="_blank" rel="noopener" aria-label="${esc(u('video'))}">
       ${img('photos/collective-hero', '')}<span class="play"></span><span class="cap">${esc(u('video'))}</span></a>
-  </div></section>
-  <section class="band" data-chapter="${esc(ch('home', 2))}"><div class="wrap">
+  </div></section>`;
+  if (ty === 'collective') return `<section class="band" data-chapter="${eb}"><div class="wrap">
     <div class="photo rv"><img src="img/photos/collective-group.webp" alt="" loading="lazy" decoding="async"></div>
-    <div class="txt rv"><p class="eyebrow">${esc(ch('home', 2))}</p><h2>${esc(t('home-collective-heading'))}</h2>
-      <p class="lead">${esc(t('home-collective-text'))}</p><a class="btn" href="#collective">${esc(t('home-collective-button'))} →</a></div>
-  </div></section>
-  <section class="music" data-chapter="${esc(ch('home', 3))}"><div class="wrap">
-    <div class="rv"><p class="eyebrow">${esc(ch('home', 3))}</p><h2>${esc(t('home-music-heading'))}</h2><p class="lead" style="max-width:30ch;margin-top:14px">${esc(t('home-music-text'))}</p></div>
+    <div class="txt rv"><p class="eyebrow">${eb}</p><h2>${h}</h2>
+      <p class="lead">${esc(tx)}</p><a class="btn" href="#collective">${esc(bt)} →</a></div>
+  </div></section>`;
+  if (ty === 'music') return `<section class="music" data-chapter="${eb}"><div class="wrap">
+    <div class="rv"><p class="eyebrow">${eb}</p><h2>${h}</h2><p class="lead" style="margin-top:14px">${esc(tx)}</p></div>
     <div class="cards">${featuredMusic()}</div>
-    <div class="center rv"><a class="btn ghost" href="#music">${esc(t('home-music-button'))} →</a></div>
-  </div></section>
-  ${danceTeaser()}
+    <div class="center rv"><a class="btn ghost" href="#music">${esc(bt)} →</a></div>
+  </div></section>`;
+  if (ty === 'voyages') return danceTeaser(sec);
+  if (ty === 'gallery') {
+    const best = galleryGroups().map(g => ({ g, r: g.rs.find(r => r.top_pick === 'yes') || g.rs[0] })).filter(x => x.r).slice(0, 4);
+    if (!best.length) return '';
+    LB.hbest = best.map(x => ({ src: `img/photos/${x.r.photo}.webp`, cap: [x.g.place, x.g.year].filter(Boolean).join(' · ') }));
+    return `<section class="gsum" data-chapter="${eb}"><div class="wrap">
+    <div class="rv"><p class="eyebrow">${eb}</p><h2>${h}</h2>${tx ? `<p class="lead" style="margin-top:14px">${esc(tx)}</p>` : ''}</div>
+    <div class="gstrip">${best.map((x, i) => phBtn('hbest', i, x.r.photo, LB.hbest[i].cap, 'rv d' + (i % 3))).join('')}</div>
+    <div class="center rv"><a class="btn ghost" href="#gallery">${esc(bt)} →</a></div></div></section>`;
+  }
+  if (ty === 'videos') {
+    const vids = D.videos.filter(v => ytId(v.youtube_url) && v.type !== 'interview').slice(0, 3);
+    if (!vids.length) return '';
+    return `<section class="vsum" data-chapter="${eb}"><div class="wrap">
+    <div class="rv"><p class="eyebrow">${eb}</p><h2>${h}</h2>${tx ? `<p class="lead" style="margin-top:14px">${esc(tx)}</p>` : ''}</div>
+    <div class="vgrid">${vids.map((v, i) => `<div class="rv d${i % 3}">${vfacade(ytId(v.youtube_url), v.title, i, v.date || '')}</div>`).join('')}</div>
+    <div class="center rv"><a class="btn ghost" href="#music">${esc(bt)} →</a></div></div></section>`;
+  }
+  return '';
+}
+function viewHome() {
+  return `${hero('home-hero', t('home-title'), t('home-tag'), false, ch('home', 0))}
+  ${homeSections().filter(x => x.show !== false).map(homeBlock).join('')}
   ${booking(ch('home', 5))}`;
 }
 
@@ -135,7 +168,7 @@ function viewCollective() {
     .map((m, i) => ({ m, i })).sort((a, b) => ((a.m.order ?? 999) - (b.m.order ?? 999)) || (a.i - b.i)).map(x => x.m);
   return `${hero('collective-hero', t('collective-title'), '', true, ch('collective', 0), '', 'center top')}
   <section class="intro" data-chapter="${esc(ch('collective', 1))}"><div class="wrap"><div class="rv"><p class="eyebrow">${esc(ch('collective', 1))}</p>
-    <p class="lead" style="max-width:40ch">${esc(t('collective-intro-text'))}</p></div></div></section>
+    <p class="lead">${esc(t('collective-intro-text'))}</p></div></div></section>
   <section class="crew" data-chapter="${esc(ch('collective', 2))}"><div class="wrap">
     <div class="grid" id="grid"><svg id="constel" aria-hidden="true"><path class="base"/><path class="draw"/></svg>${ms.map(memberCard).join('')}</div>
   </div></section>
@@ -157,7 +190,7 @@ function viewMusic() {
   const ps = String(t('music-intro-text')).split(/\n+/).filter(Boolean);
   return `${hero('music-hero', t('music-title'), '', true, ch('music', 0))}
   <section class="intro" data-chapter="${esc(ch('music', 1))}"><div class="wrap">
-    <div class="rv"><p class="eyebrow">${esc(ch('music', 1))}</p><p class="lead" style="max-width:36ch">${esc(ps[0] || '')}</p>${ps[1] ? `<p class="muted" style="max-width:56ch">${esc(ps.slice(1).join(' '))}</p>` : ''}</div>
+    <div class="rv"><p class="eyebrow">${esc(ch('music', 1))}</p><p class="lead">${esc(ps[0] || '')}</p>${ps[1] ? `<p class="muted">${esc(ps.slice(1).join(' '))}</p>` : ''}</div>
     ${rel.map((m, i) => {
       const own = vids.find(v => v.title.toLowerCase() === String(m.title).trim().toLowerCase());
       const chips = [['spotify','Spotify'], ['youtube','YouTube'], ['bandcamp','Bandcamp']].filter(([k]) => m[k]).map(([k, n]) => `<a class="chip" href="${esc(m[k])}" target="_blank" rel="noopener">${n}</a>`).join('')
@@ -193,7 +226,7 @@ function viewGallery() {
   }).join('');
   return `${hero('gallery-hero', t('gallery-title'), '', true, ch('gallery', 0))}
   <section class="intro" data-chapter="${esc(ch('gallery', 1))}"><div class="wrap"><div class="rv"><p class="eyebrow">${esc(ch('gallery', 1))}</p>
-    <p class="lead" style="max-width:36ch">${esc(t('gallery-intro-text'))}</p></div>
+    <p class="lead">${esc(t('gallery-intro-text'))}</p></div>
     <div class="best">${best.map((r, i) => phBtn('best', i, r.photo, LB.best[i].cap, 'rv')).join('')}</div></div></section>
   <section data-chapter="${esc(ch('gallery', 2))}" style="padding-top:30px"><div class="wrap">
     <div class="rv"><p class="eyebrow">${esc(ch('gallery', 2))}</p><h2>${esc(t('gallery-places-heading'))}</h2></div>${places}</div></section>
@@ -206,7 +239,7 @@ const SIZE = [.85, 1, .8, 1.1, .9, 1.05, .78, .95];
 let voy = null;
 function gigPhotos(g) { return g.gallery ? galleryGroups().find(x => x.g === g.gallery) : null; }
 function upcomingHtml() {
-  return upcomingItems().map(c => `<article class="upc rv">${c.img ? `<a href="${esc(c.href)}" class="uimg"><img src="${esc(c.img)}" alt="${esc(c.title)}" loading="lazy" style="object-position:${c.pos}"></a>` : ''}<div class="ut"><p class="eyebrow">${esc(c.date)}</p><h3>${esc(c.title)}</h3><p class="where">${esc(c.where)}</p><p>${esc(c.desc || '')}</p>${c.href === '#dance' ? `<div class="chips"><a class="btn" href="#dance">${esc(u('more'))} →</a>${c.ticket ? `<a class="btn ghost" href="${esc(c.ticket)}" target="_blank" rel="noopener">${esc(u('ticket'))}</a>` : ''}</div>` : ''}</div></article>`).join('');
+  return upcomingItems().map(c => `<article class="upc rv">${c.img ? `<a href="${esc(c.href)}" class="uimg"><img src="${esc(c.img)}" alt="${esc(c.title)}" loading="lazy" style="object-position:${c.pos}"></a>` : ''}<div class="ut"><p class="eyebrow">${esc(c.date)}</p><h3>${esc(c.title)}</h3><p class="where">${esc(c.where)}</p><p>${esc(c.long || c.desc || '')}</p>${c.href === '#dance' ? `<div class="chips"><a class="btn" href="#dance">${esc(u('more'))} →</a>${c.ticket ? `<a class="btn ghost" href="${esc(c.ticket)}" target="_blank" rel="noopener">${esc(u('ticket'))}</a>` : ''}</div>` : ''}</div></article>`).join('');
 }
 function viewGigs() {
   const past = [...D.gigs].filter(g => g.status !== 'upcoming').sort((a, b) => a.sort - b.sort);
@@ -221,12 +254,13 @@ function viewGigs() {
   }).join('');
   return `${hero('gigs-hero', t('gigs-title'), '', true, ch('gigs', 0))}
   <section class="intro" data-chapter="${esc(ch('gigs', 1))}"><div class="wrap"><div class="rv"><p class="eyebrow">${esc(ch('gigs', 1))}</p>
-    <p class="lead" style="max-width:36ch;margin-bottom:30px">${esc(t('gigs-intro-text'))}</p></div>${upcomingHtml()}</div></section>
+    <p class="lead" style="margin-bottom:30px">${esc(t('gigs-intro-text'))}</p></div>${upcomingHtml()}</div></section>
   <section class="voyage ${reduce ? 'native' : ''}" id="voyage" data-chapter="${esc(ch('gigs', 2))}"><div class="sticky">
     <div class="layer f"></div><div class="layer m"></div>
     <div class="hud"><p class="eyebrow">${esc(ch('gigs', 2))}</p><h2>${esc(t('gigs-past-heading'))}</h2><p class="hint">${esc(t('gigs-past-hint'))}</p></div>
     <div class="track"><svg class="trail" aria-hidden="true"><path class="base"/><path class="wk"/></svg>${stops}<div class="boat2">${BOAT}</div></div>
-    <div class="count" aria-live="polite"></div></div></section>
+    <div class="count" aria-live="polite"></div>
+    <button class="btn ghost skipbook" type="button" data-skip=".book">${esc(u('skipBook'))} ↓</button></div></section>
   ${booking(ch('gigs', 3))}`;
 }
 function layoutVoyage() {
@@ -263,7 +297,7 @@ function viewBook() {
   const email = D.settings.booking_email, ig = D.settings.instagram;
   return `${hero('gigs-hero', t('book-title'), '', true, ch('book', 0))}
   <section class="intro" data-chapter="${esc(ch('book', 1))}"><div class="wrap">
-    <div class="rv"><p class="eyebrow">${esc(ch('book', 1))}</p><p class="lead" style="max-width:36ch;margin-bottom:34px">${esc(t('book-intro-text'))}</p></div>
+    <div class="rv"><p class="eyebrow">${esc(ch('book', 1))}</p><p class="lead" style="margin-bottom:34px">${esc(t('book-intro-text'))}</p></div>
     <div class="bk"><form class="bf rv" id="bform" novalidate>
       <div class="full"><h3 style="font-size:1.7rem">${esc(t('book-form-heading'))}</h3></div>
       <div><label for="f1">${esc(u('fName'))}</label><input id="f1" name="name" autocomplete="name"></div>
@@ -282,20 +316,25 @@ function viewBook() {
 }
 
 const ticketUrl = () => D.settings.cosmic_dance_booking_url || D.dance.booking_link || '#dance';
+const isDanceGig = g => /cosmic dance/i.test(g.title || '');
 const upcomingItems = () => {
   const today = new Date().toISOString().slice(0, 10), dn = D.dance;
-  const items = D.gigs.filter(g => g.date && String(g.date) >= today && g.status === 'upcoming').sort((a, b) => String(a.date).localeCompare(String(b.date))).map(g => ({
-    date: pick(g, 'date_text') || g.date, title: g.title, where: [g.venue, g.place].filter(Boolean).join(', '), img: g.poster ? `img/photos/${g.poster}.webp` : '', pos: 'center 6%',
-    desc: [pick(g, 'description'), g.lineup ? u('lineup') + ': ' + g.lineup : ''].filter(Boolean).join(' '), href: '#gigs', cta: u('more'), ticket: g.ticket_link || ''
-  }));
-  items.push({ date: pick(dn, 'dates'), title: t('home-dance-heading'), where: dn.location, img: `img/photos/${dn.card_photo || dn.photo || 'gallery-hero'}.webp`, pos: 'center 40%', desc: t('home-dance-text'), href: '#dance', cta: u('more'), ticket: ticketUrl() });
+  const gs = D.gigs.filter(g => g.date && String(g.date) >= today && g.status === 'upcoming').sort((a, b) => String(a.date).localeCompare(String(b.date)));
+  const items = gs.map(g => {
+    const dance = isDanceGig(g), desc = pick(g, 'description');
+    return { date: pick(g, 'date_text') || g.date, title: g.title, where: [g.venue, g.place].filter(Boolean).join(', ') || (dance ? dn.location : ''),
+      img: g.poster ? `img/photos/${g.poster}.webp` : (dance ? `img/photos/${dn.card_photo || dn.photo || 'gallery-hero'}.webp` : ''), pos: dance && !g.poster ? 'center 40%' : 'center 6%',
+      desc: dance ? (desc || t('home-dance-text')) : [desc, g.lineup ? u('lineup') + ': ' + g.lineup : ''].filter(Boolean).join(' '),
+      long: dance ? (desc || t('gigs-dance-text')) : '', href: dance ? '#dance' : '#gigs', cta: u('more'), ticket: g.ticket_link || (dance ? ticketUrl() : '') };
+  });
+  if (!gs.some(isDanceGig)) items.push({ date: pick(dn, 'dates'), title: t('home-dance-heading'), where: dn.location, img: `img/photos/${dn.card_photo || dn.photo || 'gallery-hero'}.webp`, pos: 'center 40%', desc: t('home-dance-text'), long: t('gigs-dance-text'), href: '#dance', cta: u('more'), ticket: ticketUrl() });
   return items;
 };
-function danceTeaser() {
+function danceTeaser(sec = {}) {
   const cards = upcomingItems().map((c, i) => `<article class="vc rv d${i}"><a class="vimg" href="${esc(c.href)}" tabindex="-1" aria-hidden="true"><img src="${esc(c.img)}" alt="" loading="lazy" decoding="async" style="object-position:${c.pos}"></a>
     <div class="vt"><p class="dd">${esc(c.date)}</p><h3>${esc(c.title)}</h3><p class="where">${esc(c.where)}</p><p class="d">${esc(c.desc || '')}</p>
     <div class="chips"><a class="btn" href="${esc(c.href)}">${esc(c.cta)} →</a>${c.ticket && c.href === '#dance' ? `<a class="btn ghost" href="${esc(c.ticket)}" target="_blank" rel="noopener">${esc(u('ticket'))}</a>` : ''}</div></div></article>`).join('');
-  return `<section class="voyages" data-chapter="${esc(ch('home', 4))}"><div class="wrap"><div class="rv"><h2>${esc(t('home-voyages-heading'))}</h2></div><div class="vcs">${cards}</div></div></section>`;
+  return `<section class="voyages" data-chapter="${esc(ch('home', 4))}"><div class="wrap"><div class="rv"><p class="eyebrow">${esc(ch('home', 4))}</p><h2>${esc(stx(sec, 'heading', 'voyages'))}</h2></div><div class="vcs">${cards}</div></div></section>`;
 }
 function viewDance() {
   const dn = D.dance, pics = dn.photos || [];
@@ -306,7 +345,7 @@ function viewDance() {
   const chips = `<p class="dchips rv d1"><span class="chip">${esc(pick(dn, 'dates'))}</span><span class="chip">${esc(dn.location)}</span></p><div class="chips rv d2" style="margin-top:22px"><a class="btn" href="${esc(ticketUrl())}" target="_blank" rel="noopener">${esc(u('ticket'))}</a></div>`;
   return `${hero(dn.photo || 'gallery-hero', t('dance-title'), t('dance-tag'), false, ch('dance', 0), chips)}
   <section class="intro" data-chapter="${esc(ch('dance', 1))}"><div class="wrap"><div class="rv"><p class="eyebrow">${esc(ch('dance', 1))}</p>
-    <p class="lead" style="max-width:38ch">${esc(t('dance-intro'))}</p></div></div></section>
+    <p class="lead">${esc(t('dance-intro'))}</p></div></div></section>
   <section data-chapter="${esc(ch('dance', 2))}" style="padding-top:30px"><div class="wrap">
     <div class="rv"><h2>${esc(t('dance-landings-heading'))}</h2><p class="muted" style="max-width:60ch;margin-top:14px">${esc(t('dance-landings-text'))}</p></div>
     </div><div class="wrap dps">${orbs}</div><div class="wrap"><p class="muted rv" style="text-align:center;margin:6px 0 0">${esc(t('dance-programme'))}</p></div></section>
@@ -332,7 +371,8 @@ function footer() {
   return `<footer><div class="wrap row"><a class="logo" href="#home">The <span>Cosmic Boat</span></a><div>${ig}</div><small>© 2026 The Cosmic Boat · Málaga</small></div></footer>`;
 }
 function nav() {
-  $('#links').innerHTML = PAGES.map(p => `<li><a href="#${p}" class="${p === view ? 'on' : ''}">${esc(u(p))}</a></li>`).join('');
+  const a = (p, sub) => `<a href="#${p}" class="${p === view || (sub && sub.includes(view)) ? 'on' : ''}">${esc(u(p))}</a>`;
+  $('#links').innerHTML = NAV.map(([p, sub]) => sub ? `<li class="has-sub">${a(p, sub)}<ul class="sub">${sub.map(x => `<li>${a(x)}</li>`).join('')}</ul></li>` : `<li>${a(p)}</li>`).join('');
   $$('#lang button').forEach(b => b.setAttribute('aria-pressed', b.dataset.l === lang));
   document.documentElement.lang = lang;
 }
@@ -558,7 +598,8 @@ function boot() {
   addEventListener('hashchange', route);
   $('#lang').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; lang = b.dataset.l; try { localStorage.setItem('cb-lang', lang); } catch (x) {} render(true); });
   $('#burger').addEventListener('click', () => { const o = $('#links').classList.toggle('open'); $('#burger').setAttribute('aria-expanded', o); });
-  fetch('data/data.json').then(r => r.json()).then(d => { ['members', 'music', 'gigs'].forEach(k => d[k] = (d[k] || []).filter(x => !x.draft)); D = d; sizeSky(); route(); requestAnimationFrame(frame); });
+  document.addEventListener('click', e => { const k = e.target.closest('[data-skip]'); if (!k) return; const el = $(k.dataset.skip); if (el) el.scrollIntoView({ behavior: reduce ? 'instant' : 'smooth', block: 'start' }); });
+fetch('data/data.json').then(r => r.json()).then(d => { ['members', 'music', 'gigs'].forEach(k => d[k] = (d[k] || []).filter(x => !x.draft)); D = d; sizeSky(); route(); requestAnimationFrame(frame); });
 }
 boot();
 })();

@@ -54,6 +54,7 @@ function bindDrop(el, cb) {
 function pickFiles(multi, cb) { const i = document.createElement('input'); i.type = 'file'; i.accept = 'image/*'; i.multiple = multi; i.onchange = () => { const f = [...i.files]; if (f.length) cb(f); }; i.click(); }
 
 /* ---------- dialog ---------- */
+let photoBusy = Promise.resolve();
 const dlg = $('#dlg');
 function openDlg(html) { dlg.innerHTML = html; if (!dlg.open) dlg.showModal(); const f = $('input[type=text]', dlg); if (f) f.focus(); }
 const closeDlg = () => dlg.open && dlg.close();
@@ -63,7 +64,8 @@ function photoPicker(id, label, current, size) { // returns html; wiring done vi
 }
 function wirePhoto(id, max, q, onBlob) {
   const el = $('#' + id); if (!el) return;
-  const take = async f => {
+  const take = f => { photoBusy = run(f); return photoBusy; };
+  const run = async f => {
     try { const b = await toWebp(f[0], max, q); onBlob(b); let im = $('#' + id + '-img'); if (!im) { im = document.createElement('img'); im.id = id + '-img'; im.className = 'prev'; im.alt = ''; el.prepend(im); } im.src = URL.createObjectURL(b); }
     catch { toast('That file could not be read as a picture.', true); }
   };
@@ -76,7 +78,7 @@ function counts() { const d = S.data; return { members: d.members.length, music:
 function renderNav() {
   if (!S.data) return;
   const c = counts(), n = S.log.length;
-  const items = [['overview', 'Overview', n ? n : '', n], ['members', 'Members', c.members], ['music', 'Music', c.music], ['gigs', 'Gigs', c.gigs], ['gallery', 'Gallery', c.gallery + ' sets'], ['settings', 'Contact details', '']];
+  const items = [['overview', 'Overview', n ? n : '', n], ['pages', 'Pages', ''], ['members', 'Members', c.members], ['music', 'Music', c.music], ['gigs', 'Gigs', c.gigs], ['gallery', 'Gallery', c.gallery + ' sets'], ['settings', 'Contact details', '']];
   $('#nav').innerHTML = items.map(([k, l, b, hot]) => `<button data-tab="${k}" ${S.tab === k ? 'aria-current="page"' : ''}><span>${l}</span>${b !== '' ? `<span class="n ${hot ? 'hot' : ''}">${esc(b)}</span>` : ''}</button>`).join('');
 }
 document.addEventListener('click', e => {
@@ -88,7 +90,7 @@ window.addEventListener('beforeunload', e => { if (S.log.length) { e.preventDefa
 /* ---------- views ---------- */
 function render() {
   renderNav();
-  const v = { overview: vOverview, members: vMembers, music: vMusic, gigs: vGigs, gallery: vGallery, settings: vSettings }[S.tab];
+  const v = { overview: vOverview, pages: vPages, members: vMembers, music: vMusic, gigs: vGigs, gallery: vGallery, settings: vSettings }[S.tab];
   $('#main').innerHTML = v();
   if (S.tab === 'gallery') wireGallery();
   if (S.tab === 'overview' && !S.activity) loadActivity();
@@ -111,7 +113,7 @@ function todos() {
 }
 function vOverview() {
   const d = S.data, c = counts(), photos = d.gallery.length, n = S.log.length, td = todos();
-  const waiting = [...d.members, ...d.music, ...d.gigs].filter(x => x.todo === 'tidy').length;
+  const waiting = [...d.members, ...d.music, ...d.gigs].filter(x => x.todo === 'tidy').length + Object.values(d.text || {}).filter(x => x && x.todo).length + ((d.home && d.home.sections) || []).filter(x => x.todo).length;
   return `<div class="head"><div><h1>Good to see you${S.me ? ', ' + esc(S.me.split('@')[0].replace(/^./, c => c.toUpperCase())) : ''}</h1><p>Here is what is waiting on the boat today.</p></div></div>
   <div class="stats"><div class="stat"><b>${c.members}</b><span>Members</span></div><div class="stat"><b>${c.music}</b><span>Releases</span></div><div class="stat"><b>${c.gigs}</b><span>Gigs and voyages</span></div><div class="stat"><b>${photos}</b><span>Gallery photos</span></div></div>
   <div class="row"><section class="panel"><h2>Needs your attention</h2>${td.length ? td.slice(0, 14).map(x => `<div class="todo"><i></i><div style="flex:1;min-width:0"><b>${esc(x[0])}</b><small>${esc(x[1])}</small></div><button class="btn ghost" data-tab="${x[2]}" style="padding:6px 16px;min-height:36px">Open</button></div>`).join('') + (td.length > 14 ? `<div class="log muted">…and ${td.length - 14} more</div>` : '') : '<div class="todo ok"><i></i><div><b>All tidy</b><small>Nothing is missing right now.</small></div></div>'}</section>
@@ -122,6 +124,83 @@ function vOverview() {
    <div class="bar" id="bar" ${S.publishing ? '' : 'hidden'}><i id="barfill"></i></div>
    ${waiting ? `<p class="muted" style="font-size:14px;margin:16px 0 0"><b style="color:var(--gold)">${waiting}</b> ${waiting > 1 ? 'entries are' : 'entry is'} waiting for Claude to tidy the wording and add Spanish and French. Until then the site shows the English version. Open Claude and say <code>process the new entries</code>.</p>` : ''}
    <div class="kicker">Recent activity</div><div id="activity">${S.activity ? activityHtml() : '<div class="log muted">Loading…</div>'}</div></section></div>`;
+}
+
+
+/* pages */
+const PAGE_DEFS = [
+  { k: 'home', name: 'Home', hero: 'home-hero', f: [['home-title', 'Page title', 0], ['home-tag', 'Line under the title', 0]] },
+  { k: 'collective', name: 'The Collective', hero: 'collective-hero', f: [['collective-title', 'Page title', 0], ['collective-intro-text', 'Intro text', 1]] },
+  { k: 'music', name: 'Our Music', hero: 'music-hero', f: [['music-title', 'Page title', 0], ['music-intro-text', 'Intro text (a new line starts a new paragraph)', 1]] },
+  { k: 'gigs', name: 'Gigs', hero: 'gigs-hero', f: [['gigs-title', 'Page title', 0], ['gigs-intro-text', 'Intro text', 1]] },
+  { k: 'gallery', name: 'Gallery', hero: 'gallery-hero', f: [['gallery-title', 'Page title', 0], ['gallery-intro-text', 'Intro text', 1]] },
+  { k: 'dance', name: 'The Cosmic Dance', hero: null, f: [['dance-title', 'Page title', 0], ['dance-tag', 'Line under the title', 0], ['dance-intro', 'Intro text', 1]] },
+  { k: 'book', name: 'Book', hero: 'gigs-hero', f: [['book-title', 'Page title', 0], ['book-intro-text', 'Intro text', 1]] }
+];
+const heroOf = pd => (S.data.heroes || {})[pd.k] || pd.hero || S.data.dance.photo;
+const txt = k => ((S.data.text || {})[k] || {}).en || '';
+function vPages() {
+  const secs = homeSecs();
+  return `<div class="head"><div><h1>Pages</h1><p>Change each page's title, intro text and top picture. Click a page to edit it.</p></div></div>
+  <div class="grid">${PAGE_DEFS.map(pd => `<button class="card" data-act="editPage" data-k="${pd.k}"><div class="ph"><img loading="lazy" alt="" src="${esc(src('img/photos/' + heroOf(pd) + '.webp'))}"></div>
+    <div class="bd"><div class="nm">${esc(pd.name)}</div><div class="rl">${esc(txt(pd.f[0][0]))}</div>${pd.f.some(x => (S.data.text[x[0]] || {}).todo) ? chip('Needs tidy', 'gold') : chip('Live', 'live')}</div></button>`).join('')}</div>
+  <h2 style="margin-top:40px">Sections on the Home page</h2>
+  <p class="muted" style="margin:0 0 16px">Switch sections on or off, change their order, and edit their wording. The booking banner always stays at the bottom.</p>
+  <div class="list">${secs.map((x, i) => { const m = HOME_TYPES[x.type]; return `<div class="item" style="cursor:default"><div class="t"><b>${esc(m[0])}</b><span>${esc(m[1])}</span></div>
+    <label class="chk" style="margin:0"><input type="checkbox" data-act="secShow" data-i="${i}" ${x.show !== false ? 'checked' : ''}> Show on Home</label>
+    <button class="btn ghost" type="button" data-act="secUp" data-i="${i}" aria-label="Move up" ${i === 0 ? 'disabled' : ''} style="padding:8px 16px">▲</button>
+    <button class="btn ghost" type="button" data-act="secDown" data-i="${i}" aria-label="Move down" ${i === secs.length - 1 ? 'disabled' : ''} style="padding:8px 16px">▼</button>
+    <button class="btn ghost" type="button" data-act="secEdit" data-i="${i}">Edit wording</button>${x.todo ? chip('Needs tidy', 'gold') : ''}</div>`; }).join('')}</div>`;
+}
+const HOME_TYPES = {
+  welcome: ['Welcome', 'The first section: a welcome and the introduction video.', 'home-welcome-heading', 'home-welcome-text', ''],
+  collective: ['The Collective', 'The big group photo, with a button to the Collective page.', 'home-collective-heading', 'home-collective-text', 'home-collective-button'],
+  music: ['Our Music', 'Three release covers, with a button to the Music page.', 'home-music-heading', 'home-music-text', 'home-music-button'],
+  voyages: ['Upcoming Voyages', 'Your next gigs and The Cosmic Dance.', 'home-voyages-heading', '', ''],
+  gallery: ['Gallery', 'Four favourite photos, with a button to the Gallery page.', 'home-gallery-heading', 'home-gallery-text', 'home-gallery-button'],
+  videos: ['Videos', 'Three videos, with a button to the Music page.', 'home-videos-heading', 'home-videos-text', 'home-videos-button']
+};
+function homeSecs() {
+  const d = S.data; d.home = d.home || {}; d.home.sections = d.home.sections || [];
+  Object.keys(HOME_TYPES).forEach((t, i) => { if (!d.home.sections.some(x => x.type === t)) d.home.sections.push({ type: t, show: i < 4 }); });
+  return d.home.sections;
+}
+function pageDlg(k) {
+  const pd = PAGE_DEFS.find(x => x.k === k); let blob = null, pick = null;
+  const cur = heroOf(pd), photos = [...new Set(S.data.gallery.map(r => r.photo))].slice(0, 80);
+  openDlg(`<button class="close" type="button" data-act="close" aria-label="Close">×</button><h2>${esc(pd.name)} page</h2>
+  <form id="f"><div class="fg">${pd.f.map(([key, label, area], n) => `<label class="full">${esc(label)}${area ? `<textarea name="f${n}" rows="4">${esc(txt(key))}</textarea>` : `<input type="text" name="f${n}" value="${esc(txt(key))}">`}</label>`).join('')}
+  <div class="full"><p style="margin:0 0 6px;font-size:13px;color:var(--mist)">Top picture</p>${photoPicker('hp', 'Upload a new picture', src('img/photos/' + cur + '.webp'))}
+  <p class="hint" style="margin:10px 0 6px">Or choose one of your gallery photos:</p>
+  <div class="tiles" id="hpick" style="max-height:220px;overflow:auto;grid-template-columns:repeat(auto-fill,minmax(78px,1fr))">${photos.map(n => `<button type="button" class="tile" data-n="${esc(n)}" style="padding:0;cursor:pointer" aria-label="Use this photo"><img loading="lazy" alt="" src="${esc(src('img/photos/t/' + n + '.webp'))}"></button>`).join('')}</div>
+  ${(S.data.heroes || {})[k] ? '<label class="chk"><input type="checkbox" name="reset"> Go back to the original picture</label>' : ''}</div></div>
+  <p class="hint">After you change wording, Claude adds the Spanish and French when you ask. Until then those languages show the English.</p>
+  <div class="actions"><span class="sp"></span><button class="btn ghost" type="button" data-act="close">Cancel</button><button class="btn" type="submit">Save</button></div></form>`);
+  wirePhoto('hp', 1800, .7, b => { blob = b; pick = null; document.querySelectorAll('#hpick .tile').forEach(x => x.classList.remove('top')); });
+  $('#hpick').onclick = e => { const b = e.target.closest('.tile'); if (!b) return; pick = b.dataset.n; blob = null; document.querySelectorAll('#hpick .tile').forEach(x => x.classList.toggle('top', x === b)); let im = $('#hp-img'); if (!im) { im = document.createElement('img'); im.id = 'hp-img'; im.className = 'prev'; im.alt = ''; $('#hp').prepend(im); } im.src = '/img/photos/t/' + pick + '.webp'; };
+  $('#f').onsubmit = async e => {
+    e.preventDefault(); await photoBusy; const f = new FormData(e.target); let n = 0;
+    pd.f.forEach(([key], idx) => { const v = f.get('f' + idx).trim(); if (v !== txt(key)) { S.data.text[key] = { en: v, todo: true }; n++; } });
+    S.data.heroes = S.data.heroes || {};
+    if (blob) { const nm = 'hero-' + k + '-' + stamp(); stage('img/photos/' + nm + '.webp', blob); S.data.heroes[k] = nm; n++; }
+    else if (pick) { S.data.heroes[k] = pick; n++; }
+    else if (f.get('reset')) { delete S.data.heroes[k]; n++; }
+    if (n) changed('Updated the ' + pd.name + ' page'); closeDlg(); render();
+  };
+}
+function secDlg(i) {
+  const sec = homeSecs()[i], m = HOME_TYPES[sec.type], keys = { heading: m[2], text: m[3], button: m[4] };
+  const val = f => sec[f + '_en'] ?? txt(keys[f]);
+  openDlg(`<button class="close" type="button" data-act="close" aria-label="Close">×</button><h2>${esc(m[0])} section</h2><form id="f"><div class="fg">
+  <label class="full">Heading<input type="text" name="heading" value="${esc(val('heading'))}"></label>
+  ${keys.text ? `<label class="full">Text<textarea name="text" rows="5">${esc(val('text'))}</textarea></label>` : ''}
+  ${keys.button ? `<label class="full">Button wording<input type="text" name="button" value="${esc(val('button'))}"></label>` : ''}</div>
+  <div class="actions"><span class="sp"></span><button class="btn ghost" type="button" data-act="close">Cancel</button><button class="btn" type="submit">Save</button></div></form>`);
+  $('#f').onsubmit = async e => {
+    e.preventDefault(); await photoBusy; const f = new FormData(e.target); let n = 0;
+    Object.entries(keys).forEach(([fld, k]) => { if (!k || f.get(fld) === null) return; const v = f.get(fld).trim(); if (v !== val(fld)) { sec[fld + '_en'] = v; delete sec[fld + '_es']; delete sec[fld + '_fr']; sec.todo = true; n++; } });
+    if (n) changed('Updated the ' + m[0] + ' section on Home'); closeDlg(); render();
+  };
 }
 
 /* members */
@@ -148,8 +227,8 @@ function memberDlg(i) {
   <label class="chk full"><input type="checkbox" name="draft" ${m.draft ? 'checked' : ''}> Keep hidden from the site for now (draft)</label></div>
   <div class="actions">${i !== '' ? '<button class="btn danger" type="button" data-act="delMember" data-i="' + i + '">Remove member</button>' : ''}<span class="sp"></span><button class="btn ghost" type="button" data-act="close">Cancel</button><button class="btn" type="submit">Save</button></div></form>`);
   wirePhoto('mp', 1200, .8, b => blob = b);
-  $('#f').onsubmit = e => {
-    e.preventDefault(); const f = new FormData(e.target), isNew = i === '';
+  $('#f').onsubmit = async e => {
+    e.preventDefault(); await photoBusy; const f = new FormData(e.target), isNew = i === '';
     const o = isNew ? { order: 0, active: null, name: '', role_en: '', bio_en: '', country: null, photo: null, instagram: null, website: null, featured: null } : m;
     const before = JSON.stringify([o.name, o.role_en, o.bio_en]);
     o.name = f.get('name').trim(); o.role_en = f.get('role').trim(); o.bio_en = f.get('bio').trim() || null;
@@ -187,8 +266,8 @@ function musicDlg(i) {
   <label class="chk full"><input type="checkbox" name="draft" ${m.draft ? 'checked' : ''}> Keep hidden from the site for now (draft)</label></div>
   <div class="actions">${i !== '' ? '<button class="btn danger" type="button" data-act="delMusic" data-i="' + i + '">Remove release</button>' : ''}<span class="sp"></span><button class="btn ghost" type="button" data-act="close">Cancel</button><button class="btn" type="submit">Save</button></div></form>`);
   wirePhoto('mc', 1200, .8, b => blob = b);
-  $('#f').onsubmit = e => {
-    e.preventDefault(); const f = new FormData(e.target), isNew = i === '';
+  $('#f').onsubmit = async e => {
+    e.preventDefault(); await photoBusy; const f = new FormData(e.target), isNew = i === '';
     const o = isNew ? { order: 0, title: '', year: '', format_en: '', description_en: '', cover: null, spotify: null, youtube: null, bandcamp: null, featured: null } : m;
     const before = JSON.stringify([o.title, o.format_en, o.description_en]);
     o.title = f.get('title').trim(); o.year = f.get('year').trim(); o.format_en = f.get('format').trim(); o.description_en = f.get('desc').trim();
@@ -233,8 +312,8 @@ function gigDlg(i) {
   <p class="hint">Photos for this gig are added in the Gallery section.</p>
   <div class="actions">${i !== '' ? '<button class="btn danger" type="button" data-act="delGig" data-i="' + i + '">Remove gig</button>' : ''}<span class="sp"></span><button class="btn ghost" type="button" data-act="close">Cancel</button><button class="btn" type="submit">Save</button></div></form>`);
   wirePhoto('gp', 1000, .8, b => blob = b);
-  $('#f').onsubmit = e => {
-    e.preventDefault(); const f = new FormData(e.target), isNew = i === '';
+  $('#f').onsubmit = async e => {
+    e.preventDefault(); await photoBusy; const f = new FormData(e.target), isNew = i === '';
     const o = isNew ? { id: '', sort: 0, year: '', title: '', place: '', venue: '', description_en: '' } : g;
     const before = JSON.stringify([o.title, o.description_en]);
     o.title = f.get('title').trim(); o.status = f.get('status'); o.venue = f.get('venue').trim(); o.place = f.get('place').trim();
@@ -311,6 +390,9 @@ document.addEventListener('submit', e => {
 /* ---------- actions ---------- */
 const ACT = {
   close: closeDlg,
+  editPage: d => pageDlg(d.k), secEdit: d => secDlg(Number(d.i)),
+  secShow: (d, e) => { const x = homeSecs()[d.i]; x.show = e.target.checked; changed((x.show ? 'Showed ' : 'Hid ') + HOME_TYPES[x.type][0] + ' on Home'); render(); },
+  secUp: d => moveSec(Number(d.i), -1), secDown: d => moveSec(Number(d.i), 1),
   newMember: () => memberDlg(''), editMember: d => memberDlg(d.i),
   delMember: d => { const m = S.data.members[d.i]; if (!confirm('Remove ' + (m.name || 'this member') + ' from the site?')) return; S.data.members.splice(d.i, 1); changed('Removed member ' + m.name); closeDlg(); render(); },
   newMusic: () => musicDlg(''), editMusic: d => musicDlg(d.i),
@@ -332,6 +414,8 @@ document.addEventListener('change', e => {
   if (s.value !== '') { const gig = d.gigs[s.value]; if (gig.gallery && gig.gallery !== g) { d.gallery.filter(r => r.group === g).forEach(r => r.group = gig.gallery); } else gig.gallery = g; }
   changed('Linked photo set ' + g + (s.value !== '' ? ' to ' + d.gigs[s.value].title : ' to no gig')); render();
 });
+
+function moveSec(i, dir) { const a = homeSecs(), j = i + dir; if (j < 0 || j >= a.length) return; [a[i], a[j]] = [a[j], a[i]]; changed('Reordered the Home sections'); render(); }
 
 async function publish() {
   if (S.publishing || !S.log.length) return;

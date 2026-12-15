@@ -472,9 +472,9 @@
    "fr": "Nous sommes un collectif musical international et nomade, fondé en 2017 par Sandy Mango. Au fil des années, plus de 50 artistes du monde entier nous ont rejoints, rencontrés en chemin au gré des voyages, du hasard et des scènes partagées.\n\nNous croyons à la diversité culturelle, à la création spontanée et au lien humain. Notre musique oscille entre composition originale et improvisation sur le vif, et fait des chansons qui respirent, changent et grandissent en temps réel. Ancrés dans la fusion du monde, nous puisons librement dans le trip-hop, le folk et la collaboration globale, en laissant toujours une place à l'inattendu et au poétique.\n\nChaque concert est une invitation. Nous accueillons des musiciens locaux à bord pour jouer avec nous, où que nous soyons. Nous naviguons sans cesse vers de nouvelles destinations artistiques et humaines, à travers des concerts, des résidences, des ateliers et de la création."
   },
   "home-collective-heading": {
-   "en": "Our Collective",
-   "es": "Nuestro Colectivo",
-   "fr": "Notre Collectif"
+   "en": "A family of artists from around the world",
+   "es": "Una familia de artistas de todo el mundo",
+   "fr": "Une famille d'artistes du monde entier"
   },
   "home-collective-text": {
    "en": "Founded by Sandy Mango, The Cosmic Boat has grown into a family of over 50 artists scattered across the world. Each of us carries our own musical projects and paths — but when we come together, we become something else entirely: a shifting, borderless live show, built on trust and improvisation.",
@@ -487,9 +487,9 @@
    "fr": "Rencontrez l'équipage de The Cosmic Boat"
   },
   "home-music-heading": {
-   "en": "Our Music",
-   "es": "Nuestra Música",
-   "fr": "Notre Musique"
+   "en": "Songs that breathe, shift and grow in real time",
+   "es": "Canciones que respiran, cambian y crecen en tiempo real",
+   "fr": "Des chansons qui respirent, changent et grandissent en temps réel"
   },
   "home-music-text": {
    "en": "From debut albums to immersive stage shows, our discography moves as freely as we do.",
@@ -552,9 +552,9 @@
    "fr": "Quelques-unes de nos photos préférées"
   },
   "gallery-places-heading": {
-   "en": "Place by place",
-   "es": "Lugar por lugar",
-   "fr": "Lieu par lieu"
+   "en": "The places that held our music",
+   "es": "Los lugares que acogieron nuestra música",
+   "fr": "Les lieux qui ont accueilli notre musique"
   },
   "gigs-title": {
    "en": "Gigs",
@@ -577,9 +577,9 @@
    "fr": "Aucune date annoncée pour le moment. Suivez-nous sur Instagram, ou invitez le bateau sur vos rivages."
   },
   "gigs-past-heading": {
-   "en": "Past gigs",
-   "es": "Conciertos pasados",
-   "fr": "Concerts passés"
+   "en": "Every port we have sailed from",
+   "es": "Cada puerto del que hemos zarpado",
+   "fr": "Chaque port d'où nous avons appareillé"
   },
   "gigs-past-hint": {
    "en": "Keep scrolling to sail on. Tap a planet to step ashore.",
@@ -592,14 +592,14 @@
    "fr": "Sorties"
   },
   "music-videos-heading": {
-   "en": "Videos",
-   "es": "Vídeos",
-   "fr": "Vidéos"
+   "en": "Live sessions and videos from the road",
+   "es": "Sesiones en directo y vídeos del camino",
+   "fr": "Sessions live et vidéos de la route"
   },
   "music-videos-text": {
-   "en": "Live sessions, improvisations and videos from the road.",
-   "es": "Sesiones en directo, improvisaciones y vídeos desde el camino.",
-   "fr": "Sessions live, improvisations et vidéos de la route."
+   "en": "Improvisations, concerts and moments captured along the way.",
+   "es": "Improvisaciones, conciertos y momentos captados por el camino.",
+   "fr": "Improvisations, concerts et moments saisis en chemin."
   },
   "book-title": {
    "en": "Book The Cosmic Boat",
@@ -697,9 +697,44 @@
    "fr": "Des questions pour rejoindre l'équipage ? Écrivez-nous."
   },
   "home-voyages-heading": {
-   "en": "Upcoming Voyages",
-   "es": "Próximos viajes",
-   "fr": "Prochains voyages"
+   "en": "Join us at our next port of call",
+   "es": "Acompáñanos en nuestro próximo puerto",
+   "fr": "Rejoignez-nous à notre prochaine escale"
+  },
+  "home-gallery-heading": {
+   "en": "Moments from the shores we have sailed to",
+   "es": "Momentos de las orillas a las que hemos navegado",
+   "fr": "Des moments des rivages où nous avons navigué"
+  },
+  "home-gallery-text": {
+   "en": "A few of our favourite photos, from stages, gardens and shorelines.",
+   "es": "Algunas de nuestras fotos favoritas, de escenarios, jardines y orillas.",
+   "fr": "Quelques-unes de nos photos préférées, de scènes, de jardins et de rivages."
+  },
+  "home-gallery-button": {
+   "en": "See the gallery",
+   "es": "Ver la galería",
+   "fr": "Voir la galerie"
+  },
+  "home-videos-heading": {
+   "en": "Live from the boat",
+   "es": "En directo desde el barco",
+   "fr": "En direct du bateau"
+  },
+  "home-videos-text": {
+   "en": "Sessions, improvisations and moments from the road.",
+   "es": "Sesiones, improvisaciones y momentos del camino.",
+   "fr": "Sessions, improvisations et moments de la route."
+  },
+  "home-videos-button": {
+   "en": "Watch more videos",
+   "es": "Ver más vídeos",
+   "fr": "Voir plus de vidéos"
+  },
+  "gigs-dance-text": {
+   "en": "Join us at Finca La Lola for a day of song, dance and play. Musicians, dancers, artists and dreamers gather from around the world, with five ways to take part: Song, Dance, Workshops, Art and Play.",
+   "es": "Únete a nosotros en Finca La Lola para un día de canto, danza y juego. Músicos, bailarines, artistas y soñadores llegan de todo el mundo, con cinco maneras de participar: Canto, Danza, Talleres, Arte y Juego.",
+   "fr": "Rejoignez-nous à Finca La Lola pour une journée de chant, de danse et de jeu. Musiciens, danseurs, artistes et rêveurs se retrouvent du monde entier, avec cinq façons de participer : Chant, Danse, Ateliers, Art et Jeu."
   }
  },
  "gallery": [
@@ -1201,5 +1236,34 @@
   "dates_en": "22–23 May 2027",
   "dates_es": "22–23 de mayo de 2027",
   "dates_fr": "22–23 mai 2027"
+ },
+ "heroes": {},
+ "home": {
+  "sections": [
+   {
+    "type": "welcome",
+    "show": true
+   },
+   {
+    "type": "collective",
+    "show": true
+   },
+   {
+    "type": "music",
+    "show": true
+   },
+   {
+    "type": "voyages",
+    "show": true
+   },
+   {
+    "type": "gallery",
+    "show": false
+   },
+   {
+    "type": "videos",
+    "show": false
+   }
+  ]
  }
 }
