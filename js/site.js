@@ -536,7 +536,7 @@ function frame(ts) {
 
 /* ---------- boot ---------- */
 function boot() {
-  document.body.insertAdjacentHTML('beforeend', `<div class="vm" id="vm" role="dialog" aria-modal="true" aria-label="Video"><button class="xbtn" aria-label="Close">×</button><div class="vbox"></div></div>`);
+  document.body.insertAdjacentHTML('beforeend', `<div class="vm" id="vm" role="dialog" aria-modal="true" aria-label="Video"><button class="xbtn" aria-label="Close">×</button><div class="vbox"></div><a class="vlink" target="_blank" rel="noopener">Watch on YouTube →</a></div>`);
   document.body.insertAdjacentHTML('beforeend', `<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer"><button class="xbtn" aria-label="Close">×</button><button class="arrow l" aria-label="Previous">‹</button><figure><img alt=""><figcaption></figcaption></figure><button class="arrow r" aria-label="Next">›</button></div><div class="gm" id="gm" role="dialog" aria-modal="true" aria-label="Gig details"><button class="xbtn" aria-label="Close">×</button><div class="box"></div></div>`);
   $('#vm .xbtn').addEventListener('click', closeVid); $('#vm').addEventListener('click', e => { if (e.target.id === 'vm') closeVid(); });
   $('#lb .xbtn').addEventListener('click', closeLb); $('#gm .xbtn').addEventListener('click', closeGm);
