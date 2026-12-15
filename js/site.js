@@ -9,21 +9,21 @@ try { lang = localStorage.getItem('cb-lang') || ''; } catch (e) {}
 if (!['en', 'es', 'fr'].includes(lang)) { const nl = (navigator.language || 'en').slice(0, 2).toLowerCase(); lang = ['es', 'fr'].includes(nl) ? nl : 'en'; }
 
 const UI = {
-  en: { home:'Home', collective:'The Collective', music:'Our Music', gigs:'Gigs', gallery:'Gallery', dance:'The Cosmic Dance', book:'Book',
+  en: { home:'Home', collective:'The Collective', music:'Our Music', gigs:'Gigs', gallery:'Gallery', dance:'The Cosmic Dance', book:'Book', contact:'Contact',
         gigsLink:'See our past and upcoming gigs', skipBook:'Skip to booking', spotifyBtn:'Listen on Spotify', sending:'Sending…', fillIn:'Please add your name, a valid email and a message.', failMsg:'Sorry, that did not go through. Please email us directly.', privacy:'Privacy', legal:'Legal notice', promo:'For promoters', pressKit:'Press kit', tracklist:'Tracklist', back:'Back to home', soon:'Built in the next round', madeWith:'Design mockup',
         video:'What is The Cosmic Boat?', soonBio:'Bio coming soon', tbc:'Venue to confirm', lineup:'Lineup', photosSoon:'More photos coming soon.',
         storySoon:'The story of this stop is coming soon.', close:'Close', follow:'Follow us on Instagram', bookUs:'Book us', watch:'Watch video',
         fName:'Your name', fEmail:'Email', fType:'Type of event', fDate:'Date', fPlace:'Where', fMsg:'Tell us more', send:'Send message',
         okMsg:'Thank you. Your message is on its way to Sandy and we will reply soon.', or:'Or email us directly',
         types:['Festival','Private party or wedding','Venue or concert','Residency or workshop','Something else'], stop:'stop', of:'of', ticket:'Get your ticket', more:'Find out more', planets:['Song','Dance','Workshops','Art','Play'], lastPh:'Photo from the last voyage', whereLbl:'Where', whenLbl:'When' },
-  es: { home:'Inicio', collective:'El Colectivo', music:'Música', gigs:'Conciertos', gallery:'Galería', dance:'The Cosmic Dance', book:'Contacto',
+  es: { home:'Inicio', collective:'El Colectivo', music:'Música', gigs:'Conciertos', gallery:'Galería', dance:'The Cosmic Dance', book:'Contacto', contact:'Contacto',
         gigsLink:'Ver conciertos pasados y próximos', skipBook:'Ir a contacto', spotifyBtn:'Escúchanos en Spotify', sending:'Enviando…', fillIn:'Añade tu nombre, un correo válido y un mensaje.', failMsg:'Lo sentimos, no se envió. Escríbenos directamente por correo.', privacy:'Privacidad', legal:'Aviso legal', promo:'Para promotores', pressKit:'Dosier de prensa', tracklist:'Lista de temas', back:'Volver al inicio', soon:'Se construye en la siguiente fase', madeWith:'Maqueta de diseño',
         video:'¿Qué es The Cosmic Boat?', soonBio:'Biografía próximamente', tbc:'Lugar por confirmar', lineup:'Músicos', photosSoon:'Más fotos próximamente.',
         storySoon:'La historia de esta parada llegará pronto.', close:'Cerrar', follow:'Síguenos en Instagram', bookUs:'Contrátanos', watch:'Ver vídeo',
         fName:'Tu nombre', fEmail:'Correo', fType:'Tipo de evento', fDate:'Fecha', fPlace:'Dónde', fMsg:'Cuéntanos más', send:'Enviar mensaje',
         okMsg:'Gracias. Tu mensaje va de camino a Sandy y responderemos pronto.', or:'O escríbenos directamente',
         types:['Festival','Fiesta privada o boda','Sala o concierto','Residencia o taller','Otra cosa'], stop:'parada', of:'de', ticket:'Consigue tu entrada', more:'Descubre más', planets:['Canto','Danza','Talleres','Arte','Juego'], lastPh:'Foto del último viaje', whereLbl:'Dónde', whenLbl:'Cuándo' },
-  fr: { home:'Accueil', collective:'Le Collectif', music:'Musique', gigs:'Concerts', gallery:'Galerie', dance:'The Cosmic Dance', book:'Contact',
+  fr: { home:'Accueil', collective:'Le Collectif', music:'Musique', gigs:'Concerts', gallery:'Galerie', dance:'The Cosmic Dance', book:'Contact', contact:'Contact',
         gigsLink:'Voir nos concerts passés et à venir', skipBook:'Aller à la réservation', spotifyBtn:'Écouter sur Spotify', sending:'Envoi…', fillIn:'Ajoutez votre nom, un e-mail valide et un message.', failMsg:"Désolé, l'envoi a échoué. Écrivez-nous directement par e-mail.", privacy:'Confidentialité', legal:'Mentions légales', promo:'Pour les organisateurs', pressKit:'Dossier de presse', tracklist:'Liste des titres', back:"Retour à l'accueil", soon:'Construit à la prochaine étape', madeWith:'Maquette',
         video:"Qu'est-ce que The Cosmic Boat ?", soonBio:'Biographie à venir', tbc:'Lieu à confirmer', lineup:'Musiciens', photosSoon:'Plus de photos bientôt.',
         storySoon:"L'histoire de cette escale arrive bientôt.", close:'Fermer', follow:'Suivez-nous sur Instagram', bookUs:'Nous réserver', watch:'Voir la vidéo',
@@ -43,12 +43,12 @@ const CH = {
   music:      { en:['Our Music','Releases','Videos','Book us'], es:['Música','Lanzamientos','Vídeos','Contrátanos'], fr:['Musique','Sorties','Vidéos','Nous réserver'] },
   gigs:       { en:['Gigs','Upcoming gigs','Past gigs','Book us'], es:['Conciertos','Próximos conciertos','Conciertos pasados','Contrátanos'], fr:['Concerts','Concerts à venir','Concerts passés','Nous réserver'] },
   gallery:    { en:['Gallery','Favourites','Photo sets','Book us'], es:['Galería','Favoritas','Álbumes de fotos','Contrátanos'], fr:['Galerie','Favorites','Albums photo','Nous réserver'] },
-  book:       { en:['Book','Contact'], es:['Contacto','Contacto'], fr:['Contact','Contact'] },
+  contact:    { en:['Contact','Get in touch','Say hello','Book us'], es:['Contacto','Ponte en contacto','Saluda','Contrátanos'], fr:['Contact','Prenez contact','Dites bonjour','Nous réserver'] },
   dance:      { en:['The Cosmic Dance','About the day','What to expect','The last voyage','Location'], es:['The Cosmic Dance','Sobre el día','Qué esperar','El último viaje','Ubicación'], fr:['The Cosmic Dance','À propos du jour','À quoi s’attendre','Le dernier voyage','Lieu'] }
 };
 const ch = (v, i) => (CH[v][lang] || CH[v].en)[i];
-const PAGES = ['home','collective','music','gigs','gallery','dance','book','privacy','legal'];
-const NAV = [['collective'], ['music'], ['gigs', ['dance']], ['gallery'], ['book']];
+const PAGES = ['home','collective','music','gigs','gallery','dance','contact','privacy','legal'];
+const NAV = [['collective'], ['music'], ['gigs', ['dance']], ['gallery'], ['contact']];
 const STUB = {};
 const WAVES = '<div class="waves" aria-hidden="true"><i></i><i></i><i></i><i></i></div>';
 const SILH = '<svg viewBox="0 0 60 60" fill="none" aria-hidden="true"><circle cx="30" cy="22" r="10" fill="#E3B75B" fill-opacity=".55"/><path d="M8 56c2-14 12-20 22-20s20 6 22 20Z" fill="#E3B75B" fill-opacity=".4"/></svg>';
@@ -87,7 +87,7 @@ function booking(chapter) {
     <div class="bg" data-par=".08" style="background-image:url('img/photos/gigs-hero.webp')"></div>
     <div class="wrap in"><div class="rv">
       <h2>${esc(t('home-book-heading'))}</h2><p>${esc(t('home-book-text'))}</p>
-      <a class="btn" href="/book">${esc(t('home-book-button'))} →</a>
+      <a class="btn" href="/contact#book">${esc(t('home-book-button'))} →</a>
       ${email ? `<span class="email">${esc(email)}</span>` : ''}
       <p class="sub"><a class="link" href="/gigs">${esc(u('gigsLink'))} →</a></p>
     </div></div>${WAVES}</section>`;
@@ -308,29 +308,37 @@ function promoBlock() {
   if (!bio && !facts.length && !S.press_kit_url) return '';
   return `<div class="promo rv"><h3>${esc(u('promo'))}</h3>${bio ? `<p>${esc(bio)}</p>` : ''}${facts.length ? `<ul>${facts.map(f => `<li>${esc(f)}</li>`).join('')}</ul>` : ''}${S.press_kit_url ? `<p><a class="btn ghost" href="${esc(S.press_kit_url)}" target="_blank" rel="noopener">${esc(u('pressKit'))} →</a></p>` : ''}</div>`;
 }
-function viewBook() {
+const fld = (id, name, label, extra = '') => `<div><label for="${id}">${esc(label)}</label><input id="${id}" name="${name}" ${extra}></div>`;
+function viewContact() {
   const email = D.settings.booking_email, ig = D.settings.instagram;
-  return `${hero('gigs-hero', t('book-title'), '', true, ch('book', 0))}
-  <section class="intro" data-chapter="${esc(ch('book', 1))}"><div class="wrap">
-    <div class="rv"><p class="eyebrow">${esc(ch('book', 1))}</p><p class="lead" style="margin-bottom:34px">${esc(t('book-intro-text'))}</p></div>
+  return `${hero('gigs-hero', t('contact-title'), '', true, ch('contact', 0))}
+  <section class="intro" data-chapter="${esc(ch('contact', 1))}"><div class="wrap">
+    <div class="rv"><p class="eyebrow">${esc(ch('contact', 1))}</p><p class="lead" style="margin-bottom:34px">${esc(t('contact-intro-text'))}</p></div>
+    <div class="bk"><form class="bf cf rv" id="hform" data-kind="hello" novalidate>
+      <div class="full"><h3 style="font-size:1.7rem">${esc(t('contact-hello-heading'))}</h3></div>
+      ${fld('h1', 'name', u('fName'), 'autocomplete="name"')}${fld('h2', 'email', u('fEmail'), 'type="email" autocomplete="email"')}
+      <div class="full"><label for="h3">${esc(u('fMsg'))}</label><textarea id="h3" name="msg"></textarea></div>
+      <input name="botcheck" type="checkbox" tabindex="-1" autocomplete="off" style="display:none"><div class="full"><button class="btn" type="submit">${esc(u('send'))} →</button></div>
+      <div class="full ok" role="status">${esc(u('okMsg'))}</div></form>
+    <aside class="side rv d1">
+      ${email ? `<div class="row"><small>${esc(u('or'))}</small><a class="link" href="mailto:${esc(email)}">${esc(email)}</a></div>` : ''}
+      ${ig ? `<div class="row"><small>Instagram</small><a class="link" href="https://instagram.com/${encodeURIComponent(ig)}" target="_blank" rel="noopener">@${esc(ig)}</a></div>` : ''}
+    </aside></div></div></section>
+  <section class="intro" id="book" data-chapter="${esc(ch('contact', 3))}" style="padding-top:20px"><div class="wrap">
+    <div class="rv"><p class="eyebrow">${esc(ch('contact', 3))}</p><h2 style="margin-bottom:14px">${esc(t('book-form-heading'))}</h2><p class="lead" style="margin-bottom:34px">${esc(t('book-intro-text'))}</p></div>
     ${promoBlock()}
-    <div class="bk"><form class="bf rv" id="bform" novalidate>
-      <div class="full"><h3 style="font-size:1.7rem">${esc(t('book-form-heading'))}</h3></div>
-      <div><label for="f1">${esc(u('fName'))}</label><input id="f1" name="name" autocomplete="name"></div>
-      <div><label for="f2">${esc(u('fEmail'))}</label><input id="f2" name="email" type="email" autocomplete="email"></div>
+    <div class="bk"><form class="bf cf rv" id="bform" data-kind="book" novalidate>
+      ${fld('f1', 'name', u('fName'), 'autocomplete="name"')}${fld('f2', 'email', u('fEmail'), 'type="email" autocomplete="email"')}
       <div><label for="f3">${esc(u('fType'))}</label><select id="f3" name="type">${u('types').map(x => `<option>${esc(x)}</option>`).join('')}</select></div>
-      <div><label for="f4">${esc(u('fDate'))}</label><input id="f4" name="date" placeholder="2027"></div>
+      ${fld('f4', 'date', u('fDate'), 'placeholder="2027"')}
       <div class="full"><label for="f5">${esc(u('fPlace'))}</label><input id="f5" name="where"></div>
       <div class="full"><label for="f6">${esc(u('fMsg'))}</label><textarea id="f6" name="msg"></textarea></div>
       <input name="botcheck" type="checkbox" tabindex="-1" autocomplete="off" style="display:none"><div class="full"><button class="btn" type="submit">${esc(u('send'))} →</button></div>
-      <div class="full ok" id="bok" role="status">${esc(u('okMsg'))}</div></form>
+      <div class="full ok" role="status">${esc(u('okMsg'))}</div></form>
     <aside class="side rv d1"><h3>${esc(t('book-side-heading'))}</h3>
-      <div class="chips" style="margin-bottom:24px">${['Spain','France','Morocco','Greece','Italy','Taiwan','Monaco'].map(c => `<span class="chip">${c}</span>`).join('')}</div>
-      ${email ? `<div class="row"><small>${esc(u('or'))}</small><a class="link" href="mailto:${esc(email)}">${esc(email)}</a></div>` : ''}
-      ${ig ? `<div class="row"><small>Instagram</small><a class="link" href="https://instagram.com/${encodeURIComponent(ig)}" target="_blank" rel="noopener">@${esc(ig)}</a></div>` : ''}
+      <div class="chips">${['Spain','France','Morocco','Greece','Italy','Taiwan','Monaco'].map(c => `<span class="chip">${c}</span>`).join('')}</div>
     </aside></div></div></section>`;
 }
-
 const ticketUrl = () => D.settings.cosmic_dance_booking_url || D.dance.booking_link || '/dance';
 const isDanceGig = g => /cosmic dance/i.test(g.title || '');
 const upcomingItems = () => {
@@ -440,22 +448,23 @@ function closeGm() { $('#gm').classList.remove('open'); document.documentElement
 /* ---------- render ---------- */
 function render(keepScroll) {
   const y = scrollY; voy = null; Object.keys(LB).forEach(k => delete LB[k]);
-  const v = { privacy: () => viewLegal('privacy'), legal: () => viewLegal('legal'), home: viewHome, collective: viewCollective, music: viewMusic, gigs: viewGigs, gallery: viewGallery, book: viewBook, dance: viewDance }[view];
+  const v = { privacy: () => viewLegal('privacy'), legal: () => viewLegal('legal'), home: viewHome, collective: viewCollective, music: viewMusic, gigs: viewGigs, gallery: viewGallery, contact: viewContact, dance: viewDance }[view];
   $('#app').innerHTML = (v ? v() : viewStub(view)) + footer();
   nav(); scrollTo({ top: keepScroll ? y : 0, behavior: 'instant' });
   document.title = view === 'home' ? 'The Cosmic Boat · Music, dance and voyages from Málaga' : (u(view) || view) + ' · The Cosmic Boat';
-  const bf = $('#bform'); if (bf) bf.addEventListener('submit', async e => {
-    e.preventDefault(); const ok = $('#bok'), btn = $('button[type=submit]', bf), f = Object.fromEntries(new FormData(bf));
+  $$('form.cf').forEach(bf => bf.addEventListener('submit', async e => {
+    e.preventDefault(); const kind = bf.dataset.kind, ok = $('.ok', bf), btn = $('button[type=submit]', bf), f = Object.fromEntries(new FormData(bf));
+    const subject = kind === 'book' ? 'Booking enquiry: ' + f.type : 'Message from the website';
     if (!f.name || !/.+@.+/.test(f.email || '') || !f.msg) { ok.textContent = u('fillIn'); ok.classList.add('show'); return; }
     const key = D.settings.web3forms_key, to = D.settings.booking_email;
-    if (!key) { const body = `${f.msg}\n\n${f.name} · ${f.email}\n${f.type} · ${f.date || ''} · ${f.where || ''}`; location.href = `mailto:${to || ''}?subject=${encodeURIComponent('Booking enquiry: ' + f.type)}&body=${encodeURIComponent(body)}`; return; }
+    if (!key) { const body = `${f.msg}\n\n${f.name} · ${f.email}` + (kind === 'book' ? `\n${f.type} · ${f.date || ''} · ${f.where || ''}` : ''); location.href = `mailto:${to || ''}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`; return; }
     btn.disabled = true; const old = btn.textContent; btn.textContent = u('sending');
     try {
-      const r = await fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ access_key: key, subject: 'Booking enquiry: ' + f.type, from_name: 'The Cosmic Boat website', name: f.name, email: f.email, type: f.type, date: f.date, place: f.where, message: f.msg, botcheck: f.botcheck || '' }) });
+      const r = await fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ access_key: key, subject, from_name: 'The Cosmic Boat website', name: f.name, email: f.email, type: f.type, date: f.date, place: f.where, message: f.msg, botcheck: f.botcheck || '' }) });
       const j = await r.json(); if (!j.success) throw 0; ok.textContent = u('okMsg'); bf.reset();
     } catch (x) { ok.textContent = u('failMsg'); }
     ok.classList.add('show'); btn.disabled = false; btn.textContent = old;
-  });
+  }));
   $$('.eyebrow').forEach(e => { const h = e.parentElement && e.parentElement.querySelector('h1,h2'); if (h && h.textContent.trim().toLowerCase() === e.textContent.trim().toLowerCase()) e.remove(); });
   layoutVoyage(); prepReveal(); buildRail(); buildConstellation(); lastY = -1;
   $$('#app img').forEach(i => i.addEventListener('load', () => { buildRail(); buildConstellation(); }, { once: true }));
@@ -464,6 +473,8 @@ function route() {
   let h = location.pathname.replace(/^\/+|\/+$/g, '');
   const lh = location.hash.slice(1);
   if (!h && PAGES.includes(lh) && lh !== 'home') { h = lh; history.replaceState(null, '', '/' + lh); }
+  if (h === 'book') { h = 'contact'; history.replaceState(null, '', '/contact#book'); }
+  else if (!h && lh === 'book') { h = 'contact'; history.replaceState(null, '', '/contact#book'); }
   view = PAGES.includes(h) ? h : 'home';
   $('#links').classList.remove('open'); render(false);
 }
@@ -644,7 +655,7 @@ function boot() {
     const a = e.target.closest('a[href^="/"]'); if (!a || a.target || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
     const url = new URL(a.href, location.origin); if (url.origin !== location.origin) return;
     const p = url.pathname.replace(/^\/+|\/+$/g, ''); if (p && !PAGES.includes(p)) return;
-    e.preventDefault(); if (url.pathname !== location.pathname) history.pushState(null, '', url.pathname); route();
+    e.preventDefault(); if (url.pathname !== location.pathname) history.pushState(null, '', url.pathname + url.hash); route(); if (url.hash) { const el = $(url.hash); if (el) setTimeout(() => el.scrollIntoView({ behavior: reduce ? 'instant' : 'smooth' }), 60); } return;
   });
   $('#lang').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; lang = b.dataset.l; try { localStorage.setItem('cb-lang', lang); } catch (x) {} render(true); });
   $('#burger').addEventListener('click', () => { const o = $('#links').classList.toggle('open'); $('#burger').setAttribute('aria-expanded', o); });

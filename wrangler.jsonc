@@ -6,6 +6,6 @@
   "assets": {
     "directory": "./",
     "binding": "ASSETS",
-    "run_worker_first": ["/api/*", "/", "/collective", "/music", "/gigs", "/gallery", "/dance", "/book", "/privacy", "/legal"]
+    "run_worker_first": ["/api/*", "/", "/collective", "/music", "/gigs", "/gallery", "/dance", "/contact", "/book", "/privacy", "/legal"]
   }
 }

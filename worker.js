@@ -135,9 +135,9 @@ async function handle(request, env) {
 }
 
 const SITE = 'https://www.thecosmicboat.com';
-const PAGES = { '': 'home', collective: 'collective', music: 'music', gigs: 'gigs', gallery: 'gallery', dance: 'dance', book: 'book', privacy: 'privacy', legal: 'legal' };
-const TITLE = { home: 'The Cosmic Boat · Music, dance and voyages from Málaga', collective: 'The Collective', music: 'Our Music', gigs: 'Gigs', gallery: 'Gallery', dance: 'The Cosmic Dance', book: 'Book The Cosmic Boat', privacy: 'Privacy', legal: 'Legal notice' };
-const DESC_KEY = { home: 'home-tag', collective: 'collective-intro-text', music: 'music-intro-text', gigs: 'gigs-intro-text', gallery: 'gallery-intro-text', dance: 'dance-tag', book: 'book-intro-text' };
+const PAGES = { '': 'home', collective: 'collective', music: 'music', gigs: 'gigs', gallery: 'gallery', dance: 'dance', contact: 'contact', privacy: 'privacy', legal: 'legal' };
+const TITLE = { home: 'The Cosmic Boat · Music, dance and voyages from Málaga', collective: 'The Collective', music: 'Our Music', gigs: 'Gigs', gallery: 'Gallery', dance: 'The Cosmic Dance', contact: 'Contact', privacy: 'Privacy', legal: 'Legal notice' };
+const DESC_KEY = { home: 'home-tag', collective: 'collective-intro-text', music: 'music-intro-text', gigs: 'gigs-intro-text', gallery: 'gallery-intro-text', dance: 'dance-tag', contact: 'contact-intro-text' };
 const clip = (s, n) => { s = String(s || '').replace(/\s+/g, ' ').trim(); return s.length > n ? s.slice(0, n - 1).replace(/\s+\S*$/, '') + '…' : s; };
 const attr = s => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 
@@ -170,6 +170,7 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url), p = url.pathname;
     if (p === '/api' || p.startsWith('/api/')) return handle(request, env);
+    if (/^\/book\/?$/.test(p)) return Response.redirect(url.origin + '/contact#book', 301);
     const key = p.replace(/^\/+|\/+$/g, '');
     if ((request.method === 'GET' || request.method === 'HEAD') && Object.prototype.hasOwnProperty.call(PAGES, key) && env.ASSETS) return page(request, env, PAGES[key], key ? '/' + key : '/');
     return env.ASSETS ? env.ASSETS.fetch(request) : new Response('Not found', { status: 404 });

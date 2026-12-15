@@ -866,20 +866,15 @@
    "es": "Improvisaciones, conciertos y momentos captados por el camino.",
    "fr": "Improvisations, concerts et moments saisis en chemin."
   },
-  "book-title": {
-   "en": "Book The Cosmic Boat",
-   "es": "Contrata a The Cosmic Boat",
-   "fr": "Réservez The Cosmic Boat"
-  },
   "book-intro-text": {
    "en": "Festival, party, venue or private gathering: tell us about it and we will bring a collaborative, unforgettable sonic journey.",
    "es": "Festival, fiesta, sala o encuentro privado: cuéntanos y traeremos un viaje sonoro colaborativo e inolvidable.",
    "fr": "Festival, fête, salle ou rassemblement privé : parlez-nous-en et nous apporterons un voyage sonore collaboratif et inoubliable."
   },
   "book-form-heading": {
-   "en": "Tell us about your event",
-   "es": "Cuéntanos sobre tu evento",
-   "fr": "Parlez-nous de votre événement"
+   "en": "Tell us about your gig or festival",
+   "es": "Cuéntanos sobre tu concierto o festival",
+   "fr": "Parlez-nous de votre concert ou festival"
   },
   "book-side-heading": {
    "en": "Where we have played",
@@ -1000,6 +995,21 @@
    "en": "Join us at Finca La Lola for a day of song, dance and play. Musicians, dancers, artists and dreamers gather from around the world, with five ways to take part: Song, Dance, Workshops, Art and Play.",
    "es": "Únete a nosotros en Finca La Lola para un día de canto, danza y juego. Músicos, bailarines, artistas y soñadores llegan de todo el mundo, con cinco maneras de participar: Canto, Danza, Talleres, Arte y Juego.",
    "fr": "Rejoignez-nous à Finca La Lola pour une journée de chant, de danse et de jeu. Musiciens, danseurs, artistes et rêveurs se retrouvent du monde entier, avec cinq façons de participer : Chant, Danse, Ateliers, Art et Jeu."
+  },
+  "contact-title": {
+   "en": "Get in touch",
+   "es": "Ponte en contacto",
+   "fr": "Prenez contact"
+  },
+  "contact-intro-text": {
+   "en": "A question, an idea, or just a hello: we love hearing from you. And if you would like us to play, there is a booking form just below.",
+   "es": "Una pregunta, una idea o simplemente un saludo: nos encanta saber de ti. Y si quieres que toquemos, justo debajo hay un formulario de contratación.",
+   "fr": "Une question, une idée ou simplement un bonjour : nous aimons vous lire. Et si vous voulez que nous jouions, un formulaire de réservation vous attend juste en dessous."
+  },
+  "contact-hello-heading": {
+   "en": "Questions, ideas or just a hello",
+   "es": "Preguntas, ideas o solo un saludo",
+   "fr": "Questions, idées ou simple bonjour"
   }
  },
  "gallery": [
