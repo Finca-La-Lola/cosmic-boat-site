@@ -166,7 +166,7 @@ function galleryGroups() {
   rows.forEach(r => { if (!map.has(r.group)) map.set(r.group, []); map.get(r.group).push(r); });
   return [...map.entries()].sort((a, b) => a[0] - b[0]).map(([g, rs]) => { const gig = D.gigs.find(x => x.gallery === g); return { g, rs, place: gig ? (gig.gallery_caption || [gig.title, gig.place].filter(Boolean).join(', ')) : '', year: gig ? gig.year : '' }; });
 }
-const phBtn = (set, i, f, cap, x = '') => `<button class="ph-btn ${x}" data-set="${esc(set)}" data-i="${i}" aria-label="${esc(cap || 'Photo')}">${img('photos/' + f, cap)}</button>`;
+const phBtn = (set, i, f, cap, x = '') => `<button class="ph-btn ${x}" data-set="${esc(set)}" data-i="${i}" aria-label="${esc(cap || 'Photo')}">${img('photos/t/' + f, cap)}</button>`;
 function viewGallery() {
   const groups = galleryGroups();
   const best = groups.map(g => g.rs.find(r => r.top_pick === 'yes')).filter(Boolean);
@@ -288,7 +288,7 @@ function viewDance() {
   if (pics.length) LB.dance = pics.map(f => ({ src: `img/photos/${f}.webp`, cap: u('lastPh') }));
   const tiles = pics.length ? pics.map((f, i) => phBtn('dance', i, f, u('lastPh'), 'rv')).join('')
     : Array.from({ length: 6 }, (_, i) => `<div class="dtile rv" style="--h:${[255, 265, 285, 215, 330, 240][i]}"><span>${esc(u('lastPh'))}</span></div>`).join('');
-  const orbs = (dn.planets || []).map((pl, i) => `<div class="pz ${i % 2 ? 'alt' : ''}"><div class="pimg rv"><span class="ring" style="--c:${PAL[i][0]}"></span><div class="disc" style="background:radial-gradient(circle at 35% 30%,${PAL[i][0]},${PAL[i][1]} 75%)"><img data-par=".05" src="img/photos/${esc(pl.photo)}.webp" alt="${esc(pick(pl, 'title'))}" loading="lazy" onerror="this.remove()"></div></div><div class="ptxt rv d1"><p class="num">0${i + 1}</p><h3>${esc(pick(pl, 'title'))}</h3><p>${esc(pick(pl, 'text'))}</p></div></div>`).join('');
+  const orbs = (dn.planets || []).map((pl, i) => `<div class="pz ${i % 2 ? 'alt' : ''}"><div class="pimg rv"><span class="ring" style="--c:${PAL[i][0]}"></span><div class="disc" style="background:radial-gradient(circle at 35% 30%,${PAL[i][0]},${PAL[i][1]} 75%)"><img data-par=".05" src="img/photos/t/${esc(pl.photo)}.webp" alt="${esc(pick(pl, 'title'))}" loading="lazy" onerror="this.remove()"></div></div><div class="ptxt rv d1"><p class="num">0${i + 1}</p><h3>${esc(pick(pl, 'title'))}</h3><p>${esc(pick(pl, 'text'))}</p></div></div>`).join('');
   const chips = `<p class="dchips rv d1"><span class="chip">${esc(dn.dates)}</span><span class="chip">${esc(dn.location)}</span></p><div class="chips rv d2" style="margin-top:22px"><a class="btn" href="${esc(ticketUrl())}" target="_blank" rel="noopener">${esc(u('ticket'))}</a></div>`;
   return `${hero(dn.photo || 'gallery-hero', t('dance-title'), t('dance-tag'), false, ch('dance', 0), chips)}
   <section class="intro" data-chapter="${esc(ch('dance', 1))}"><div class="wrap"><div class="rv"><p class="eyebrow">${esc(ch('dance', 1))}</p>
