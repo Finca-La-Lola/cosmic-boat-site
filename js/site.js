@@ -493,21 +493,31 @@ function prepReveal() {
 
 /* ---------- journey rail ---------- */
 let rail = { len: 0, chapters: [], wk: null, boat: null };
+const ORB = [
+  '<ellipse class="ring" rx="14" ry="4" transform="rotate(-20)"/><circle r="7" fill="url(#pl0)"/><path d="M-6 -2 Q0 -4 6 -2 M-6.4 2 Q0 0 6.4 2" stroke="rgba(120,70,10,.45)" stroke-width="1.1" fill="none"/><path class="ringf" d="M-14 1.5 A14 4 0 0 0 14 -1.5" transform="rotate(-20) translate(0 1.6)"/>',
+  '<path d="M3 -8 A8 8 0 1 0 3 8 A11 11 0 0 1 3 -8Z" fill="#F3EBDD"/><circle cx="7" cy="-6" r="1" fill="#F3EBDD"/><circle cx="9" cy="2" r=".7" fill="#C7A8FF"/>',
+  '<path d="M0 -11 L2.2 -2.2 L11 0 L2.2 2.2 L0 11 L-2.2 2.2 L-11 0 L-2.2 -2.2Z" fill="#FFF3CF"/><circle r="2.2" fill="#fff"/>',
+  '<g fill="none" stroke-linecap="round"><path d="M0 0 C1 -5 8 -5 9 1 C10 8 1 11 -5 7" stroke="#C7A8FF" stroke-width="2"/><path d="M0 0 C-1 5 -8 5 -9 -1 C-10 -8 -1 -11 5 -7" stroke="#8FB8FF" stroke-width="2"/></g><circle r="2.4" fill="#fff"/>',
+  '<path d="M0 -9 L7 -3 L4.5 7 L-4.5 7 L-7 -3Z" fill="url(#pl4)"/><path d="M0 -9 L-2.5 7 M0 -9 L2.5 7 M-7 -3 L7 -3 M-2.5 7 L-7 -3 M2.5 7 L7 -3" stroke="rgba(255,255,255,.55)" stroke-width=".9" fill="none"/>',
+  '<circle r="6.4" fill="url(#pl2)"/><ellipse rx="11" ry="3" class="ring" transform="rotate(25)" stroke-dasharray="1.5 3"/><circle cx="9" cy="-6" r="2" fill="#9FE3C0"/><circle cx="-8" cy="6" r="1.3" fill="#F7D58A"/>'
+];
+const PL = [['#F7D58A', '#B9822E'], ['#8FD3F4', '#2D5FA8'], ['#F4A08A', '#A8432F'], ['#C7A8FF', '#5B3CB0'], ['#9FE3C0', '#2E7F6B']];
 function buildRail() {
   const box = $('#rail'); if (!box || getComputedStyle(box).display === 'none') return;
   const H = box.clientHeight; let d = '';
   for (let y = 0; y <= H; y += 5) d += (y ? 'L' : 'M') + (22 + 9 * Math.sin(y / 34) + 4 * Math.sin(y / 13 + 1)).toFixed(1) + ' ' + y + ' ';
-  let deco = ''; for (let y = 60; y < H - 20; y += 78) { const x = (y / 78 | 0) % 2 ? 4 : 36; deco += `<path class="wv" d="M${x - 5} ${y} q2.5 -3.5 5 0 t5 0"/>`; }
+  let deco = ''; for (let y = 60; y < H - 20; y += 78) { const x = (y / 78 | 0) % 2 ? 4 : 36; deco += `<path class="wv" d="M${x} ${y - 3} V${y + 3} M${x - 3} ${y} H${x + 3}"/>`; }
   const compass = `<g class="cmp" transform="translate(22 -26)"><circle r="12"/><path d="M0 -11 L2.4 0 L0 11 L-2.4 0Z M-11 0 L0 -2.4 L11 0 L0 2.4Z"/><text y="-15" text-anchor="middle">N</text></g>`;
-  const end = `<g class="xend" transform="translate(${(22 + 9 * Math.sin(H / 34) + 4 * Math.sin(H / 13 + 1)).toFixed(1)} ${H + 14})"><path d="M-6 -6 L6 6 M6 -6 L-6 6"/></g>`;
-  box.innerHTML = `<svg viewBox="0 0 44 ${H}" aria-hidden="true">${deco}${compass}<path class="trk" d="${d}"/><path class="wk" d="${d}"/>${end}<g id="stops"></g></svg><div id="boat">${BOAT}</div><div id="sail">${BOAT}</div>`;
-  const wk = $('.wk', box); rail.wk = wk; rail.len = wk.getTotalLength(); rail.boat = $('#boat', box); rail.sail = $('#sail', box); wk.style.strokeDasharray = rail.len;
+  const end = `<g class="xend" transform="translate(${(22 + 9 * Math.sin(H / 34) + 4 * Math.sin(H / 13 + 1)).toFixed(1)} ${H + 16})"><path d="M0 -10 L2.6 -2.6 L10 0 L2.6 2.6 L0 10 L-2.6 2.6 L-10 0 L-2.6 -2.6Z"/></g>`;
+  box.innerHTML = `<svg viewBox="0 0 44 ${H}" aria-hidden="true"><defs><linearGradient id="tail" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="${H}"><stop offset="0" stop-color="#8FB8FF" stop-opacity=".25"/><stop offset=".5" stop-color="#C7A8FF" stop-opacity=".7"/><stop offset="1" stop-color="#E3B75B"/></linearGradient><filter id="glow" x="-80%" y="-5%" width="260%" height="110%"><feGaussianBlur stdDeviation="3"/></filter>${PL.map((c, i) => `<radialGradient id="pl${i}" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="${c[0]}"/><stop offset="1" stop-color="${c[1]}"/></radialGradient>`).join("")}</defs>${deco}${compass}<path class="trk" d="${d}"/><path class="wkg" d="${d}" filter="url(#glow)"/><path class="wk" d="${d}"/>${end}<g id="stops"></g></svg><div id="boat">${BOAT}</div><div id="sail">${BOAT}</div>`;
+  const wk = $('.wk', box); rail.wk = wk; rail.wkg = $('.wkg', box); rail.wkg.style.strokeDasharray = wk.getTotalLength(); rail.len = wk.getTotalLength(); rail.boat = $('#boat', box); rail.sail = $('#sail', box); wk.style.strokeDasharray = rail.len;
   const docH = document.documentElement.scrollHeight - innerHeight, g = $('#stops', box);
   rail.chapters = $$('[data-chapter]').map(el => ({ name: el.dataset.chapter, top: el.getBoundingClientRect().top + scrollY }));
   rail.chapters.forEach(c => {
     c.p = clamp(c.top / Math.max(1, docH), 0, 1); const pt = wk.getPointAtLength(c.p * rail.len);
     const ci = document.createElementNS('http://www.w3.org/2000/svg', 'g'); ci.setAttribute('class', 'stop'); ci.setAttribute('transform', `translate(${pt.x} ${pt.y})`);
-    ci.innerHTML = '<circle r="7.5"/><path d="M-3 -3 L3 3 M3 -3 L-3 3"/>';
+    const k = rail.chapters.indexOf(c) % 6;
+    ci.innerHTML = `<circle class="pglow" r="13"/><g class="pbody">${ORB[k]}</g>`;
     ci.addEventListener('click', () => scrollTo({ top: Math.max(0, c.top - 60), behavior: reduce ? 'instant' : 'smooth' }));
     g.appendChild(ci); c.dot = ci;
     const lb = document.createElement('div'); lb.className = 'lbl'; lb.style.top = (pt.y - 12) + 'px'; lb.textContent = c.name; box.appendChild(lb); c.lbl = lb;
@@ -517,7 +527,7 @@ function buildRail() {
 function updateRail(p) {
   if (!rail.wk || !rail.chapters.length) return;
   const pt = rail.wk.getPointAtLength(p * rail.len);
-  rail.wk.style.strokeDashoffset = rail.len * (1 - p);
+  rail.wk.style.strokeDashoffset = rail.len * (1 - p); rail.wkg.style.strokeDashoffset = rail.len * (1 - p);
   rail.boat.style.transform = `translate(${pt.x}px,${pt.y}px)`;
   const hero = $('.hero'), box = $('#rail');
   if (rail.sail) {
@@ -557,7 +567,7 @@ function buildConstellation() {
 
 /* ---------- cosmic sky ---------- */
 const cv = $('#sky'), cx = cv.getContext('2d');
-let stars = [], W = 0, Hh = 0, shoots = [], nextShoot = 2500, neb, river, swirl, worm;
+let stars = [], W = 0, Hh = 0, shoots = [], nextShoot = 2500, neb, river, swirl, worm, aur;
 const KEYS = [[0, '#02040E', '#050819'], [.35, '#030813', '#050F26'], [.7, '#03050F', '#080C24'], [1, '#070918', '#1C1236']];
 const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
 const mix = (a, b, f) => a.map((v, i) => Math.round(v + (b[i] - v) * f));
@@ -569,7 +579,7 @@ function skyCols(p) {
 const mk = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
 function mkNebula(w, h) {
   const c = mk(w, h), x = c.getContext('2d');
-  [[.18, .28, .55, '52,40,150', .11], [.82, .18, .5, '110,50,140', .12], [.5, .85, .62, '18,86,120', .09], [.08, .9, .4, '227,183,91', .04], [.92, .72, .46, '70,36,140', .09], [.55, .45, .35, '30,50,130', .05]].forEach(([bx, by, r, col, a]) => {
+  [[.18, .28, .55, '52,40,150', .11], [.82, .18, .5, '110,50,140', .12], [.5, .85, .62, '18,86,120', .09], [.08, .9, .4, '227,183,91', .04], [.92, .72, .46, '70,36,140', .09], [.3, .6, .42, '20,120,130', .07], [.75, .5, .4, '170,60,120', .07], [.55, .45, .35, '30,50,130', .05]].forEach(([bx, by, r, col, a]) => {
     const g = x.createRadialGradient(bx * w, by * h, 0, bx * w, by * h, r * Math.max(w, h));
     g.addColorStop(0, `rgba(${col},${a})`); g.addColorStop(1, `rgba(${col},0)`); x.fillStyle = g; x.fillRect(0, 0, w, h);
   });
@@ -618,11 +628,24 @@ function mkWorm(s) {
   const rim = x.createRadialGradient(R, R, R * .03, R, R, R * .16); rim.addColorStop(0, 'rgba(255,255,255,.0)'); rim.addColorStop(.7, 'rgba(190,235,255,.55)'); rim.addColorStop(1, 'rgba(190,235,255,0)'); x.fillStyle = rim; x.beginPath(); x.ellipse(R, R, R * .16, R * .07, 0, 0, 6.283); x.fill();
   return c;
 }
+function mkAurora(w, h) {
+  const c = mk(w, h), x = c.getContext('2d');
+  [['64,224,200', .55, 0], ['150,110,255', .5, 2.1], ['240,120,170', .38, 4.2]].forEach(([col, base, ph], bi) => {
+    for (let i = 0; i <= w; i += 2) {
+      const t = i / w, y = h * (base - .22 * bi * .35) + Math.sin(t * 5 + ph) * h * .09 + Math.sin(t * 11 + ph * 2) * h * .03, len = h * (.22 + .12 * Math.sin(t * 7 + ph));
+      const g = x.createLinearGradient(0, y - len, 0, y + 12); g.addColorStop(0, `rgba(${col},0)`); g.addColorStop(.75, `rgba(${col},.1)`); g.addColorStop(1, `rgba(${col},0)`);
+      x.fillStyle = g; x.fillRect(i, y - len, 2.6, len + 12);
+    }
+  });
+  return c;
+}
+const CONS = [[[.12, .18], [.2, .1], [.3, .16], [.36, .3], [.27, .38]], [[.7, .06], [.78, .14], [.86, .1], [.92, .22]], [[.58, .72], [.66, .66], [.74, .74], [.8, .86], [.68, .9]]];
+const SPARK = [['#8FE9FF', .2, .5], ['#FFD7A0', .76, .3], ['#F7A6C8', .44, .8], ['#C7A8FF', .9, .62], ['#FFF3CF', .08, .7], ['#8FE9FF', .62, .12], ['#FFD7A0', .34, .92], ['#F7A6C8', .96, .1]];
 function sizeSky() {
   const dpr = Math.min(2, devicePixelRatio || 1); W = innerWidth; Hh = innerHeight;
   cv.width = W * dpr; cv.height = Hh * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0);
   stars = Array.from({ length: Math.min(190, Math.round(W * Hh / 8500)) }, () => ({ x: Math.random() * W, y: Math.random() * Hh, r: .4 + Math.random() * 1.3, ph: Math.random() * 6.28, sp: .6 + Math.random() * 1.6, ly: .02 + Math.random() * .12, gold: Math.random() < .12 }));
-  neb = mkNebula(Math.round(W * .6), Math.round(Hh * .6)); river = mkRiver(Math.round(W * 1.5), Math.round(Hh * 1.4)); swirl = mkSwirl(380); worm = mkWorm(460);
+  neb = mkNebula(Math.round(W * .6), Math.round(Hh * .6)); river = mkRiver(Math.round(W * 1.5), Math.round(Hh * 1.4)); swirl = mkSwirl(380); worm = mkWorm(460); aur = mkAurora(Math.round(W * 1.4), Math.round(Hh * .9));
 }
 function drawSky(ts, p) {
   const [c1, c2] = skyCols(p), g = cx.createLinearGradient(0, 0, 0, Hh);
@@ -630,12 +653,24 @@ function drawSky(ts, p) {
   const T = reduce ? 0 : ts / 1000;
   cx.globalAlpha = .95; cx.drawImage(neb, -W * .15 + Math.sin(T / 23) * 30, -Hh * .15 - Math.min(scrollY * .03, Hh * .12) + Math.cos(T / 29) * 24, W * 1.3, Hh * 1.3);
   cx.globalAlpha = .9; cx.drawImage(river, -W * .2 + Math.sin(T / 37) * 22, -Hh * .12 - Math.min(scrollY * .05, Hh * .5) + Math.cos(T / 41) * 14);
+  cx.save(); cx.globalCompositeOperation = 'screen'; cx.globalAlpha = .55 + .2 * Math.sin(T / 6); cx.drawImage(aur, -W * .2 + Math.sin(T / 31) * 50, Hh * .08 - Math.min(scrollY * .04, Hh * .3) + Math.sin(T / 9) * 12); cx.globalAlpha = .3; cx.drawImage(aur, -W * .1 - Math.sin(T / 27) * 60, Hh * .35 - Math.min(scrollY * .06, Hh * .4)); cx.restore();
   [[.82, .27, .62, 1, .0000003, 0], [.14, .76, .46, -1, .0000004, 2], [.5, .08, .3, -1, .0000005, 4], [.93, .9, .34, 1, .0000004, 1]].forEach(([fx, fy, sc, dir, sp, ph]) => {
     const s = Math.min(W, Hh) * sc * (W < 700 ? 1.1 : 1), x = W * fx + Math.sin(T / 11 + ph) * 18, y = Hh * fy + Math.sin(scrollY / 800 + ph) * 50 + Math.cos(T / 13 + ph) * 12;
     cx.save(); cx.translate(x, y); cx.rotate(dir * ts * sp * 60 + ph); cx.globalAlpha = .3; cx.drawImage(swirl, -s / 2, -s / 2, s, s); cx.restore();
   });
   { const s = Math.min(W, Hh) * (W < 700 ? .7 : .55), x = W * .66 + Math.sin(T / 17) * 14, y = Hh * .64 + Math.sin(scrollY / 900 + 1) * 60 + Math.cos(T / 19) * 10;
     cx.save(); cx.translate(x, y); cx.rotate(-.35 + Math.sin(T / 25) * .05); cx.globalAlpha = .55; cx.drawImage(worm, -s / 2, -s / 2, s, s); cx.restore(); }
+  cx.lineWidth = .8; CONS.forEach((pts, ci) => {
+    const oy = -((scrollY * (.025 + ci * .01)) % (Hh * 1.2)); cx.strokeStyle = 'rgba(190,215,255,.16)'; cx.beginPath();
+    pts.forEach(([fx, fy], i) => { const px = W * fx, py = ((Hh * fy + oy) % Hh + Hh) % Hh; i ? cx.lineTo(px, py) : cx.moveTo(px, py); }); cx.stroke();
+    pts.forEach(([fx, fy], i) => { const px = W * fx, py = ((Hh * fy + oy) % Hh + Hh) % Hh; cx.globalAlpha = .5 + .4 * Math.sin(T * 1.3 + i + ci); cx.fillStyle = '#DDEBFF'; cx.beginPath(); cx.arc(px, py, 1.9, 0, 6.283); cx.fill(); });
+  });
+  SPARK.forEach(([col, fx, fy], i) => {
+    const px = W * fx, py = (((Hh * fy - scrollY * .05) % Hh) + Hh) % Hh, pu = .5 + .5 * Math.sin(T * 1.1 + i * 1.7), L = 7 + 9 * pu; cx.globalAlpha = .35 + .55 * pu; cx.strokeStyle = col; cx.lineWidth = 1.1; cx.lineCap = 'round';
+    cx.beginPath(); cx.moveTo(px - L, py); cx.lineTo(px + L, py); cx.moveTo(px, py - L); cx.lineTo(px, py + L); cx.stroke();
+    const gg = cx.createRadialGradient(px, py, 0, px, py, L * 1.4); gg.addColorStop(0, col); gg.addColorStop(1, 'rgba(255,255,255,0)'); cx.globalAlpha = .22 * pu + .08; cx.fillStyle = gg; cx.beginPath(); cx.arc(px, py, L * 1.4, 0, 6.283); cx.fill();
+  });
+  cx.lineWidth = 1;
   for (const s of stars) {
     const y = (((s.y - scrollY * s.ly) % Hh) + Hh) % Hh, a = reduce ? .7 : .35 + .55 * (.5 + .5 * Math.sin(T * s.sp + s.ph));
     cx.globalAlpha = a; cx.fillStyle = s.gold ? '#E3B75B' : '#F3EBDD'; cx.beginPath(); cx.arc(s.x, y, s.r, 0, 6.283); cx.fill();
