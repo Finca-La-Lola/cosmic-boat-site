@@ -5,14 +5,16 @@
    "active": null,
    "name": "Sandy Mango",
    "role_en": "Guitar  |  Bass  |  Flute  |  Sitar  |  Percussion",
-   "role_es": null,
+   "role_es": "Guitarra  |  Bajo  |  Flauta  |  Sitar  |  Percusión",
    "bio_en": "A nomadic, multidisciplinary artist born in the Paris suburbs to Taiwanese and Vietnamese roots, Sandy founded The Cosmic Boat in 2017. Self-taught as a singer and musician, she weaves her cultures and travels into storytelling, writing, painting, and dance. Through her association Art Mon Nid, she has worked on humanitarian projects since 2012, from Togo to the Philippines.",
    "bio_es": "Artista nómada y multidisciplinar nacida en las afueras de París, de raíces taiwanesas y vietnamitas, Sandy fundó The Cosmic Boat en 2017. Cantante y música autodidacta, entreteje sus culturas y sus viajes en la narración, la escritura, la pintura y la danza. A través de su asociación Art Mon Nid trabaja desde 2012 en proyectos humanitarios, desde Togo hasta Filipinas.",
    "country": null,
    "photo": "member-sandy-mango",
    "instagram": "sandy_mango_art",
    "website": null,
-   "featured": null
+   "featured": null,
+   "role_fr": "Guitare  |  Basse  |  Flûte  |  Sitar  |  Percussions",
+   "bio_fr": "Artiste nomade et pluridisciplinaire, née dans la banlieue parisienne de racines taïwanaises et vietnamiennes, Sandy a fondé The Cosmic Boat en 2017. Autodidacte comme chanteuse et musicienne, elle tisse ses cultures et ses voyages dans le récit, l'écriture, la peinture et la danse. Avec son association Art Mon Nid, elle mène des projets humanitaires depuis 2012, du Togo aux Philippines."
   },
   {
    "order": 2,
@@ -26,7 +28,9 @@
    "photo": "member-edu-guzman",
    "instagram": "eduelgatomusical",
    "website": null,
-   "featured": null
+   "featured": null,
+   "role_fr": "Guitare",
+   "bio_fr": "Multi-instrumentiste passionné qui joue de la musique depuis l'enfance, Edu s'est formé à la guitare classique et au jazz à Málaga avant que sa voie ne s'élargisse par la collaboration et l'exploration, au-delà de l'enseignement formel. Il participe à plusieurs projets mêlant musiques du monde, improvisation et récit habité."
   },
   {
    "order": 3,
@@ -40,7 +44,8 @@
    "photo": null,
    "instagram": "lapaulasara",
    "website": null,
-   "featured": null
+   "featured": null,
+   "role_fr": "Violon"
   },
   {
    "order": 4,
@@ -54,7 +59,8 @@
    "photo": "member-dani",
    "instagram": null,
    "website": null,
-   "featured": null
+   "featured": null,
+   "role_fr": "Percussions"
   },
   {
    "order": 5,
@@ -68,7 +74,9 @@
    "photo": "member-dario-alvarez",
    "instagram": "dario_the4th",
    "website": null,
-   "featured": null
+   "featured": null,
+   "role_fr": "Violoncelle",
+   "bio_fr": "Violoncelliste et compositeur cubain de formation classique, Dario est remarquablement polyvalent, en concert comme en composition. Son travail va de la musique classique au jazz, aux musiques du monde et même aux genres urbains."
   },
   {
    "order": 6,
@@ -82,7 +90,8 @@
    "photo": null,
    "instagram": null,
    "website": null,
-   "featured": null
+   "featured": null,
+   "role_fr": "Multi-instrumentiste"
   },
   {
    "order": 7,
@@ -96,7 +105,9 @@
    "photo": "member-red-one",
    "instagram": "gnawa.brothers",
    "website": null,
-   "featured": null
+   "featured": null,
+   "role_fr": "Guembri",
+   "bio_fr": "Artiste marocain originaire d'Oued Zem, installé aujourd'hui à Meknès, Red-One joue du guembri et se consacre à la musique gnawa, à ses rythmes, ses chants et sa profondeur spirituelle. Il fabrique aussi à la main des instruments traditionnels, contribuant à préserver et à transmettre cet héritage, et avec les Gnawa Brothers il porte la musique gnawa au-delà des frontières."
   },
   {
    "order": 8,
@@ -110,7 +121,9 @@
    "photo": "member-andros-ruz",
    "instagram": "andros_ruz",
    "website": null,
-   "featured": null
+   "featured": null,
+   "role_fr": "Oud  |  Ney  |  Setar  |  Bansuri  |  Voix",
+   "bio_fr": "Multi-instrumentiste, pédagogue et explorateur des traditions sonores du monde, Andros puise dans la musique classique de l'Inde, de l'Iran, du monde arabe et ottoman. Il cultive un langage qui lui est propre, où la voix, l'improvisation et le son deviennent un chemin vers le silence intérieur et l'harmonie du groupe, avec l'écoute au cœur de son travail. Son parcours traverse festivals internationaux, concerts et projets interdisciplinaires."
   },
   {
    "order": 9,
@@ -124,7 +137,8 @@
    "photo": "member-aube-et-coeur",
    "instagram": "aube_et_coeur",
    "website": null,
-   "featured": null
+   "featured": null,
+   "bio_fr": "Jongleur et, selon ses propres mots, pas musicien du tout, Aube et Coeur a découvert la percussion avec son bâton du diable après avoir rencontré Sandy. Elle l'a initié au monde des jams, puis l'a invité à bord de The Cosmic Boat pour jouer des percussions et même dire un slam : un parcours improbable et créatif, à la fois musical et intérieur."
   },
   {
    "order": null,
@@ -138,7 +152,8 @@
    "photo": "member-sofi-gibson",
    "instagram": "anandamandira",
    "website": null,
-   "featured": null
+   "featured": null,
+   "bio_fr": "Née à Örebro, en Suède, dans une famille où la musique et l'art faisaient partie du quotidien, Sofi partage sa voix et son violon dans les rues, les églises et les communautés depuis l'enfance. Chanteuse, violoniste et sonothérapeute avec 25 ans d'expérience, elle forme à l'usage des bols chantants et des gongs, au développement personnel et au chamanisme. Avec The Cosmic Boat, elle a participé à des festivals et à des concerts sonores improvisés dans son studio de yoga Ananda Mandira."
   },
   {
    "order": null,
@@ -152,7 +167,9 @@
    "photo": "member-franck-bourjini",
    "instagram": "jazfranck",
    "website": null,
-   "featured": null
+   "featured": null,
+   "role_fr": "Piano",
+   "bio_fr": "Pianiste, producteur et compositeur spécialisé dans l'impressionnisme français et la musique contemporaine, Franck s'est formé au Conservatoire de Paris IX et s'est produit en Europe, aux États-Unis et en Asie. Il a rencontré The Cosmic Boat grâce à Edu et en est tombé amoureux tout de suite."
   },
   {
    "order": null,
@@ -166,7 +183,9 @@
    "photo": "member-hamza-belhabib",
    "instagram": "art_gara",
    "website": null,
-   "featured": null
+   "featured": null,
+   "role_fr": "Artiste",
+   "bio_fr": "Artiste visuel de Meknès, Hamza a grandi dans le quartier populaire d'Ez-Zaitoun, où la culture de la vieille ville et de sa médina a façonné son regard. Autodidacte, il a commencé en 2010 par peindre des fresques, puis est passé à la toile, mêlant street art et architecture à la mythologie, au patrimoine et à la vie quotidienne pour marier modernité et identité."
   },
   {
    "order": null,
@@ -180,7 +199,9 @@
    "photo": "BAD",
    "instagram": "Junglashakti",
    "website": null,
-   "featured": null
+   "featured": null,
+   "role_fr": "Danse",
+   "bio_fr": "Connue artistiquement sous le nom de Junglashakti, Mila est une artiste pluridisciplinaire et facilitatrice d'expression corporelle, et l'âme créative de La Era Verde, un espace naturel et communautaire dédié à la durabilité, à la permaculture, à l'expression artistique et à l'apprentissage. À travers la danse et le mouvement, elle guide les personnes et les groupes pour se relier à eux-mêmes et les uns aux autres. Lors du premier Cosmic Dance, elle a ouvert la Static Dance avec des éventails de feu, aux côtés de Serta Tribal."
   },
   {
    "order": null,
@@ -194,7 +215,8 @@
    "photo": null,
    "instagram": null,
    "website": null,
-   "featured": null
+   "featured": null,
+   "role_fr": "Timple"
   },
   {
    "order": null,
@@ -208,7 +230,9 @@
    "photo": "member-eva-marcos",
    "instagram": "eva_regenerarte",
    "website": null,
-   "featured": null
+   "featured": null,
+   "role_fr": "Voyages de Son et de Danse",
+   "bio_fr": "Enseignante, yogi, facilitatrice et créatrice pluridisciplinaire, Eva se consacre à la danse somatique, à la culture vivante, à l'improvisation et à la sonothérapie. Elle a des racines dans la danse classique et une pratique corporelle nourrie par le travail corps-esprit et l'artivisme. Avec The Cosmic Boat, elle guide des voyages de connexion au corps et enveloppe le public de sa voix parlée. Ses ateliers vont de Burning Seed en Australie au Molino Lab à Salamanque."
   }
  ],
  "music": [
@@ -217,84 +241,96 @@
    "title": "Corasol",
    "year": 2017,
    "format_en": "Trip-Hop Fusion Album",
-   "format_es": null,
+   "format_es": "Álbum de fusión trip-hop",
    "description_en": "Our first album, born through crowdfunding and shaped by 22 artists from around the world.",
-   "description_es": null,
+   "description_es": "Nuestro primer álbum, nacido del crowdfunding y moldeado por 22 artistas de todo el mundo.",
    "cover": "corasol",
    "spotify": null,
    "youtube": null,
    "bandcamp": null,
-   "featured": null
+   "featured": null,
+   "format_fr": "Album de fusion trip-hop",
+   "description_fr": "Notre premier album, né d'un financement participatif et façonné par 22 artistes du monde entier."
   },
   {
    "order": 2,
    "title": "Heart Has Its Seasons",
    "year": "2020–2025",
    "format_en": "4-Part EP Series (World Fusion)",
-   "format_es": null,
+   "format_es": "Serie de EP en 4 partes (fusión del mundo)",
    "description_en": "Exploring the many seasons of love: universal, romantic, platonic, and polyamorous, made across half a decade.",
-   "description_es": null,
+   "description_es": "Una exploración de las muchas estaciones del amor: universal, romántico, platónico y poliamoroso, creada a lo largo de media década.",
    "cover": "heart-has-its-seasons",
    "spotify": null,
    "youtube": null,
    "bandcamp": null,
-   "featured": null
+   "featured": null,
+   "format_fr": "Série de 4 EP (fusion du monde)",
+   "description_fr": "Une exploration des nombreuses saisons de l'amour : universel, romantique, platonique et polyamoureux, créée sur une demi-décennie."
   },
   {
    "order": 3,
    "title": "Les Abysses Cosmiques",
    "year": 2023,
    "format_en": "Musical Story Show",
-   "format_es": null,
+   "format_es": "Espectáculo de cuento musical",
    "description_en": "A fully immersive bilingual (French/Spanish) performance combining shadow theatre and kamishibai storytelling, paired with a visual art exhibition.",
-   "description_es": null,
+   "description_es": "Una actuación bilingüe (francés/español) totalmente inmersiva que combina teatro de sombras y narración kamishibai, junto a una exposición de arte visual.",
    "cover": "les-abysses-cosmiques",
    "spotify": null,
    "youtube": null,
    "bandcamp": null,
-   "featured": null
+   "featured": null,
+   "format_fr": "Spectacle de conte musical",
+   "description_fr": "Un spectacle bilingue (français/espagnol) totalement immersif qui mêle théâtre d'ombres et récit kamishibaï, accompagné d'une exposition d'art visuel."
   },
   {
    "order": 4,
    "title": "Caohagan Island",
    "year": 2019,
    "format_en": "Charity World Album",
-   "format_es": null,
+   "format_es": "Álbum solidario de música del mundo",
    "description_en": "Made with 15 artists to fund school supplies and medical resources for a small island community in the Philippines.",
-   "description_es": null,
+   "description_es": "Creado con 15 artistas para financiar material escolar y recursos médicos para una pequeña comunidad insular en Filipinas.",
    "cover": null,
    "spotify": null,
    "youtube": null,
    "bandcamp": null,
-   "featured": null
+   "featured": null,
+   "format_fr": "Album solidaire de musiques du monde",
+   "description_fr": "Réalisé avec 15 artistes pour financer des fournitures scolaires et des ressources médicales pour une petite communauté insulaire des Philippines."
   },
   {
    "order": 5,
    "title": "Graines de Rêves / Semillas de Sueños",
    "year": "2018-2019",
    "format_en": "Ambient Sound Journey",
-   "format_es": null,
+   "format_es": "Viaje sonoro ambiental",
    "description_en": "A sonic journey blending improvisation, musical relaxation, and poetry inspired by the elements of nature.",
-   "description_es": null,
+   "description_es": "Un viaje sonoro que mezcla improvisación, relajación musical y poesía inspirada en los elementos de la naturaleza.",
    "cover": null,
    "spotify": null,
    "youtube": null,
    "bandcamp": null,
-   "featured": null
+   "featured": null,
+   "format_fr": "Voyage sonore ambient",
+   "description_fr": "Un voyage sonore mêlant improvisation, relaxation musicale et poésie inspirée des éléments de la nature."
   },
   {
    "order": 6,
    "title": "Singles",
    "year": "2020-2026",
    "format_en": "8-Track Collection",
-   "format_es": null,
+   "format_es": "Colección de 8 temas",
    "description_en": "Standalone singles shaped by different collaborators, spanning a genuinely eclectic musical range.",
-   "description_es": null,
+   "description_es": "Sencillos independientes marcados por distintos colaboradores, con un abanico musical verdaderamente ecléctico.",
    "cover": null,
    "spotify": null,
    "youtube": null,
    "bandcamp": null,
-   "featured": null
+   "featured": null,
+   "format_fr": "Collection de 8 titres",
+   "description_fr": "Des singles indépendants façonnés par différents collaborateurs, couvrant un éventail musical véritablement éclectique."
   }
  ],
  "videos": [
@@ -392,7 +428,7 @@
  ],
  "settings": {
   "booking_email": "the.cosmic.boat@gmail.com",
-  "instagram": "sandy_mango_art",
+  "instagram": "thecosmicboat.art",
   "phone": null,
   "tagline_en": null,
   "tagline_es": null,
@@ -403,199 +439,253 @@
  "text": {
   "home-title": {
    "en": "The Cosmic Boat",
-   "es": null
+   "es": "The Cosmic Boat",
+   "fr": "The Cosmic Boat"
   },
   "home-tag": {
    "en": "A nomadic music collective sailing toward new artistic and human horizons.",
-   "es": null
+   "es": "Un colectivo musical nómada que navega hacia nuevos horizontes artísticos y humanos.",
+   "fr": "Un collectif musical nomade qui navigue vers de nouveaux horizons artistiques et humains."
   },
   "home-welcome-heading": {
    "en": "Welcome Aboard The Cosmic Boat",
-   "es": null
+   "es": "Bienvenidos a bordo de The Cosmic Boat",
+   "fr": "Bienvenue à bord de The Cosmic Boat"
   },
   "home-welcome-text": {
    "en": "We are an international, nomadic music collective founded in 2017 by Sandy Mango. Over the years, more than 50 artists from around the world have joined us, met along the way through travel, chance, and shared stages.\n\nWe believe in cultural diversity, spontaneous creation, and human connection. Our music moves between original composition and on the spot improvisation, making songs that breathe, shift, and grow in real time. Rooted in world fusion, we draw freely from trip-hop, folk, and global collaboration, always leaving space for the unexpected and the poetic.\n\nEvery concert is an invitation. We welcome local musicians to climb aboard and play with us, wherever we happen to be. We're always sailing toward new artistic and human destinations, through performances, residencies, workshops, and creation.",
-   "es": null
+   "es": "Somos un colectivo musical internacional y nómada, fundado en 2017 por Sandy Mango. Con los años, más de 50 artistas de todo el mundo se han unido a nosotros, encontrados por el camino a través de los viajes, la casualidad y los escenarios compartidos.\n\nCreemos en la diversidad cultural, la creación espontánea y la conexión humana. Nuestra música se mueve entre la composición original y la improvisación del momento, y hace canciones que respiran, cambian y crecen en tiempo real. Con raíces en la fusión del mundo, bebemos libremente del trip-hop, el folk y la colaboración global, dejando siempre espacio para lo inesperado y lo poético.\n\nCada concierto es una invitación. Damos la bienvenida a músicos locales para que suban a bordo y toquen con nosotros, dondequiera que estemos. Navegamos siempre hacia nuevos destinos artísticos y humanos, a través de actuaciones, residencias, talleres y creación.",
+   "fr": "Nous sommes un collectif musical international et nomade, fondé en 2017 par Sandy Mango. Au fil des années, plus de 50 artistes du monde entier nous ont rejoints, rencontrés en chemin au gré des voyages, du hasard et des scènes partagées.\n\nNous croyons à la diversité culturelle, à la création spontanée et au lien humain. Notre musique oscille entre composition originale et improvisation sur le vif, et fait des chansons qui respirent, changent et grandissent en temps réel. Ancrés dans la fusion du monde, nous puisons librement dans le trip-hop, le folk et la collaboration globale, en laissant toujours une place à l'inattendu et au poétique.\n\nChaque concert est une invitation. Nous accueillons des musiciens locaux à bord pour jouer avec nous, où que nous soyons. Nous naviguons sans cesse vers de nouvelles destinations artistiques et humaines, à travers des concerts, des résidences, des ateliers et de la création."
   },
   "home-collective-heading": {
    "en": "Our Collective",
-   "es": null
+   "es": "Nuestro Colectivo",
+   "fr": "Notre Collectif"
   },
   "home-collective-text": {
    "en": "Founded by Sandy Mango, The Cosmic Boat has grown into a family of over 50 artists scattered across the world. Each of us carries our own musical projects and paths — but when we come together, we become something else entirely: a shifting, borderless live show, built on trust and improvisation.",
-   "es": null
+   "es": "Fundado por Sandy Mango, The Cosmic Boat se ha convertido en una familia de más de 50 artistas repartidos por el mundo. Cada uno lleva sus propios proyectos y caminos musicales, pero cuando nos juntamos nos convertimos en algo completamente distinto: un espectáculo en vivo cambiante y sin fronteras, construido sobre la confianza y la improvisación.",
+   "fr": "Fondé par Sandy Mango, The Cosmic Boat est devenu une famille de plus de 50 artistes dispersés à travers le monde. Chacun porte ses propres projets et chemins musicaux, mais quand nous nous retrouvons, nous devenons tout autre chose : un spectacle vivant mouvant et sans frontières, bâti sur la confiance et l'improvisation."
   },
   "home-collective-button": {
-   "en": "Meet The Cosmic Boat",
-   "es": null
+   "en": "Meet The Cosmic Boat Crew",
+   "es": "Conoce a la tripulación de The Cosmic Boat",
+   "fr": "Rencontrez l'équipage de The Cosmic Boat"
   },
   "home-music-heading": {
    "en": "Our Music",
-   "es": null
+   "es": "Nuestra Música",
+   "fr": "Notre Musique"
   },
   "home-music-text": {
    "en": "From debut albums to immersive stage shows, our discography moves as freely as we do.",
-   "es": null
+   "es": "Desde álbumes de debut hasta espectáculos inmersivos, nuestra discografía se mueve con tanta libertad como nosotros.",
+   "fr": "Des premiers albums aux spectacles immersifs, notre discographie voyage aussi librement que nous."
   },
   "home-music-button": {
    "en": "See More",
-   "es": null
+   "es": "Ver más",
+   "fr": "Voir plus"
   },
   "home-book-heading": {
    "en": "Bring The Cosmic Boat to Your Shores",
-   "es": null
+   "es": "Trae The Cosmic Boat a tus orillas",
+   "fr": "Faites venir The Cosmic Boat sur vos rivages"
   },
   "home-book-text": {
    "en": "We've carried our sound from Morocco to Taiwan, Greece to the Canary Islands. Let us turn your festival, party, or gathering into a collaborative, unforgettable sonic journey.",
-   "es": null
+   "es": "Hemos llevado nuestro sonido de Marruecos a Taiwán, de Grecia a las islas Canarias. Déjanos convertir tu festival, tu fiesta o tu encuentro en un viaje sonoro colaborativo e inolvidable.",
+   "fr": "Nous avons porté notre son du Maroc à Taïwan, de la Grèce aux îles Canaries. Laissez-nous transformer votre festival, votre fête ou votre rassemblement en un voyage sonore collaboratif et inoubliable."
   },
   "home-book-button": {
    "en": "Get in Contact",
-   "es": null
+   "es": "Ponte en contacto",
+   "fr": "Nous contacter"
   },
   "collective-title": {
    "en": "The Collective",
-   "es": null
+   "es": "El Colectivo",
+   "fr": "Le Collectif"
   },
   "collective-intro-text": {
    "en": "We are a family of over 50 artists, scattered across the world and bound by the same current. Each of us carries our own musical path, but when we come together, we become something borderless: a living, breathing collaboration where every voice, instrument, and culture has a seat aboard.",
-   "es": null
+   "es": "Somos una familia de más de 50 artistas, repartidos por el mundo y unidos por la misma corriente. Cada uno lleva su propio camino musical, pero cuando nos juntamos nos convertimos en algo sin fronteras: una colaboración viva y respirante donde cada voz, instrumento y cultura tiene un lugar a bordo.",
+   "fr": "Nous sommes une famille de plus de 50 artistes, dispersés à travers le monde et unis par le même courant. Chacun porte son propre chemin musical, mais quand nous nous rejoignons, nous devenons quelque chose de sans frontières : une collaboration vivante et respirante où chaque voix, chaque instrument et chaque culture a sa place à bord."
   },
   "music-title": {
    "en": "Our Music",
-   "es": null
+   "es": "Nuestra Música",
+   "fr": "Notre Musique"
   },
   "music-intro-text": {
    "en": "We make music that moves between original composition and spontaneous improvisation. Songs that breathe, shift, and grow in real time.\nRooted in world fusion, we draw freely from trip-hop, folk, and global collaboration, always leaving space for the unexpected and the poetic.",
-   "es": null
+   "es": "Hacemos música que se mueve entre la composición original y la improvisación espontánea. Canciones que respiran, cambian y crecen en tiempo real.\nCon raíces en la fusión del mundo, bebemos libremente del trip-hop, el folk y la colaboración global, dejando siempre espacio para lo inesperado y lo poético.",
+   "fr": "Nous faisons une musique qui oscille entre composition originale et improvisation spontanée. Des chansons qui respirent, changent et grandissent en temps réel.\nAncrés dans la fusion du monde, nous puisons librement dans le trip-hop, le folk et la collaboration globale, en laissant toujours une place à l'inattendu et au poétique."
   },
   "gallery-title": {
    "en": "Gallery",
-   "es": null
+   "es": "Galería",
+   "fr": "Galerie"
   },
   "gallery-intro-text": {
    "en": "Stages, living rooms, gardens and shorelines. A few of our favourite moments first, then the places that held them.",
-   "es": null
+   "es": "Escenarios, salones, jardines y orillas. Primero, algunos de nuestros momentos favoritos; después, los lugares que los acogieron.",
+   "fr": "Scènes, salons, jardins et rivages. D'abord quelques-uns de nos moments préférés, puis les lieux qui les ont accueillis."
   },
   "gallery-best-heading": {
-   "en": "Our favourites",
-   "es": null
+   "en": "Some of our favourite photos",
+   "es": "Algunas de nuestras fotos favoritas",
+   "fr": "Quelques-unes de nos photos préférées"
   },
   "gallery-places-heading": {
    "en": "Place by place",
-   "es": null
+   "es": "Lugar por lugar",
+   "fr": "Lieu par lieu"
   },
   "gigs-title": {
    "en": "Gigs",
-   "es": null
+   "es": "Conciertos",
+   "fr": "Concerts"
   },
   "gigs-intro-text": {
    "en": "Wherever we land, the doors are open and the stage is shared. Here is where we are headed, and every port we have sailed from.",
-   "es": null
+   "es": "Allí donde aterrizamos, las puertas están abiertas y el escenario se comparte. Aquí está hacia dónde vamos y cada puerto del que hemos zarpado.",
+   "fr": "Partout où nous accostons, les portes sont ouvertes et la scène se partage. Voici où nous allons, et chaque port d'où nous sommes partis."
   },
   "gigs-upcoming-heading": {
    "en": "Next stops",
-   "es": null
+   "es": "Próximas paradas",
+   "fr": "Prochaines escales"
   },
   "gigs-upcoming-empty": {
    "en": "No dates announced just yet. Follow us on Instagram, or invite the boat to your shores.",
-   "es": null
+   "es": "Todavía no hay fechas anunciadas. Síguenos en Instagram o invita al barco a tus orillas.",
+   "fr": "Aucune date annoncée pour le moment. Suivez-nous sur Instagram, ou invitez le bateau sur vos rivages."
   },
   "gigs-past-heading": {
    "en": "Past gigs",
-   "es": null
+   "es": "Conciertos pasados",
+   "fr": "Concerts passés"
   },
   "gigs-past-hint": {
    "en": "Keep scrolling to sail on. Tap a planet to step ashore.",
-   "es": null
+   "es": "Sigue bajando para navegar. Toca un planeta para bajar a tierra.",
+   "fr": "Continuez à faire défiler pour naviguer. Touchez une planète pour débarquer."
   },
   "music-releases-heading": {
    "en": "Releases",
-   "es": null
+   "es": "Lanzamientos",
+   "fr": "Sorties"
   },
   "music-videos-heading": {
-   "en": "On video",
-   "es": null
+   "en": "Videos",
+   "es": "Vídeos",
+   "fr": "Vidéos"
   },
   "music-videos-text": {
    "en": "Live sessions, improvisations and videos from the road.",
-   "es": null
+   "es": "Sesiones en directo, improvisaciones y vídeos desde el camino.",
+   "fr": "Sessions live, improvisations et vidéos de la route."
   },
   "book-title": {
    "en": "Book The Cosmic Boat",
-   "es": null
+   "es": "Contrata a The Cosmic Boat",
+   "fr": "Réservez The Cosmic Boat"
   },
   "book-intro-text": {
    "en": "Festival, party, venue or private gathering: tell us about it and we will bring a collaborative, unforgettable sonic journey.",
-   "es": null
+   "es": "Festival, fiesta, sala o encuentro privado: cuéntanos y traeremos un viaje sonoro colaborativo e inolvidable.",
+   "fr": "Festival, fête, salle ou rassemblement privé : parlez-nous-en et nous apporterons un voyage sonore collaboratif et inoubliable."
   },
   "book-form-heading": {
    "en": "Tell us about your event",
-   "es": null
+   "es": "Cuéntanos sobre tu evento",
+   "fr": "Parlez-nous de votre événement"
   },
   "book-side-heading": {
    "en": "Where we have played",
-   "es": null
+   "es": "Dónde hemos tocado",
+   "fr": "Où nous avons joué"
   },
   "home-dance-heading": {
    "en": "The Cosmic Dance",
-   "es": null
+   "es": "The Cosmic Dance",
+   "fr": "The Cosmic Dance"
   },
   "home-dance-text": {
    "en": "Set sail for a day of song, dance and play, with The Cosmic Boat.",
-   "es": null
+   "es": "Zarpa con The Cosmic Boat hacia un día de canto, danza y juego.",
+   "fr": "Embarquez avec The Cosmic Boat pour une journée de chant, de danse et de jeu."
   },
   "home-dance-button": {
    "en": "Find out more",
-   "es": null
+   "es": "Descubre más",
+   "fr": "En savoir plus"
   },
   "dance-title": {
    "en": "The Cosmic Dance",
-   "es": null
+   "es": "The Cosmic Dance",
+   "fr": "The Cosmic Dance"
   },
   "dance-tag": {
    "en": "Set sail for a day of song, dance and play, with The Cosmic Boat.",
-   "es": null
+   "es": "Zarpa con The Cosmic Boat hacia un día de canto, danza y juego.",
+   "fr": "Embarquez avec The Cosmic Boat pour une journée de chant, de danse et de jeu."
   },
   "dance-intro": {
    "en": "Join a crew of musicians, dancers, artists and dreamers on a journey past the edge of every map, drawn by curiosity and the cosmos.",
-   "es": null
+   "es": "Únete a una tripulación de músicos, bailarines, artistas y soñadores en un viaje más allá del borde de todos los mapas, guiados por la curiosidad y el cosmos.",
+   "fr": "Rejoignez un équipage de musiciens, de danseurs, d'artistes et de rêveurs pour un voyage au-delà du bord de toutes les cartes, portés par la curiosité et le cosmos."
   },
   "dance-landings-heading": {
    "en": "Venture through a universe of creative expression with us",
-   "es": null
+   "es": "Recorre con nosotros un universo de expresión creativa",
+   "fr": "Traversez avec nous un univers d'expression créative"
   },
   "dance-landings-text": {
-   "en": "Five planets are waiting, each with its own landing and its own kind of magic.",
-   "es": null
+   "en": "Five ways to join in, each with its own kind of magic.",
+   "es": "Cinco maneras de participar, cada una con su propia magia.",
+   "fr": "Cinq façons de participer, chacune avec sa propre magie."
   },
   "dance-programme": {
    "en": "The full programme is coming soon.",
-   "es": null
+   "es": "El programa completo llegará pronto.",
+   "fr": "Le programme complet arrive bientôt."
   },
   "dance-tickets-heading": {
    "en": "Early bird tickets",
-   "es": null
+   "es": "Entradas anticipadas",
+   "fr": "Billets prévente"
   },
   "dance-tickets-text": {
    "en": "The crew is gathering from around the world. Bring your friends.",
-   "es": null
+   "es": "La tripulación se reúne desde todos los rincones del mundo. Trae a tus amigos.",
+   "fr": "L'équipage se rassemble des quatre coins du monde. Amenez vos amis."
   },
   "dance-ticket-button": {
    "en": "Get your ticket",
-   "es": null
+   "es": "Consigue tu entrada",
+   "fr": "Prenez votre billet"
   },
   "dance-gallery-heading": {
    "en": "See the photos from the last voyage",
-   "es": null
+   "es": "Mira las fotos del último viaje",
+   "fr": "Découvrez les photos du dernier voyage"
   },
   "dance-contact-heading": {
-   "en": "Landing site",
-   "es": null
+   "en": "Find us",
+   "es": "Cómo encontrarnos",
+   "fr": "Nous trouver"
   },
   "dance-contact-text": {
    "en": "Questions about joining the crew? Get in touch.",
-   "es": null
+   "es": "¿Preguntas sobre cómo unirte a la tripulación? Escríbenos.",
+   "fr": "Des questions pour rejoindre l'équipage ? Écrivez-nous."
+  },
+  "home-voyages-heading": {
+   "en": "Upcoming Voyages",
+   "es": "Próximos viajes",
+   "fr": "Prochains voyages"
   }
  },
  "gallery": [
@@ -751,7 +841,12 @@
    "status": "upcoming",
    "poster": "life-festival-iii-poster",
    "description_en": "We bring in the New Year by the fire at Life Festival, four days of music, movement and ceremony through fire, water, earth and air. Join us for our New Year's Eve concert.",
-   "lineup": "Sandy Mango, Sokratis Votskos, Daniel Delgado, Paula Sara, Eduardo Guzmán"
+   "lineup": "Sandy Mango, Sokratis Votskos, Daniel Delgado, Paula Sara, Eduardo Guzmán",
+   "description_es": "Despedimos el año junto al fuego en Life Festival, cuatro días de música, movimiento y ceremonia a través del fuego, el agua, la tierra y el aire. Únete a nuestro concierto de Nochevieja.",
+   "description_fr": "Nous accueillons la nouvelle année autour du feu au Life Festival, quatre jours de musique, de mouvement et de cérémonie à travers le feu, l'eau, la terre et l'air. Rejoignez-nous pour notre concert du Nouvel An.",
+   "date_text_en": "31 December 2026",
+   "date_text_es": "31 de diciembre de 2026",
+   "date_text_fr": "31 décembre 2026"
   },
   {
    "id": "bataclan",
@@ -760,7 +855,9 @@
    "title": "Paris",
    "place": "Paris, France",
    "venue": "Bataclan",
-   "description_en": "A night at the Bataclan, playing with Colors and Bones."
+   "description_en": "A night at the Bataclan, playing with Colors and Bones.",
+   "description_es": "Una noche en el Bataclán, tocando con Colors and Bones.",
+   "description_fr": "Une nuit au Bataclan, avec Colors and Bones."
   },
   {
    "id": "taipei",
@@ -816,7 +913,10 @@
      "id": "wQRs9pm9kRU",
      "title": "Creatures"
     }
-   ]
+   ],
+   "date_text_en": "10 Feb 2023",
+   "date_text_es": "10 feb 2023",
+   "date_text_fr": "10 févr. 2023"
   },
   {
    "id": "portoheli",
@@ -869,7 +969,9 @@
    "title": "Monaco",
    "place": "Monaco",
    "venue": "Gaia, F1 Grand Prix",
-   "description_en": "Playing Gaia during the Monaco F1 Grand Prix, with DJ Dest."
+   "description_en": "Playing Gaia during the Monaco F1 Grand Prix, with DJ Dest.",
+   "description_es": "Tocando en Gaia durante el Gran Premio de Fórmula 1 de Mónaco, con DJ Dest.",
+   "description_fr": "Un concert au Gaia pendant le Grand Prix de Formule 1 de Monaco, avec DJ Dest."
   },
   {
    "id": "tenerife",
@@ -890,7 +992,12 @@
      "id": "ZUEXr_Olp9A",
      "title": "Bailo Alegre, La Ermita"
     }
-   ]
+   ],
+   "description_es": "Tres paradas en Tenerife, en La Ermita, Casa Rocío en Tacoronte y Studio Isla Baja, con músicos de siete países.",
+   "description_fr": "Trois étapes à Tenerife, à La Ermita, à la Casa Rocío à Tacoronte et au Studio Isla Baja, avec des musiciens de sept pays.",
+   "date_text_en": "Mar to Oct 2025",
+   "date_text_es": "De marzo a octubre de 2025",
+   "date_text_fr": "De mars à octobre 2025"
   },
   {
    "id": "aho",
@@ -915,7 +1022,12 @@
      "id": "ncoSmLUEFzs",
      "title": "Improvisation at Espacio Navis"
     }
-   ]
+   ],
+   "description_es": "Una noche de improvisación en Espacio Navis.",
+   "description_fr": "Une soirée d'improvisation à l'Espacio Navis.",
+   "date_text_en": "29 Nov 2025",
+   "date_text_es": "29 nov 2025",
+   "date_text_fr": "29 nov. 2025"
   },
   {
    "id": "meknes",
@@ -934,7 +1046,12 @@
      "title": "Elmnouni Improvisation"
     }
    ],
-   "gallery_caption": "Gili Kitchen, Meknes"
+   "gallery_caption": "Gili Kitchen, Meknes",
+   "description_es": "Cuatro escenarios en Mequinez: el Centro Bab Bouamayer, Gili Kitchen, Radio Medina FM y el Centro Cultural Elmnouni, con músicos de Marruecos, España, Grecia y Francia.",
+   "description_fr": "Quatre scènes à Meknès : le Centre Bab Bouamayer, Gili Kitchen, Radio Medina FM et le Centre Culturel Elmnouni, avec des musiciens du Maroc, d'Espagne, de Grèce et de France.",
+   "date_text_en": "Nov 2025 to Jan 2026",
+   "date_text_es": "De noviembre de 2025 a enero de 2026",
+   "date_text_fr": "De novembre 2025 à janvier 2026"
   }
  ],
  "dance": {
@@ -1025,36 +1142,50 @@
     "title_es": "Canto",
     "title_fr": "Chant",
     "photo": "the-cosmic-dance-19",
-    "text_en": "Our first landing is all voice and vibration. Live music from members of The Cosmic Boat carries us from planet to planet, and everyone is invited to sing along."
+    "text_en": "Our first landing is all voice and vibration. Live music from members of The Cosmic Boat carries us from planet to planet, and everyone is invited to sing along.",
+    "text_es": "Nuestra primera parada es pura voz y vibración. La música en vivo de miembros de The Cosmic Boat nos lleva de un lugar a otro, y todos están invitados a cantar con nosotros.",
+    "text_fr": "Notre première escale est toute de voix et de vibration. La musique live des membres de The Cosmic Boat nous porte d'un monde à l'autre, et chacun est invité à chanter avec nous."
    },
    {
     "title_en": "Dance",
     "title_es": "Danza",
     "title_fr": "Danse",
     "photo": "the-cosmic-dance-45",
-    "text_en": "Here the ground begins to move. Free, ecstatic, joyful dance, with no steps to learn and nobody watching. Just you, the music and the crew."
+    "text_en": "Here the ground begins to move. Free, ecstatic, joyful dance, with no steps to learn and nobody watching. Just you, the music and the crew.",
+    "text_es": "Aquí el suelo empieza a moverse. Danza libre, extática y alegre, sin pasos que aprender y sin nadie mirando. Solo tú, la música y la tripulación.",
+    "text_fr": "Ici, le sol se met à bouger. Une danse libre, extatique et joyeuse, sans pas à apprendre et sans personne pour regarder. Juste vous, la musique et l'équipage."
    },
    {
     "title_en": "Workshops",
     "title_es": "Talleres",
     "title_fr": "Ateliers",
     "photo": "the-cosmic-dance-44",
-    "text_en": "A landing for the curious. Learn, stretch and share in sessions led by our crew that open the body, the breath and the imagination."
+    "text_en": "A landing for the curious. Learn, stretch and share in sessions led by our crew that open the body, the breath and the imagination.",
+    "text_es": "Una parada para los curiosos. Aprende, estírate y comparte en sesiones dirigidas por nuestra tripulación que abren el cuerpo, la respiración y la imaginación.",
+    "text_fr": "Une escale pour les curieux. Apprenez, étirez-vous et partagez lors de sessions animées par notre équipage, qui ouvrent le corps, le souffle et l'imagination."
    },
    {
     "title_en": "Art",
     "title_es": "Arte",
     "title_fr": "Art",
     "photo": "the-cosmic-dance-46",
-    "text_en": "On this planet everything is a canvas. Make, paint and create alongside our artists, and leave your own mark on the voyage."
+    "text_en": "On this planet everything is a canvas. Make, paint and create alongside our artists, and leave your own mark on the voyage.",
+    "text_es": "En este lugar todo es un lienzo. Crea, pinta y haz junto a nuestros artistas, y deja tu huella en el viaje.",
+    "text_fr": "Ici, tout est une toile. Créez, peignez et fabriquez aux côtés de nos artistes, et laissez votre empreinte sur le voyage."
    },
    {
     "title_en": "Play",
     "title_es": "Juego",
     "title_fr": "Jeu",
     "photo": "the-cosmic-dance-33",
-    "text_en": "Our final landing is pure play, the way we did it as children. Games, laughter and wonder for every age."
+    "text_en": "Our final landing is pure play, the way we did it as children. Games, laughter and wonder for every age.",
+    "text_es": "Nuestra última parada es puro juego, como lo hacíamos de niños. Juegos, risas y asombro para todas las edades.",
+    "text_fr": "Notre dernière escale est pur jeu, comme nous le faisions enfants. Des jeux, des rires et de l'émerveillement pour tous les âges."
    }
-  ]
+  ],
+  "card_photo": "the-cosmic-dance-48",
+  "dates_en": "22–23 May 2027",
+  "dates_es": "22–23 de mayo de 2027",
+  "dates_fr": "22–23 mai 2027"
  }
 }
