@@ -13,7 +13,7 @@ async function api(path, body) {
   const opt = body ? { method: 'POST', headers: { 'content-type': 'application/json', 'x-admin': '1' }, body: JSON.stringify(body) } : {};
   const r = await fetch('/api/' + path, opt);
   let j = null; try { j = await r.json(); } catch {}
-  if (!r.ok) { const e = new Error((j && (j.message || j.error)) || ('Error ' + r.status)); e.status = r.status; e.code = j && j.error; throw e; }
+  if (!r.ok) { const e = new Error((j && (j.message || j.error)) || ('Error ' + r.status)); e.status = r.status; e.code = j && j.error; e.missing = j && j.missing; throw e; }
   return j;
 }
 function toast(t, err) { const el = $('#toast'); el.textContent = t; el.className = 'on' + (err ? ' err' : ''); clearTimeout(toast.t); toast.t = setTimeout(() => el.className = '', err ? 6000 : 2600); }
@@ -353,18 +353,20 @@ async function publish() {
 }
 
 /* ---------- start ---------- */
-function setup(code) {
+function setup(code, err) {
   $('#nav').innerHTML = '';
   const forbidden = code === 'forbidden' || code === 'unauthorized';
   $('#main').innerHTML = forbidden
     ? `<h1>You are not on the guest list</h1><p class="muted">This email address has not been given access. Ask the site owner to add it in Cloudflare Access.</p>`
     : `<div class="setup"><h1>Almost there</h1><p class="muted">The Studio is built, but it needs three one-off settings before it can publish. They are in Cloudflare, and the full steps are in <code>admin/SETUP.md</code> in the site repository.</p>
     <div class="panel"><ol><li>Create a GitHub access token for this repository (Contents: read and write).</li><li>Add it to Cloudflare Pages as the secret <code>GITHUB_TOKEN</code>.</li><li>Protect <code>/admin</code> and <code>/api</code> with Cloudflare Access, then add <code>CF_ACCESS_TEAM_DOMAIN</code>, <code>CF_ACCESS_AUD</code> and <code>ALLOWED_EMAILS</code>.</li></ol></div></div>`;
+  const why = !err ? '' : err.missing && err.missing.length ? 'Still missing in Cloudflare: ' + err.missing.join(', ') + '.' : 'The Studio reported: ' + err.message + (err.status ? ' (code ' + err.status + ')' : '');
+  if (why && !forbidden) $('#main').insertAdjacentHTML('beforeend', '<p class="panel" style="margin-top:18px"><b>' + esc(why) + '</b></p>');
   $('#who').textContent = 'Not signed in';
 }
 (async () => {
   try {
     S.me = (await api('me')).email; $('#who').textContent = 'Signed in as ' + S.me + '. Changes stay here until you press Publish.';
     const r = await api('data'); S.data = r.data; S.sha = r.sha; render();
-  } catch (e) { setup(e.code); }
+  } catch (e) { setup(e.code, e); }
 })();

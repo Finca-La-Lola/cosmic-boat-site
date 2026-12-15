@@ -12,7 +12,8 @@ let certCache = { at: 0, keys: null, team: '' };
 async function verifyAccess(request, env) {
   const team = (env.CF_ACCESS_TEAM_DOMAIN || '').replace(/^https?:\/\//, '').replace(/\/.*$/, '');
   const aud = env.CF_ACCESS_AUD;
-  if (!team || !aud || !env.GITHUB_TOKEN) return { error: 'not_configured' };
+  const missing = ['GITHUB_TOKEN', 'CF_ACCESS_TEAM_DOMAIN', 'CF_ACCESS_AUD'].filter(k => !env[k]);
+  if (missing.length) return { error: 'not_configured', missing };
   const jwt = request.headers.get('Cf-Access-Jwt-Assertion');
   if (!jwt) return { error: 'unauthorized' };
   const parts = jwt.split('.');
@@ -111,7 +112,7 @@ async function handle(request, env) {
     const url = new URL(request.url);
     const route = url.pathname.replace(/^\/api\/?/, '').replace(/\/$/, '');
     const a = await verifyAccess(request, env);
-    if (a.error === 'not_configured') return out({ error: 'not_configured' }, 503);
+    if (a.error === 'not_configured') return out({ error: 'not_configured', missing: a.missing }, 503);
     if (a.error === 'unauthorized') return out({ error: 'unauthorized' }, 401);
     if (a.error === 'forbidden') return out({ error: 'forbidden' }, 403);
     if (request.method !== 'GET') {
