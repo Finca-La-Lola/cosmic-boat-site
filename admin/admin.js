@@ -462,7 +462,7 @@ async function publish() {
     for (let i = 0; i < chunks.length; i++) { bar(Math.round(i / (chunks.length + 1) * 100)); await api('commit', { files: chunks[i], message: 'Photos: ' + message }); }
     bar(90);
     const r = await api('commit', { files: [], data: S.data, baseSha: S.sha, message });
-    S.sha = r.sha; S.pending.clear(); S.deletes.clear(); S.log = []; S.activity = null;
+    S.sha = r.sha; if (r.data) S.data = r.data; S.pending.clear(); S.deletes.clear(); S.log = []; S.activity = null;
     S.msg = 'Published. thecosmicboat.com will show the changes in about a minute.'; toast('Published!');
   } catch (e) {
     toast(e.code === 'conflict' ? e.message : 'Could not publish: ' + e.message, true);

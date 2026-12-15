@@ -65,12 +65,35 @@ async function getData(env) {
   return { data: JSON.parse(text), sha: f.sha };
 }
 
+// Three-way merge of the site data: keep each side's changes; give up only if both changed the same thing.
+const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+function merge3(base, theirs, mine) {
+  const out = {}; const keys = new Set([...Object.keys(base), ...Object.keys(theirs), ...Object.keys(mine)]);
+  for (const k of keys) {
+    const b = base[k], t = theirs[k], m = mine[k];
+    if (same(m, b)) { if (t !== undefined) out[k] = t; continue; }
+    if (same(t, b) || same(t, m)) { if (m !== undefined) out[k] = m; continue; }
+    const obj = v => v && typeof v === 'object' && !Array.isArray(v);
+    if (obj(b) && obj(t) && obj(m)) {
+      const o = {}; const ks = new Set([...Object.keys(b), ...Object.keys(t), ...Object.keys(m)]);
+      for (const s of ks) {
+        if (same(m[s], b[s])) { if (t[s] !== undefined) o[s] = t[s]; }
+        else if (same(t[s], b[s]) || same(t[s], m[s])) { if (m[s] !== undefined) o[s] = m[s]; }
+        else return null;
+      }
+      out[k] = o; continue;
+    }
+    return null;
+  }
+  return out;
+}
+
 async function commit(env, body, who) {
   const { call, branch } = gh(env);
   const files = Array.isArray(body.files) ? body.files : [];
   if (!files.length && !body.data) return out({ error: 'Nothing to save.' }, 400);
   if (files.length > 40) return out({ error: 'Too many files in one go (limit 40).' }, 400);
-  let dataText = null;
+  let dataText = null, mergedData = null;
   if (body.data) {
     const d = body.data;
     if (!d || !Array.isArray(d.members) || !Array.isArray(d.gigs) || !Array.isArray(d.gallery) || d.members.length < 1) return out({ error: 'That data does not look right, so nothing was saved.' }, 400);
@@ -86,10 +109,22 @@ async function commit(env, body, who) {
   const head = await call(`/git/commits/${headSha}`);
   if (dataText !== null) {
     const cur = await call(`/contents/data/data.json?ref=${headSha}`);
-    if (body.baseSha && cur.sha !== body.baseSha) return out({ error: 'conflict', message: 'Someone else has published changes since you opened this page. Reload to see them, then redo your change.' }, 409);
+    if (body.baseSha && cur.sha !== body.baseSha) {
+      let merged = null;
+      try {
+        const dec = b => JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(String(b).replace(/\n/g, '')), c => c.charCodeAt(0))));
+        const base = dec((await call(`/git/blobs/${body.baseSha}`)).content), theirs = dec(cur.content);
+        merged = merge3(base, theirs, body.data);
+      } catch (e) { merged = null; }
+      if (!merged || !Array.isArray(merged.members) || !Array.isArray(merged.gigs) || !Array.isArray(merged.gallery)) return out({ error: 'conflict', message: 'Someone else has published changes since you opened this page. Reload to see them, then redo your change.' }, 409);
+      mergedData = merged; dataText = JSON.stringify(merged, null, 1);
+    }
   }
+  let have = null;
+  if (files.some(f => f.delete)) { const full = await call(`/git/trees/${head.tree.sha}?recursive=1`); have = new Set((full.tree || []).map(x => x.path)); }
   const tree = [];
   for (const f of files) {
+    if (f.delete && have && !have.has(f.path)) continue; // already gone: GitHub rejects deleting a missing file
     if (f.delete) { tree.push({ path: f.path, mode: '100644', type: 'blob', sha: null }); continue; }
     const blob = await call('/git/blobs', 'POST', { content: f.content, encoding: 'base64' });
     tree.push({ path: f.path, mode: '100644', type: 'blob', sha: blob.sha });
@@ -98,13 +133,14 @@ async function commit(env, body, who) {
     const blob = await call('/git/blobs', 'POST', { content: dataText, encoding: 'utf-8' });
     tree.push({ path: 'data/data.json', mode: '100644', type: 'blob', sha: blob.sha });
   }
+  if (!tree.length) return out({ ok: true, commit: headSha, sha: body.baseSha || null });
   const newTree = await call('/git/trees', 'POST', { base_tree: head.tree.sha, tree });
   const msg = ('Admin: ' + String(body.message || 'Update').slice(0, 200)) + `\n\nPublished by ${who}`;
   const c = await call('/git/commits', 'POST', { message: msg, tree: newTree.sha, parents: [headSha] });
   try { await call(`/git/refs/heads/${branch}`, 'PATCH', { sha: c.sha, force: false }); }
   catch (e) { if (e.status === 422 || e.status === 409) return out({ error: 'conflict', message: 'The site changed while saving. Reload and try again.' }, 409); throw e; }
   const nd = dataText !== null ? (await call(`/contents/data/data.json?ref=${c.sha}`)).sha : null;
-  return out({ ok: true, commit: c.sha, sha: nd });
+  return out({ ok: true, commit: c.sha, sha: nd, ...(mergedData ? { data: mergedData } : {}) });
 }
 
 async function handle(request, env) {
