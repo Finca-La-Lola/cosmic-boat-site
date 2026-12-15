@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Cosmic Boat</title>
+<meta name="claude:search" content="Website mockup for The Cosmic Boat, an international nomadic music collective based in Málaga. A scrolling page on a midnight sky with a small boat that sails down the side as you scroll. Shows a home page and a collective page with member photos and bios, and an English and Spanish toggle. Also called a band website or music collective site.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Great+Vibes&family=Nunito+Sans:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+<div id="pbar" aria-hidden="true"><b></b></div>
+<nav class="top" aria-label="Main">
+  <a class="logo" href="#home">The <span>Cosmic Boat</span></a>
+  <div class="right">
+    <ul class="links" id="links"></ul>
+    <div class="lang" id="lang" role="group" aria-label="Language"><button data-l="en" aria-pressed="true">EN</button><button data-l="es" aria-pressed="false">ES</button><button data-l="fr" aria-pressed="false">FR</button></div>
+    <button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="links">☰</button>
+  </div>
+</nav>
+<div id="rail" aria-hidden="true"></div>
+<main id="app"></main>
+<script src="js/site.js"></script>
+</body>
+</html>

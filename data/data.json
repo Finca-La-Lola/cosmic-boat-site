@@ -1,0 +1,1060 @@
+{
+ "members": [
+  {
+   "order": 1,
+   "active": null,
+   "name": "Sandy Mango",
+   "role_en": "Guitar  |  Bass  |  Flute  |  Sitar  |  Percussion",
+   "role_es": null,
+   "bio_en": "A nomadic, multidisciplinary artist born in the Paris suburbs to Taiwanese and Vietnamese roots, Sandy founded The Cosmic Boat in 2017. Self-taught as a singer and musician, she weaves her cultures and travels into storytelling, writing, painting, and dance. Through her association Art Mon Nid, she has worked on humanitarian projects since 2012, from Togo to the Philippines.",
+   "bio_es": "Artista nómada y multidisciplinar nacida en las afueras de París, de raíces taiwanesas y vietnamitas, Sandy fundó The Cosmic Boat en 2017. Cantante y música autodidacta, entreteje sus culturas y sus viajes en la narración, la escritura, la pintura y la danza. A través de su asociación Art Mon Nid trabaja desde 2012 en proyectos humanitarios, desde Togo hasta Filipinas.",
+   "country": null,
+   "photo": "member-sandy-mango",
+   "instagram": "sandy_mango_art",
+   "website": null,
+   "featured": null
+  },
+  {
+   "order": 2,
+   "active": null,
+   "name": "Eduardo Guzman",
+   "role_en": "Guitar",
+   "role_es": "Guitarra",
+   "bio_en": "A passionate multi-instrumentalist who has played music since childhood, Edu trained in classical guitar and jazz in Málaga before his path widened through collaboration and exploration beyond formal education. He is involved in several projects blending world music, improvisation, and soulful storytelling.",
+   "bio_es": "Multiinstrumentista apasionado que toca música desde la infancia, Edu se formó en guitarra clásica y jazz en Málaga antes de ampliar su camino a través de la colaboración y la exploración más allá de la educación formal. Participa en varios proyectos que mezclan música del mundo, improvisación y narración con alma.",
+   "country": null,
+   "photo": "member-edu-guzman",
+   "instagram": "eduelgatomusical",
+   "website": null,
+   "featured": null
+  },
+  {
+   "order": 3,
+   "active": null,
+   "name": "Sara Paula",
+   "role_en": "Violin",
+   "role_es": "Violín",
+   "bio_en": null,
+   "bio_es": null,
+   "country": null,
+   "photo": null,
+   "instagram": "lapaulasara",
+   "website": null,
+   "featured": null
+  },
+  {
+   "order": 4,
+   "active": null,
+   "name": "Dani Delgado",
+   "role_en": "Percussion",
+   "role_es": "Percusión",
+   "bio_en": null,
+   "bio_es": null,
+   "country": null,
+   "photo": "member-dani",
+   "instagram": null,
+   "website": null,
+   "featured": null
+  },
+  {
+   "order": 5,
+   "active": null,
+   "name": "Dario Alvarez",
+   "role_en": "Cello",
+   "role_es": "Violonchelo",
+   "bio_en": "A Cuban cellist and composer with a classical background, Dario is remarkably versatile, both in performance and in composition. His work moves from classical music to jazz, world music, and even urban genres.",
+   "bio_es": "Violonchelista y compositor cubano de formación clásica, Dario destaca por su gran versatilidad, tanto en sus interpretaciones como en sus composiciones. Su obra va de lo clásico al jazz, la música del mundo e incluso los géneros urbanos.",
+   "country": null,
+   "photo": "member-dario-alvarez",
+   "instagram": "dario_the4th",
+   "website": null,
+   "featured": null
+  },
+  {
+   "order": 6,
+   "active": null,
+   "name": "Sokratis",
+   "role_en": "Multi Instrumentalist",
+   "role_es": "Multiinstrumentista",
+   "bio_en": null,
+   "bio_es": null,
+   "country": null,
+   "photo": null,
+   "instagram": null,
+   "website": null,
+   "featured": null
+  },
+  {
+   "order": 7,
+   "active": null,
+   "name": "Red-One",
+   "role_en": "Guembri",
+   "role_es": "Guembri",
+   "bio_en": "A Moroccan artist from Oued Zem, now based in Meknes, Red-One plays the guembri and is devoted to Gnawa music, with its rhythms, songs, and spiritual depth. He also crafts traditional instruments by hand, helping to preserve and pass on this heritage, and with Gnawa Brothers he carries Gnawa music beyond borders.",
+   "bio_es": "Artista marroquí originario de Oued Zem y afincado en Meknes, Red-One toca el guembri y es un apasionado de la música Gnawa, con sus ritmos, sus cantos y su dimensión espiritual. También fabrica a mano instrumentos tradicionales, contribuyendo a preservar y transmitir este patrimonio, y con Gnawa Brothers lleva la música Gnawa más allá de las fronteras.",
+   "country": null,
+   "photo": "member-red-one",
+   "instagram": "gnawa.brothers",
+   "website": null,
+   "featured": null
+  },
+  {
+   "order": 8,
+   "active": null,
+   "name": "Andros Ruz",
+   "role_en": "Oud  |  Ney  |  Setar  |  Bansuri  |  Voice",
+   "role_es": "Oud  |  Ney  |  Setar  |  Bansuri  |  Voz",
+   "bio_en": "A multi-instrumentalist, educator, and explorer of the world's sound traditions, Andros draws on the classical music of India, Iran, and the Arab and Ottoman worlds. He cultivates a language of his own where voice, improvisation, and sound become a path to inner silence and group harmony, with listening at the heart of his work. His journey spans international festivals, concerts, and interdisciplinary projects.",
+   "bio_es": "Músico multiinstrumentista, educador y explorador de las tradiciones sonoras del mundo, Andros profundiza en las músicas clásicas de India, Irán y los mundos árabe y otomano. Cultiva un lenguaje propio donde la voz, la improvisación y el sonido son un camino hacia el silencio interior y la armonía grupal, con la escucha en el centro de su trabajo. Su trayectoria abarca festivales internacionales, conciertos y proyectos interdisciplinarios.",
+   "country": null,
+   "photo": "member-andros-ruz",
+   "instagram": "andros_ruz",
+   "website": null,
+   "featured": null
+  },
+  {
+   "order": 9,
+   "active": null,
+   "name": "Aube et Coeur",
+   "role_en": null,
+   "role_es": null,
+   "bio_en": "A juggler and, in his own words, no musician at all, Aube et Coeur discovered percussion with his devil stick after meeting Sandy. She introduced him to the world of jams, then invited him aboard The Cosmic Boat to play percussion and even perform a slam: an improbably creative journey, both musical and inner.",
+   "bio_es": "Malabarista y, según sus propias palabras, nada músico, Aube et Coeur descubrió la percusión con su bastón del diablo al conocer a Sandy. Ella lo introdujo en el mundo de las jams y después lo invitó a subir a The Cosmic Boat para tocar percusión e incluso recitar un slam: un viaje improbablemente creativo, musical e interior.",
+   "country": null,
+   "photo": "member-aube-et-coeur",
+   "instagram": "aube_et_coeur",
+   "website": null,
+   "featured": null
+  },
+  {
+   "order": null,
+   "active": null,
+   "name": "Sofi Gibson",
+   "role_en": null,
+   "role_es": null,
+   "bio_en": "Born in Örebro, Sweden, into a family where music and art were part of daily life, Sofi has shared her voice and violin in streets, churches, and communities since childhood. A singer, violinist, and sound therapist with 25 years of experience, she trains others in singing bowls, gongs, personal growth, and shamanism. With The Cosmic Boat she has joined festivals and improvised sound concerts at her Ananda Mandira yoga studio.",
+   "bio_es": "Nacida en Örebro, Suecia, en una familia donde la música y el arte formaban parte de la vida cotidiana, Sofi comparte su voz y su violín en calles, iglesias y encuentros comunitarios desde pequeña. Cantante, violinista y terapeuta de sonido con 25 años de experiencia, forma en cuencos sonoros, gongs, crecimiento personal y chamanismo. Con The Cosmic Boat ha participado en festivales y en conciertos sonoros improvisados en su estudio de yoga Ananda Mandira.",
+   "country": null,
+   "photo": "member-sofi-gibson",
+   "instagram": "anandamandira",
+   "website": null,
+   "featured": null
+  },
+  {
+   "order": null,
+   "active": null,
+   "name": "Franck Bourjini",
+   "role_en": "Piano",
+   "role_es": "Piano",
+   "bio_en": "A pianist, producer, and composer specialising in French Impressionism and contemporary music, Franck trained at the Conservatory of Paris IX and has performed across Europe, the USA, and Asia. He met The Cosmic Boat through Edu and fell in love with it straight away.",
+   "bio_es": "Pianista, productor y compositor especializado en el impresionismo francés y la música contemporánea, Franck se formó en el Conservatorio de París IX y ha actuado en Europa, Estados Unidos y Asia. Conoció The Cosmic Boat a través de Edu y se enamoró de inmediato.",
+   "country": null,
+   "photo": "member-franck-bourjini",
+   "instagram": "jazfranck",
+   "website": null,
+   "featured": null
+  },
+  {
+   "order": null,
+   "active": null,
+   "name": "Hamza Belhabib",
+   "role_en": "Artist",
+   "role_es": "Artista",
+   "bio_en": "A visual artist from Meknes, Hamza grew up in the working-class neighbourhood of Ez-Zaitoun, where the culture of the old city and its medina shaped his vision. Self-taught, he began in 2010 painting murals, then moved to canvas, blending street art and architecture with myth, heritage, and everyday life to marry modernity and identity.",
+   "bio_es": "Artista plástico de Meknes, Hamza creció en el barrio popular de Ez-Zaitoun, donde la cultura de la ciudad antigua y su medina marcaron su mirada. Autodidacta, empezó en 2010 pintando murales y después pasó al lienzo, combinando el street art y la arquitectura con el mito, el patrimonio y la vida cotidiana para unir modernidad e identidad.",
+   "country": null,
+   "photo": "member-hamza-belhabib",
+   "instagram": "art_gara",
+   "website": null,
+   "featured": null
+  },
+  {
+   "order": null,
+   "active": null,
+   "name": "Mila",
+   "role_en": "Dancer",
+   "role_es": "Danza",
+   "bio_en": "Known artistically as Junglashakti, Mila is a multidisciplinary artist and body-expression facilitator, and the creative soul behind La Era Verde, a natural, community space for sustainability, permaculture, artistic expression, and learning. Through dance and movement she guides people and groups to connect with themselves and each other. At the first Cosmic Dance she opened the Static Dance with fire fans, alongside Serta Tribal.",
+   "bio_es": "Conocida artísticamente como Junglashakti, Mila es artista multidisciplinar y facilitadora de expresión corporal, y el alma creativa de La Era Verde, un espacio natural y comunitario dedicado a la sostenibilidad, la permacultura, la expresión artística y el aprendizaje. A través de la danza y el movimiento acompaña a personas y grupos a conectar consigo mismos y con los demás. En la primera edición de Cosmic Dance abrió la Static Dance con abanicos de fuego, junto a Serta Tribal.",
+   "country": null,
+   "photo": "BAD",
+   "instagram": "Junglashakti",
+   "website": null,
+   "featured": null
+  },
+  {
+   "order": null,
+   "active": null,
+   "name": "???",
+   "role_en": "Timple",
+   "role_es": "Timple",
+   "bio_en": "He began playing the timple as a child with his father, Domingo Umpiérrez Chacón \"El Cuco\", rooted in the musical tradition of Fuerteventura. After graduating in electric bass at the Conservatorio Profesional de Tenerife, he brought jazz and improvisation to the timple. He has played in bands such as BenDjembé and Sal Om Free, produces Proyecto ANTI, and is preparing Aeonium, inspired by the natural landscapes of the Canary Islands.",
+   "bio_es": "Empezó a tocar el timple de niño con su padre, Domingo Umpiérrez Chacón \"El Cuco\", arraigado en la tradición musical de Fuerteventura. Tras graduarse en bajo eléctrico en el Conservatorio Profesional de Tenerife, llevó el jazz y la improvisación al timple. Ha formado parte de bandas como BenDjembé y Sal Om Free, produce Proyecto ANTI y prepara Aeonium, inspirado en los paisajes naturales de Canarias.",
+   "country": null,
+   "photo": null,
+   "instagram": null,
+   "website": null,
+   "featured": null
+  },
+  {
+   "order": null,
+   "active": null,
+   "name": "Eva Gómez Marcos",
+   "role_en": "Sound and Dance Journeys",
+   "role_es": "Viajes de Sonido y Danza",
+   "bio_en": "A teacher, yogi, facilitator, and multidisciplinary creator focused on somatic dance, living culture, improvisation, and sound therapy, Eva has roots in classical dance and a body-based practice shaped by mind-body work and artivism. With The Cosmic Boat she guides journeys of bodily connection and wraps listeners in her spoken voice. Her workshops range from Burning Seed in Australia to Molino Lab in Salamanca.",
+   "bio_es": "Profe, yogui, facilitadora y creadora multidisciplinar centrada en la danza somática, la cultura viva, la improvisación y la terapia de sonido, Eva tiene raíces en la danza clásica y una práctica corporal marcada por las prácticas mente-cuerpo y el artivismo. En The Cosmic Boat guía viajes de conexión corporal y envuelve con su voz hablada. Sus talleres van desde Burning Seed en Australia hasta Molino Lab en Salamanca.",
+   "country": null,
+   "photo": "member-eva-marcos",
+   "instagram": "eva_regenerarte",
+   "website": null,
+   "featured": null
+  }
+ ],
+ "music": [
+  {
+   "order": 1,
+   "title": "Corasol",
+   "year": 2017,
+   "format_en": "Trip-Hop Fusion Album",
+   "format_es": null,
+   "description_en": "Our first album, born through crowdfunding and shaped by 22 artists from around the world.",
+   "description_es": null,
+   "cover": "corasol",
+   "spotify": null,
+   "youtube": null,
+   "bandcamp": null,
+   "featured": null
+  },
+  {
+   "order": 2,
+   "title": "Heart Has Its Seasons",
+   "year": "2020–2025",
+   "format_en": "4-Part EP Series (World Fusion)",
+   "format_es": null,
+   "description_en": "Exploring the many seasons of love: universal, romantic, platonic, and polyamorous, made across half a decade.",
+   "description_es": null,
+   "cover": "heart-has-its-seasons",
+   "spotify": null,
+   "youtube": null,
+   "bandcamp": null,
+   "featured": null
+  },
+  {
+   "order": 3,
+   "title": "Les Abysses Cosmiques",
+   "year": 2023,
+   "format_en": "Musical Story Show",
+   "format_es": null,
+   "description_en": "A fully immersive bilingual (French/Spanish) performance combining shadow theatre and kamishibai storytelling, paired with a visual art exhibition.",
+   "description_es": null,
+   "cover": "les-abysses-cosmiques",
+   "spotify": null,
+   "youtube": null,
+   "bandcamp": null,
+   "featured": null
+  },
+  {
+   "order": 4,
+   "title": "Caohagan Island",
+   "year": 2019,
+   "format_en": "Charity World Album",
+   "format_es": null,
+   "description_en": "Made with 15 artists to fund school supplies and medical resources for a small island community in the Philippines.",
+   "description_es": null,
+   "cover": null,
+   "spotify": null,
+   "youtube": null,
+   "bandcamp": null,
+   "featured": null
+  },
+  {
+   "order": 5,
+   "title": "Graines de Rêves / Semillas de Sueños",
+   "year": "2018-2019",
+   "format_en": "Ambient Sound Journey",
+   "format_es": null,
+   "description_en": "A sonic journey blending improvisation, musical relaxation, and poetry inspired by the elements of nature.",
+   "description_es": null,
+   "cover": null,
+   "spotify": null,
+   "youtube": null,
+   "bandcamp": null,
+   "featured": null
+  },
+  {
+   "order": 6,
+   "title": "Singles",
+   "year": "2020-2026",
+   "format_en": "8-Track Collection",
+   "format_es": null,
+   "description_en": "Standalone singles shaped by different collaborators, spanning a genuinely eclectic musical range.",
+   "description_es": null,
+   "cover": null,
+   "spotify": null,
+   "youtube": null,
+   "bandcamp": null,
+   "featured": null
+  }
+ ],
+ "videos": [
+  {
+   "order": null,
+   "title": "Introduction Amara (Mijas, Malaga)",
+   "youtube_url": "https://www.youtube.com/watch?v=i-d5a1N5LpI",
+   "type": "performance",
+   "show_on": "music"
+  },
+  {
+   "order": null,
+   "title": "Colors in the Darkness \"Caohagan Project\" Promo Vidéo",
+   "youtube_url": "https://www.youtube.com/watch?v=1IWimYPw66E",
+   "type": "performance",
+   "show_on": "music"
+  },
+  {
+   "order": null,
+   "title": "Elmnouni Improvisation @ Morocco",
+   "youtube_url": "https://www.youtube.com/watch?v=vUzECTwmeCk",
+   "type": "performance",
+   "show_on": "music"
+  },
+  {
+   "order": null,
+   "title": "Improvisation (Espacio Navis Mijas 29.11.2025)",
+   "youtube_url": "https://www.youtube.com/watch?v=ncoSmLUEFzs",
+   "type": "performance",
+   "show_on": "music"
+  },
+  {
+   "order": null,
+   "title": "Heron - La Ermita Tenerife",
+   "youtube_url": "https://www.youtube.com/watch?v=sLrDObKVVic",
+   "type": "performance",
+   "show_on": "music"
+  },
+  {
+   "order": null,
+   "title": "Corasol",
+   "youtube_url": "https://www.youtube.com/watch?v=PLpe0Tjo7_0",
+   "type": "music video",
+   "show_on": "music"
+  },
+  {
+   "order": null,
+   "title": "Rainy Love",
+   "youtube_url": "https://www.youtube.com/watch?v=lHbmfw1Xi9s",
+   "type": "performance",
+   "show_on": "music"
+  },
+  {
+   "order": null,
+   "title": "Bailo Alegre",
+   "youtube_url": "https://www.youtube.com/watch?v=7pLYQGM_8qk",
+   "type": "performance",
+   "show_on": "music"
+  },
+  {
+   "order": null,
+   "title": "Colors in the Darkness| 10.02.2023 Tours Ockeghem",
+   "youtube_url": "https://www.youtube.com/watch?v=ZwmwYGoNtak",
+   "type": "performance",
+   "show_on": "music"
+  },
+  {
+   "order": null,
+   "title": "Bailo Alegre - La Ermita Tenerife",
+   "youtube_url": "https://www.youtube.com/watch?v=ZUEXr_Olp9A",
+   "type": "performance",
+   "show_on": "music"
+  },
+  {
+   "order": null,
+   "title": "Sailing Heart",
+   "youtube_url": "https://www.youtube.com/watch?v=poLoV2igd7c",
+   "type": "performance",
+   "show_on": "music"
+  },
+  {
+   "order": null,
+   "title": "Creatures | 10.02.2023 Tours Ockeghem",
+   "youtube_url": "https://www.youtube.com/watch?v=wQRs9pm9kRU",
+   "type": "performance",
+   "show_on": "music"
+  },
+  {
+   "order": null,
+   "title": "What is The Cosmic Boat?",
+   "youtube_url": "https://www.youtube.com/watch?v=YdJVIOx8LCI",
+   "type": "interview",
+   "show_on": null
+  }
+ ],
+ "settings": {
+  "booking_email": "the.cosmic.boat@gmail.com",
+  "instagram": "sandy_mango_art",
+  "phone": null,
+  "tagline_en": null,
+  "tagline_es": null,
+  "hero_video_url": null,
+  "cosmic_dance_booking_url": null,
+  "website_url": null
+ },
+ "text": {
+  "home-title": {
+   "en": "The Cosmic Boat",
+   "es": null
+  },
+  "home-tag": {
+   "en": "A nomadic music collective sailing toward new artistic and human horizons.",
+   "es": null
+  },
+  "home-welcome-heading": {
+   "en": "Welcome Aboard The Cosmic Boat",
+   "es": null
+  },
+  "home-welcome-text": {
+   "en": "We are an international, nomadic music collective founded in 2017 by Sandy Mango. Over the years, more than 50 artists from around the world have joined us, met along the way through travel, chance, and shared stages.\n\nWe believe in cultural diversity, spontaneous creation, and human connection. Our music moves between original composition and on the spot improvisation, making songs that breathe, shift, and grow in real time. Rooted in world fusion, we draw freely from trip-hop, folk, and global collaboration, always leaving space for the unexpected and the poetic.\n\nEvery concert is an invitation. We welcome local musicians to climb aboard and play with us, wherever we happen to be. We're always sailing toward new artistic and human destinations, through performances, residencies, workshops, and creation.",
+   "es": null
+  },
+  "home-collective-heading": {
+   "en": "Our Collective",
+   "es": null
+  },
+  "home-collective-text": {
+   "en": "Founded by Sandy Mango, The Cosmic Boat has grown into a family of over 50 artists scattered across the world. Each of us carries our own musical projects and paths — but when we come together, we become something else entirely: a shifting, borderless live show, built on trust and improvisation.",
+   "es": null
+  },
+  "home-collective-button": {
+   "en": "Meet The Cosmic Boat",
+   "es": null
+  },
+  "home-music-heading": {
+   "en": "Our Music",
+   "es": null
+  },
+  "home-music-text": {
+   "en": "From debut albums to immersive stage shows, our discography moves as freely as we do.",
+   "es": null
+  },
+  "home-music-button": {
+   "en": "See More",
+   "es": null
+  },
+  "home-book-heading": {
+   "en": "Bring The Cosmic Boat to Your Shores",
+   "es": null
+  },
+  "home-book-text": {
+   "en": "We've carried our sound from Morocco to Taiwan, Greece to the Canary Islands. Let us turn your festival, party, or gathering into a collaborative, unforgettable sonic journey.",
+   "es": null
+  },
+  "home-book-button": {
+   "en": "Get in Contact",
+   "es": null
+  },
+  "collective-title": {
+   "en": "The Collective",
+   "es": null
+  },
+  "collective-intro-text": {
+   "en": "We are a family of over 50 artists, scattered across the world and bound by the same current. Each of us carries our own musical path, but when we come together, we become something borderless: a living, breathing collaboration where every voice, instrument, and culture has a seat aboard.",
+   "es": null
+  },
+  "music-title": {
+   "en": "Our Music",
+   "es": null
+  },
+  "music-intro-text": {
+   "en": "We make music that moves between original composition and spontaneous improvisation. Songs that breathe, shift, and grow in real time.\nRooted in world fusion, we draw freely from trip-hop, folk, and global collaboration, always leaving space for the unexpected and the poetic.",
+   "es": null
+  },
+  "gallery-title": {
+   "en": "Gallery",
+   "es": null
+  },
+  "gallery-intro-text": {
+   "en": "Stages, living rooms, gardens and shorelines. A few of our favourite moments first, then the places that held them.",
+   "es": null
+  },
+  "gallery-best-heading": {
+   "en": "Our favourites",
+   "es": null
+  },
+  "gallery-places-heading": {
+   "en": "Place by place",
+   "es": null
+  },
+  "gigs-title": {
+   "en": "Gigs",
+   "es": null
+  },
+  "gigs-intro-text": {
+   "en": "Wherever we land, the doors are open and the stage is shared. Here is where we are headed, and every port we have sailed from.",
+   "es": null
+  },
+  "gigs-upcoming-heading": {
+   "en": "Next stops",
+   "es": null
+  },
+  "gigs-upcoming-empty": {
+   "en": "No dates announced just yet. Follow us on Instagram, or invite the boat to your shores.",
+   "es": null
+  },
+  "gigs-past-heading": {
+   "en": "Past gigs",
+   "es": null
+  },
+  "gigs-past-hint": {
+   "en": "Keep scrolling to sail on. Tap a planet to step ashore.",
+   "es": null
+  },
+  "music-releases-heading": {
+   "en": "Releases",
+   "es": null
+  },
+  "music-videos-heading": {
+   "en": "On video",
+   "es": null
+  },
+  "music-videos-text": {
+   "en": "Live sessions, improvisations and videos from the road.",
+   "es": null
+  },
+  "book-title": {
+   "en": "Book The Cosmic Boat",
+   "es": null
+  },
+  "book-intro-text": {
+   "en": "Festival, party, venue or private gathering: tell us about it and we will bring a collaborative, unforgettable sonic journey.",
+   "es": null
+  },
+  "book-form-heading": {
+   "en": "Tell us about your event",
+   "es": null
+  },
+  "book-side-heading": {
+   "en": "Where we have played",
+   "es": null
+  },
+  "home-dance-heading": {
+   "en": "The Cosmic Dance",
+   "es": null
+  },
+  "home-dance-text": {
+   "en": "Set sail for a day of song, dance and play, with The Cosmic Boat.",
+   "es": null
+  },
+  "home-dance-button": {
+   "en": "Find out more",
+   "es": null
+  },
+  "dance-title": {
+   "en": "The Cosmic Dance",
+   "es": null
+  },
+  "dance-tag": {
+   "en": "Set sail for a day of song, dance and play, with The Cosmic Boat.",
+   "es": null
+  },
+  "dance-intro": {
+   "en": "Join a crew of musicians, dancers, artists and dreamers on a journey past the edge of every map, drawn by curiosity and the cosmos.",
+   "es": null
+  },
+  "dance-landings-heading": {
+   "en": "Venture through a universe of creative expression with us",
+   "es": null
+  },
+  "dance-landings-text": {
+   "en": "Five planets are waiting, each with its own landing and its own kind of magic.",
+   "es": null
+  },
+  "dance-programme": {
+   "en": "The full programme is coming soon.",
+   "es": null
+  },
+  "dance-tickets-heading": {
+   "en": "Early bird tickets",
+   "es": null
+  },
+  "dance-tickets-text": {
+   "en": "The crew is gathering from around the world. Bring your friends.",
+   "es": null
+  },
+  "dance-ticket-button": {
+   "en": "Get your ticket",
+   "es": null
+  },
+  "dance-gallery-heading": {
+   "en": "See the photos from the last voyage",
+   "es": null
+  },
+  "dance-contact-heading": {
+   "en": "Landing site",
+   "es": null
+  },
+  "dance-contact-text": {
+   "en": "Questions about joining the crew? Get in touch.",
+   "es": null
+  }
+ },
+ "gallery": [
+  {
+   "photo": "gallery-group-1-a",
+   "group": 1,
+   "place": "",
+   "year": "",
+   "top_pick": "yes",
+   "order": 1
+  },
+  {
+   "photo": "gallery-group-1-b",
+   "group": 1,
+   "place": "",
+   "year": "",
+   "top_pick": "no",
+   "order": 2
+  },
+  {
+   "photo": "gallery-group-1-c",
+   "group": 1,
+   "place": "",
+   "year": "",
+   "top_pick": "no",
+   "order": 3
+  },
+  {
+   "photo": "gallery-group-2-a",
+   "group": 2,
+   "place": "",
+   "year": "",
+   "top_pick": "yes",
+   "order": 4
+  },
+  {
+   "photo": "gallery-group-2-b",
+   "group": 2,
+   "place": "",
+   "year": "",
+   "top_pick": "no",
+   "order": 5
+  },
+  {
+   "photo": "gallery-group-2-c",
+   "group": 2,
+   "place": "",
+   "year": "",
+   "top_pick": "no",
+   "order": 6
+  },
+  {
+   "photo": "gallery-group-3-a",
+   "group": 3,
+   "place": "",
+   "year": "",
+   "top_pick": "yes",
+   "order": 7
+  },
+  {
+   "photo": "gallery-group-3-b",
+   "group": 3,
+   "place": "",
+   "year": "",
+   "top_pick": "no",
+   "order": 8
+  },
+  {
+   "photo": "gallery-group-3-c",
+   "group": 3,
+   "place": "",
+   "year": "",
+   "top_pick": "no",
+   "order": 9
+  },
+  {
+   "photo": "gallery-group-4-a",
+   "group": 4,
+   "place": "",
+   "year": "",
+   "top_pick": "yes",
+   "order": 10
+  },
+  {
+   "photo": "gallery-group-4-b",
+   "group": 4,
+   "place": "",
+   "year": "",
+   "top_pick": "no",
+   "order": 11
+  },
+  {
+   "photo": "gallery-group-4-c",
+   "group": 4,
+   "place": "",
+   "year": "",
+   "top_pick": "no",
+   "order": 12
+  },
+  {
+   "photo": "gallery-group-5-b",
+   "group": 5,
+   "place": "",
+   "year": "",
+   "top_pick": "no",
+   "order": 13
+  },
+  {
+   "photo": "gallery-group-5-c",
+   "group": 5,
+   "place": "",
+   "year": "",
+   "top_pick": "no",
+   "order": 14
+  },
+  {
+   "photo": "gallery-group-6-a",
+   "group": 6,
+   "place": "",
+   "year": "",
+   "top_pick": "yes",
+   "order": 15
+  },
+  {
+   "photo": "gallery-group-6-b",
+   "group": 6,
+   "place": "",
+   "year": "",
+   "top_pick": "no",
+   "order": 16
+  },
+  {
+   "photo": "gallery-group-6-c",
+   "group": 6,
+   "place": "",
+   "year": "",
+   "top_pick": "no",
+   "order": 17
+  }
+ ],
+ "gigs": [
+  {
+   "id": "life-festival-iii",
+   "sort": 0,
+   "year": 2026,
+   "date": "2026-12-31",
+   "date_text": "31 December 2026",
+   "time": "22:10",
+   "title": "Life Festival",
+   "place": "Pizarra, Málaga",
+   "venue": "Finca Atalaya",
+   "festival_dates": "31 December – 3 January",
+   "status": "upcoming",
+   "poster": "life-festival-iii-poster",
+   "description_en": "We bring in the New Year by the fire at Life Festival, four days of music, movement and ceremony through fire, water, earth and air. Join us for our New Year's Eve concert.",
+   "lineup": "Sandy Mango, Sokratis Votskos, Daniel Delgado, Paula Sara, Eduardo Guzmán"
+  },
+  {
+   "id": "bataclan",
+   "sort": 2017,
+   "year": "2017",
+   "title": "Paris",
+   "place": "Paris, France",
+   "venue": "Bataclan",
+   "description_en": "A night at the Bataclan, playing with Colors and Bones."
+  },
+  {
+   "id": "taipei",
+   "sort": 2019,
+   "year": "2019",
+   "title": "Taipei",
+   "place": "Taipei, Taiwan",
+   "venue": "",
+   "description_en": ""
+  },
+  {
+   "id": "corse",
+   "sort": 2022.1,
+   "year": "2022",
+   "title": "Corsica",
+   "place": "Corsica, France",
+   "venue": "Kamehaleon",
+   "description_en": ""
+  },
+  {
+   "id": "ancona",
+   "sort": 2022.2,
+   "year": "2022",
+   "title": "Ancona",
+   "place": "Ancona, Italy",
+   "venue": "",
+   "description_en": ""
+  },
+  {
+   "id": "tours22",
+   "sort": 2022.3,
+   "year": "2022",
+   "title": "Tours",
+   "place": "Tours, France",
+   "venue": "",
+   "description_en": ""
+  },
+  {
+   "id": "tours23",
+   "sort": 2023.1,
+   "year": "2023",
+   "date_text": "10 Feb 2023",
+   "title": "Tours",
+   "place": "Tours, France",
+   "venue": "Salle Ockeghem",
+   "description_en": "",
+   "videos": [
+    {
+     "id": "ZwmwYGoNtak",
+     "title": "Colors in the Darkness"
+    },
+    {
+     "id": "wQRs9pm9kRU",
+     "title": "Creatures"
+    }
+   ]
+  },
+  {
+   "id": "portoheli",
+   "sort": 2023.2,
+   "year": "2023",
+   "title": "Porto Heli",
+   "place": "Porto Heli, Greece",
+   "venue": "Amanzoe",
+   "description_en": ""
+  },
+  {
+   "id": "navarino",
+   "sort": 2023.3,
+   "year": "2023",
+   "title": "Costa Navarino",
+   "place": "Costa Navarino, Greece",
+   "venue": "W Hotel",
+   "description_en": ""
+  },
+  {
+   "id": "athens",
+   "sort": 2023.4,
+   "year": "2023",
+   "title": "Athens",
+   "place": "Athens, Greece",
+   "venue": "Festival Internacional Yorum",
+   "description_en": ""
+  },
+  {
+   "id": "amara",
+   "sort": 2024.1,
+   "year": "2024",
+   "title": "Málaga",
+   "place": "Málaga, Spain",
+   "venue": "Jardín Amara",
+   "description_en": "",
+   "gallery": 4,
+   "videos": [
+    {
+     "id": "i-d5a1N5LpI",
+     "title": "Introduction Amara"
+    }
+   ],
+   "gallery_caption": "Jardín Amara, Málaga"
+  },
+  {
+   "id": "monaco",
+   "sort": 2024.2,
+   "year": "2024",
+   "title": "Monaco",
+   "place": "Monaco",
+   "venue": "Gaia, F1 Grand Prix",
+   "description_en": "Playing Gaia during the Monaco F1 Grand Prix, with DJ Dest."
+  },
+  {
+   "id": "tenerife",
+   "sort": 2025.1,
+   "year": "2025",
+   "date_text": "Mar to Oct 2025",
+   "title": "Tenerife",
+   "place": "Tenerife, Canary Islands",
+   "venue": "La Ermita · Casa Rocío · Studio Isla Baja",
+   "description_en": "Three stops in Tenerife, at La Ermita, Casa Rocío in Tacoronte and Studio Isla Baja, with musicians from seven countries.",
+   "lineup": "Maite India (Argentina) · Javi Ruiz, Ale, Rocío, Pedro Ageno (Tenerife) · Eduardo Guzman, Jose Podadera (Spain) · Giulio Morelli (Italy) · Sandy Mango (France) · Melissa Betancour (Colombia) · Josias Pedrosa (Brasil) · Felicia (Portugal)",
+   "videos": [
+    {
+     "id": "sLrDObKVVic",
+     "title": "Heron, La Ermita"
+    },
+    {
+     "id": "ZUEXr_Olp9A",
+     "title": "Bailo Alegre, La Ermita"
+    }
+   ]
+  },
+  {
+   "id": "aho",
+   "sort": 2025.2,
+   "year": "2025",
+   "title": "Málaga",
+   "place": "Málaga, Spain",
+   "venue": "Aho Cultura",
+   "description_en": ""
+  },
+  {
+   "id": "navis",
+   "sort": 2025.3,
+   "year": "2025",
+   "date_text": "29 Nov 2025",
+   "title": "Mijas",
+   "place": "Mijas, Málaga",
+   "venue": "Espacio Navis",
+   "description_en": "An improvisation night at Espacio Navis.",
+   "videos": [
+    {
+     "id": "ncoSmLUEFzs",
+     "title": "Improvisation at Espacio Navis"
+    }
+   ]
+  },
+  {
+   "id": "meknes",
+   "sort": 2025.9,
+   "year": "2025–26",
+   "date_text": "Nov 2025 to Jan 2026",
+   "title": "Meknes",
+   "place": "Meknes, Morocco",
+   "venue": "Bab Bouamayer · Gili Kitchen · Radio Medina FM · Elmnouni",
+   "description_en": "Four stages in Meknes: Centro Bab Bouamayer, Gili Kitchen, Radio Medina FM and the Centro Cultural Elmnouni, with musicians from Morocco, Spain, Greece and France.",
+   "lineup": "Sokratis Votskos (Greece) · Eduardo Guzman, Sara Moon (Spain) · Javi Ruiz, Agonay (Tenerife) · Sandy Mango (France) · Tarek El Faiz, Radouane Nahili, Imad, Othman (Morocco)",
+   "gallery": 6,
+   "videos": [
+    {
+     "id": "vUzECTwmeCk",
+     "title": "Elmnouni Improvisation"
+    }
+   ],
+   "gallery_caption": "Gili Kitchen, Meknes"
+  }
+ ],
+ "dance": {
+  "year": 2027,
+  "dates": "22–23 May 2027",
+  "location": "Finca La Lola, Archidona",
+  "address": "Finca La Lola, Venta Aguas Malas, A-7200, 29315 Archidona, Málaga, Spain",
+  "email": "info@fincalalola.com",
+  "phone": "+44 7720 562 798",
+  "booking_link": "https://fincalalola.com/the-cosmic-dance/",
+  "photo": "the-cosmic-dance-34",
+  "status": "announced",
+  "photos": [
+   "the-cosmic-dance-1",
+   "the-cosmic-dance-2",
+   "the-cosmic-dance-3",
+   "the-cosmic-dance-4",
+   "the-cosmic-dance-5",
+   "the-cosmic-dance-6",
+   "the-cosmic-dance-7",
+   "the-cosmic-dance-8",
+   "the-cosmic-dance-9",
+   "the-cosmic-dance-10",
+   "the-cosmic-dance-11",
+   "the-cosmic-dance-12",
+   "the-cosmic-dance-13",
+   "the-cosmic-dance-14",
+   "the-cosmic-dance-15",
+   "the-cosmic-dance-16",
+   "the-cosmic-dance-17",
+   "the-cosmic-dance-18",
+   "the-cosmic-dance-19",
+   "the-cosmic-dance-20",
+   "the-cosmic-dance-21",
+   "the-cosmic-dance-22",
+   "the-cosmic-dance-23",
+   "the-cosmic-dance-24",
+   "the-cosmic-dance-25",
+   "the-cosmic-dance-26",
+   "the-cosmic-dance-27",
+   "the-cosmic-dance-28",
+   "the-cosmic-dance-29",
+   "the-cosmic-dance-30",
+   "the-cosmic-dance-31",
+   "the-cosmic-dance-32",
+   "the-cosmic-dance-33",
+   "the-cosmic-dance-34",
+   "the-cosmic-dance-35",
+   "the-cosmic-dance-36",
+   "the-cosmic-dance-37",
+   "the-cosmic-dance-38",
+   "the-cosmic-dance-39",
+   "the-cosmic-dance-40",
+   "the-cosmic-dance-41",
+   "the-cosmic-dance-42",
+   "the-cosmic-dance-43",
+   "the-cosmic-dance-44",
+   "the-cosmic-dance-45",
+   "the-cosmic-dance-46",
+   "the-cosmic-dance-47",
+   "the-cosmic-dance-48",
+   "the-cosmic-dance-49",
+   "the-cosmic-dance-50",
+   "the-cosmic-dance-51",
+   "the-cosmic-dance-52",
+   "the-cosmic-dance-53",
+   "the-cosmic-dance-54",
+   "the-cosmic-dance-55",
+   "the-cosmic-dance-56",
+   "the-cosmic-dance-57",
+   "the-cosmic-dance-58",
+   "the-cosmic-dance-59",
+   "the-cosmic-dance-60",
+   "the-cosmic-dance-61",
+   "the-cosmic-dance-62",
+   "the-cosmic-dance-63",
+   "the-cosmic-dance-64",
+   "the-cosmic-dance-65",
+   "the-cosmic-dance-66",
+   "the-cosmic-dance-67",
+   "the-cosmic-dance-68",
+   "the-cosmic-dance-69",
+   "the-cosmic-dance-70"
+  ],
+  "planets": [
+   {
+    "title_en": "Song",
+    "title_es": "Canto",
+    "title_fr": "Chant",
+    "photo": "the-cosmic-dance-19",
+    "text_en": "Our first landing is all voice and vibration. Live music from members of The Cosmic Boat carries us from planet to planet, and everyone is invited to sing along."
+   },
+   {
+    "title_en": "Dance",
+    "title_es": "Danza",
+    "title_fr": "Danse",
+    "photo": "the-cosmic-dance-45",
+    "text_en": "Here the ground begins to move. Free, ecstatic, joyful dance, with no steps to learn and nobody watching. Just you, the music and the crew."
+   },
+   {
+    "title_en": "Workshops",
+    "title_es": "Talleres",
+    "title_fr": "Ateliers",
+    "photo": "the-cosmic-dance-44",
+    "text_en": "A landing for the curious. Learn, stretch and share in sessions led by our crew that open the body, the breath and the imagination."
+   },
+   {
+    "title_en": "Art",
+    "title_es": "Arte",
+    "title_fr": "Art",
+    "photo": "the-cosmic-dance-46",
+    "text_en": "On this planet everything is a canvas. Make, paint and create alongside our artists, and leave your own mark on the voyage."
+   },
+   {
+    "title_en": "Play",
+    "title_es": "Juego",
+    "title_fr": "Jeu",
+    "photo": "the-cosmic-dance-33",
+    "text_en": "Our final landing is pure play, the way we did it as children. Games, laughter and wonder for every age."
+   }
+  ]
+ }
+}
