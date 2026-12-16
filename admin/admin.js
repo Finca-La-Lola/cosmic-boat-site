@@ -41,7 +41,7 @@ const sortBy = (a, k) => [...a].sort((x, y) => (x[k] ?? 999) - (y[k] ?? 999));
 const ytId = s => { const m = String(s).match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([\w-]{11})/) || String(s).trim().match(/^([\w-]{11})$/); return m ? m[1] : ''; };
 const chip = (t, c) => `<span class="chip c-${c}">${esc(t)}</span>`;
 const hasEsFr = o => ['es', 'fr'].every(l => Object.keys(o).some(k => k.endsWith('_' + l) && o[k]));
-const dateRange = (d, e, loc) => new Intl.DateTimeFormat(loc, { day: 'numeric', month: 'long', year: 'numeric' }).formatRange(new Date(d + 'T12:00:00'), new Date(e + 'T12:00:00'));
+const dateRange = (d, e, loc) => new Intl.DateTimeFormat(loc, { day: 'numeric', month: 'long', year: 'numeric' }).formatRange(new Date(d + 'T12:00:00'), new Date(e + 'T12:00:00')).replace(/(?<!\d)(\d{1,2})\s*–\s*(\d{1,2})(?!\d)/, '$1–$2');
 const dateLong = (d, loc) => new Date(d + 'T12:00:00').toLocaleDateString(loc, { day: 'numeric', month: 'long', year: 'numeric' });
 function resequence(list, item, pos) { // put item at position pos (1-based) and renumber `order`
   const arr = sortBy(list.filter(x => x !== item), 'order'); const i = Math.max(0, Math.min(arr.length, (parseInt(pos, 10) || arr.length + 1) - 1));
