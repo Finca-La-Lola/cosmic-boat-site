@@ -466,3 +466,10 @@ footer{background:linear-gradient(180deg,rgba(4,6,26,0),rgba(4,6,26,.92) 60%);bo
 .btn.ghost:hover{background:linear-gradient(rgba(30,26,70,.85),rgba(30,26,70,.85)) padding-box,linear-gradient(135deg,#F8DC98,#E8836B) border-box;box-shadow:0 10px 30px rgba(227,183,91,.25)}
 .chip{background:rgba(227,183,91,.06);border:1px solid rgba(227,183,91,.4);transition:background .3s,border-color .3s,box-shadow .3s,transform .3s}
 a.chip:hover{background:rgba(227,183,91,.16);border-color:var(--gold);box-shadow:0 0 18px rgba(227,183,91,.3);transform:translateY(-1px)}
+
+/* press page */
+.facts{margin:22px 0 0;padding:0;list-style:none;display:grid;gap:10px;max-width:640px}.facts li{padding-left:22px;position:relative;color:var(--mist)}.facts li::before{content:'✦';position:absolute;left:0;color:var(--gold);font-size:.8em;top:.25em}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin-top:26px}
+.pdl{position:relative;display:block;aspect-ratio:4/3;border-radius:14px;overflow:hidden;border:1px solid rgba(227,183,91,.22);background:var(--indigo)}
+.pdl img{width:100%;height:100%;object-fit:cover;transition:transform .9s}.pdl:hover img{transform:scale(1.06)}
+.pdl span{position:absolute;right:10px;bottom:10px;width:38px;height:38px;border-radius:50%;background:rgba(4,6,26,.72);color:var(--gold);display:grid;place-items:center;font-size:18px;border:1px solid rgba(227,183,91,.4)}

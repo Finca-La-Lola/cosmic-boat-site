@@ -10,21 +10,21 @@ if (!['en', 'es', 'fr'].includes(lang)) { const nl = (navigator.language || 'en'
 
 const UI = {
   en: { home:'Home', collective:'The Collective', music:'Music', gigs:'Gigs', gallery:'Gallery', dance:'The Cosmic Dance', book:'Book', contact:'Contact',
-        gigsLink:'See our past and upcoming gigs', skipBook:'Skip to booking', prev:'Previous photos', next:'More photos', allGigs:'All Gigs', type_single:'Singles', type_album:'Albums', type_other:'Other', spotifyBtn:'Listen on Spotify', sending:'Sending…', fillIn:'Please add your name, a valid email and a message.', failMsg:'Sorry, that did not go through. Please email us directly.', privacy:'Privacy', legal:'Legal notice', promo:'For promoters', pressKit:'Press kit', tracklist:'Tracklist', back:'Back to home', soon:'Built in the next round', madeWith:'Design mockup',
+        gigsLink:'See our past and upcoming gigs', skipBook:'Skip to booking', prev:'Previous photos', next:'More photos', allGigs:'All Gigs', liveAt:'The Cosmic Boat live at {x}', livePh:'The Cosmic Boat performing live', danceAlt:'The Cosmic Dance at Finca La Lola', groupAlt:'The Cosmic Boat collective together', press:'Press kit', pBio:'Short bio', pFacts:'Key facts', pPhotos:'Press photos', pPhotosN:'Tap a photo to download it in full size. Please credit The Cosmic Boat.', pFull:'Download the full press kit', pLogo:'Download the logo', pCon:'Press and booking contact', pBack:'Back to contact', back2:'Contact', type_single:'Singles', type_album:'Albums', type_other:'Other', spotifyBtn:'Listen on Spotify', sending:'Sending…', fillIn:'Please add your name, a valid email and a message.', failMsg:'Sorry, that did not go through. Please email us directly.', privacy:'Privacy', legal:'Legal notice', promo:'For promoters', pressKit:'Press kit', tracklist:'Tracklist', back:'Back to home', soon:'Built in the next round', madeWith:'Design mockup',
         video:'What is The Cosmic Boat?', soonBio:'Bio coming soon', tbc:'Venue to confirm', lineup:'Lineup', photosSoon:'More photos coming soon.',
         storySoon:'The story of this stop is coming soon.', close:'Close', follow:'Follow us on Instagram', bookUs:'Book us', watch:'Watch video',
         fName:'Your name', fEmail:'Email', fType:'Type of event', fDate:'Date', fPlace:'Where', fMsg:'Tell us more', send:'Send message',
         okMsg:'Thank you. Your message is on its way to Sandy and we will reply soon.', or:'Or email us directly',
         types:['Festival','Private party or wedding','Venue or concert','Residency or workshop','Something else'], stop:'stop', of:'of', ticket:'Get your ticket', more:'Find out more', planets:['Song','Dance','Workshops','Art','Play'], lastPh:'Photo from the last voyage', whereLbl:'Where', whenLbl:'When' },
   es: { home:'Inicio', collective:'El Colectivo', music:'Música', gigs:'Conciertos', gallery:'Galería', dance:'The Cosmic Dance', book:'Contacto', contact:'Contacto',
-        gigsLink:'Ver conciertos pasados y próximos', skipBook:'Ir a contacto', prev:'Fotos anteriores', next:'Más fotos', allGigs:'Todos los conciertos', type_single:'Sencillos', type_album:'Álbumes', type_other:'Otros', spotifyBtn:'Escúchanos en Spotify', sending:'Enviando…', fillIn:'Añade tu nombre, un correo válido y un mensaje.', failMsg:'Lo sentimos, no se envió. Escríbenos directamente por correo.', privacy:'Privacidad', legal:'Aviso legal', promo:'Para promotores', pressKit:'Dosier de prensa', tracklist:'Lista de temas', back:'Volver al inicio', soon:'Se construye en la siguiente fase', madeWith:'Maqueta de diseño',
+        gigsLink:'Ver conciertos pasados y próximos', skipBook:'Ir a contacto', prev:'Fotos anteriores', next:'Más fotos', allGigs:'Todos los conciertos', liveAt:'The Cosmic Boat en directo en {x}', livePh:'The Cosmic Boat actuando en directo', danceAlt:'The Cosmic Dance en Finca La Lola', groupAlt:'El colectivo The Cosmic Boat junto', press:'Dosier de prensa', pBio:'Biografía breve', pFacts:'Datos clave', pPhotos:'Fotos de prensa', pPhotosN:'Toca una foto para descargarla en tamaño completo. Por favor, cita a The Cosmic Boat.', pFull:'Descargar el dosier de prensa completo', pLogo:'Descargar el logotipo', pCon:'Contacto de prensa y contratación', pBack:'Volver a contacto', back2:'Contacto', type_single:'Sencillos', type_album:'Álbumes', type_other:'Otros', spotifyBtn:'Escúchanos en Spotify', sending:'Enviando…', fillIn:'Añade tu nombre, un correo válido y un mensaje.', failMsg:'Lo sentimos, no se envió. Escríbenos directamente por correo.', privacy:'Privacidad', legal:'Aviso legal', promo:'Para promotores', pressKit:'Dosier de prensa', tracklist:'Lista de temas', back:'Volver al inicio', soon:'Se construye en la siguiente fase', madeWith:'Maqueta de diseño',
         video:'¿Qué es The Cosmic Boat?', soonBio:'Biografía próximamente', tbc:'Lugar por confirmar', lineup:'Músicos', photosSoon:'Más fotos próximamente.',
         storySoon:'La historia de esta parada llegará pronto.', close:'Cerrar', follow:'Síguenos en Instagram', bookUs:'Contrátanos', watch:'Ver vídeo',
         fName:'Tu nombre', fEmail:'Correo', fType:'Tipo de evento', fDate:'Fecha', fPlace:'Dónde', fMsg:'Cuéntanos más', send:'Enviar mensaje',
         okMsg:'Gracias. Tu mensaje va de camino a Sandy y responderemos pronto.', or:'O escríbenos directamente',
         types:['Festival','Fiesta privada o boda','Sala o concierto','Residencia o taller','Otra cosa'], stop:'parada', of:'de', ticket:'Consigue tu entrada', more:'Descubre más', planets:['Canto','Danza','Talleres','Arte','Juego'], lastPh:'Foto del último viaje', whereLbl:'Dónde', whenLbl:'Cuándo' },
   fr: { home:'Accueil', collective:'Le Collectif', music:'Musique', gigs:'Concerts', gallery:'Galerie', dance:'The Cosmic Dance', book:'Contact', contact:'Contact',
-        gigsLink:'Voir nos concerts passés et à venir', skipBook:'Aller à la réservation', prev:'Photos précédentes', next:'Plus de photos', allGigs:'Tous les concerts', type_single:'Singles', type_album:'Albums', type_other:'Autres', spotifyBtn:'Écouter sur Spotify', sending:'Envoi…', fillIn:'Ajoutez votre nom, un e-mail valide et un message.', failMsg:"Désolé, l'envoi a échoué. Écrivez-nous directement par e-mail.", privacy:'Confidentialité', legal:'Mentions légales', promo:'Pour les organisateurs', pressKit:'Dossier de presse', tracklist:'Liste des titres', back:"Retour à l'accueil", soon:'Construit à la prochaine étape', madeWith:'Maquette',
+        gigsLink:'Voir nos concerts passés et à venir', skipBook:'Aller à la réservation', prev:'Photos précédentes', next:'Plus de photos', allGigs:'Tous les concerts', liveAt:'The Cosmic Boat en concert à {x}', livePh:'The Cosmic Boat en concert', danceAlt:'The Cosmic Dance à Finca La Lola', groupAlt:'Le collectif The Cosmic Boat réuni', press:'Dossier de presse', pBio:'Courte biographie', pFacts:'Points clés', pPhotos:'Photos de presse', pPhotosN:'Touchez une photo pour la télécharger en taille réelle. Merci de citer The Cosmic Boat.', pFull:'Télécharger le dossier de presse complet', pLogo:'Télécharger le logo', pCon:'Contact presse et réservations', pBack:'Retour au contact', back2:'Contact', type_single:'Singles', type_album:'Albums', type_other:'Autres', spotifyBtn:'Écouter sur Spotify', sending:'Envoi…', fillIn:'Ajoutez votre nom, un e-mail valide et un message.', failMsg:"Désolé, l'envoi a échoué. Écrivez-nous directement par e-mail.", privacy:'Confidentialité', legal:'Mentions légales', promo:'Pour les organisateurs', pressKit:'Dossier de presse', tracklist:'Liste des titres', back:"Retour à l'accueil", soon:'Construit à la prochaine étape', madeWith:'Maquette',
         video:"Qu'est-ce que The Cosmic Boat ?", soonBio:'Biographie à venir', tbc:'Lieu à confirmer', lineup:'Musiciens', photosSoon:'Plus de photos bientôt.',
         storySoon:"L'histoire de cette escale arrive bientôt.", close:'Fermer', follow:'Suivez-nous sur Instagram', bookUs:'Nous réserver', watch:'Voir la vidéo',
         fName:'Votre nom', fEmail:'E-mail', fType:"Type d'événement", fDate:'Date', fPlace:'Où', fMsg:'Dites-nous en plus', send:'Envoyer',
@@ -44,10 +44,11 @@ const CH = {
   gigs:       { en:['Gigs','Upcoming gigs','Past gigs','Book us'], es:['Conciertos','Próximos conciertos','Conciertos pasados','Contrátanos'], fr:['Concerts','Concerts à venir','Concerts passés','Nous réserver'] },
   gallery:    { en:['Gallery','Favourites','Photo sets','Book us'], es:['Galería','Favoritas','Álbumes de fotos','Contrátanos'], fr:['Galerie','Favorites','Albums photo','Nous réserver'] },
   contact:    { en:['Contact','Get in touch','Say hello','Book us'], es:['Contacto','Ponte en contacto','Saluda','Contrátanos'], fr:['Contact','Prenez contact','Dites bonjour','Nous réserver'] },
+  press:      { en:['Press kit','Bio','Photos','Contact'], es:['Dosier de prensa','Biografía','Fotos','Contacto'], fr:['Dossier de presse','Biographie','Photos','Contact'] },
   dance:      { en:['The Cosmic Dance','About the day','What to expect','The last voyage','Location'], es:['The Cosmic Dance','Sobre el día','Qué esperar','El último viaje','Ubicación'], fr:['The Cosmic Dance','À propos du jour','À quoi s’attendre','Le dernier voyage','Lieu'] }
 };
 const ch = (v, i) => (CH[v][lang] || CH[v].en)[i];
-const PAGES = ['home','collective','music','gigs','gallery','dance','contact','privacy','legal'];
+const PAGES = ['home','collective','music','gigs','gallery','dance','contact','press','privacy','legal'];
 const NAV = [['collective'], ['music'], ['gigs', ['gigs', 'dance']], ['gallery'], ['contact']];
 const STUB = {};
 const WAVES = '<div class="waves" aria-hidden="true"><i></i><i></i><i></i><i></i></div>';
@@ -127,7 +128,7 @@ function homeBlock(sec) {
       ${img('photos/collective-hero', '')}<span class="play"></span><span class="cap">${esc(u('video'))}</span></a>
   </div></section>`;
   if (ty === 'collective') return `<section class="band" data-chapter="${eb}"><div class="wrap">
-    <div class="photo rv"><img src="img/photos/collective-group.webp" alt="" loading="lazy" decoding="async"></div>
+    <div class="photo rv"><img src="img/photos/collective-group.webp" alt="${esc(u('groupAlt'))}" loading="lazy" decoding="async"></div>
     <div class="txt rv"><p class="eyebrow">${eb}</p><h2>${h}</h2>
       <p class="lead">${esc(tx)}</p><a class="btn" href="/collective">${esc(bt)} →</a></div>
   </div></section>`;
@@ -143,7 +144,7 @@ function homeBlock(sec) {
     LB.hbest = best.map(x => ({ src: `img/photos/${x.r.photo}.webp`, cap: [x.g.place, x.g.year].filter(Boolean).join(' · ') }));
     return `<section class="gsum" data-chapter="${eb}"><div class="wrap">
     <div class="rv"><p class="eyebrow">${eb}</p><h2>${h}</h2>${tx ? `<p class="lead" style="margin-top:14px">${esc(tx)}</p>` : ''}</div>
-    <div class="gstrip">${best.map((x, i) => phBtn('hbest', i, x.r.photo, LB.hbest[i].cap, 'rv d' + (i % 3))).join('')}</div>
+    <div class="gstrip">${best.map((x, i) => phBtn('hbest', i, x.r.photo, LB.hbest[i].cap, 'rv d' + (i % 3), liveAlt(x.g.place, x.g.year, x.r))).join('')}</div>
     <div class="center rv"><a class="btn ghost" href="/gallery">${esc(bt)} →</a></div></div></section>`;
   }
   if (ty === 'videos') {
@@ -222,7 +223,8 @@ function galleryGroups() {
   rows.forEach(r => { if (!map.has(r.group)) map.set(r.group, []); map.get(r.group).push(r); });
   return [...map.entries()].sort((a, b) => a[0] - b[0]).map(([g, rs]) => { const gig = D.gigs.find(x => x.gallery === g), gs = (D.gallery_sets || {})[g] || {}; return { g, rs, place: gig ? (gig.gallery_caption || [gig.title, gig.place].filter(Boolean).join(', ')) : (gs.title || ''), year: gig ? gig.year : (gs.year || '') }; });
 }
-const phBtn = (set, i, f, cap, x = '') => `<button class="ph-btn ${x}" data-set="${esc(set)}" data-i="${i}" aria-label="${esc(cap || 'Photo')}">${img('photos/t/' + f, cap)}</button>`;
+const liveAlt = (place, year, r) => (r && r.alt) || (place ? u('liveAt').replace('{x}', [place, year].filter(Boolean).join(', ')) : u('livePh'));
+const phBtn = (set, i, f, cap, x = '', alt) => `<button class="ph-btn ${x}" data-set="${esc(set)}" data-i="${i}" aria-label="${esc(alt || cap || 'Photo')}">${img('photos/t/' + f, alt || cap)}</button>`;
 function viewGallery() {
   const groups = galleryGroups();
   let best = groups.flatMap(g => g.rs.filter(r => r.top_pick === 'yes').map(r => ({ r, g })));
@@ -236,12 +238,12 @@ function viewGallery() {
     const many = rs.length > 3, head = title || g.year ? `<div class="head"><h3>${esc(title)}</h3><span class="yr">${esc(g.year || '')}</span></div>` : '';
     return `<div class="place rv">${head}
       <div class="strip-wrap">${many ? `<button class="sarr l" type="button" data-scroll="-1" aria-label="${esc(u('prev'))}">‹</button><button class="sarr r" type="button" data-scroll="1" aria-label="${esc(u('next'))}">›</button>` : ''}
-      <div class="strip ${rs.length < 3 ? 'few' : ''}">${rs.map((r, i) => phBtn(set, i, r.photo, title)).join('')}</div></div></div>`;
+      <div class="strip ${rs.length < 3 ? 'few' : ''}">${rs.map((r, i) => phBtn(set, i, r.photo, title, '', liveAlt(title, g.year, r))).join('')}</div></div></div>`;
   }).join('');
   return `${hero('gallery-hero', t('gallery-title'), '', true, ch('gallery', 0))}
   <section class="intro" data-chapter="${esc(ch('gallery', 1))}"><div class="wrap"><div class="rv"><p class="eyebrow">${esc(ch('gallery', 1))}</p>
     <p class="lead">${esc(t('gallery-intro-text'))}</p></div>
-    <div class="best ${best.length > 5 ? 'many' : ''}">${best.map((x, i) => phBtn('best', i, x.r.photo, LB.best[i].cap, 'rv')).join('')}</div></div></section>
+    <div class="best ${best.length > 5 ? 'many' : ''}">${best.map((x, i) => phBtn('best', i, x.r.photo, LB.best[i].cap, 'rv', liveAlt(x.g.place, x.g.year, x.r))).join('')}</div></div></section>
   <section data-chapter="${esc(ch('gallery', 2))}" style="padding-top:30px"><div class="wrap">
     <div class="rv"><p class="eyebrow">${esc(ch('gallery', 2))}</p><h2>${esc(t('gallery-places-heading'))}</h2></div>${places}</div></section>
   ${booking(ch('gallery', 3))}`;
@@ -308,10 +310,23 @@ function updateVoyage() {
 }
 
 /* ---------- book ---------- */
+function viewPress() {
+  const S = D.settings, facts = (S['promo_facts_' + lang] ?? S.promo_facts_en ?? '').split(/\n+/).filter(Boolean), bio = S['promo_bio_' + lang] || S.promo_bio_en || t('home-tag');
+  const groups = galleryGroups(), best = groups.flatMap(g => g.rs.filter(r => r.top_pick === 'yes').map(r => ({ r, g }))).slice(0, 12);
+  const btn = (h, l, cls = 'ghost') => `<a class="btn ${cls}" href="${esc(h)}" target="_blank" rel="noopener">${esc(l)} →</a>`;
+  const kit = [S.press_kit_url && btn(S.press_kit_url, u('pFull'), ''), S.press_logo_url && btn(S.press_logo_url, u('pLogo')), S.spotify && btn(S.spotify, 'Spotify'), S.instagram && btn('https://instagram.com/' + encodeURIComponent(S.instagram), 'Instagram')].filter(Boolean).join('');
+  const photos = best.length ? `<section class="intro" data-chapter="${esc(ch('press', 2))}"><div class="wrap"><div class="rv"><p class="eyebrow">${esc(u('pPhotos'))}</p><p class="muted">${esc(u('pPhotosN'))}</p></div>
+    <div class="pgrid">${best.map((x, i) => `<a class="pdl rv" href="img/photos/${esc(x.r.photo)}.webp" download="the-cosmic-boat-${i + 1}.webp">${img('photos/t/' + x.r.photo, liveAlt(x.g.place, x.g.year, x.r))}<span>↓</span></a>`).join('')}</div></div></section>` : '';
+  return `${hero('gallery-hero', u('press'), '', true, ch('press', 0))}
+  <section class="intro" data-chapter="${esc(ch('press', 1))}"><div class="wrap"><div class="rv"><p class="eyebrow">${esc(u('pBio'))}</p><p class="lead">${esc(bio)}</p>
+    ${facts.length ? `<ul class="facts">${facts.map(f => `<li>${esc(f)}</li>`).join('')}</ul>` : ''}${kit ? `<div class="chips" style="margin-top:26px">${kit}</div>` : ''}</div></div></section>
+  ${photos}
+  <section class="intro" data-chapter="${esc(ch('press', 3))}"><div class="wrap"><div class="rv"><p class="eyebrow">${esc(u('pCon'))}</p>${S.booking_email ? `<p class="lead" style="margin:0 0 22px"><a class="link" href="mailto:${esc(S.booking_email)}">${esc(S.booking_email)}</a></p>` : ''}<a class="btn ghost" href="/contact">${esc(u('back2'))} →</a></div></div></section>`;
+}
 function promoBlock() {
   const S = D.settings, facts = (S['promo_facts_' + lang] ?? S.promo_facts_en ?? '').split(/\n+/).filter(Boolean), bio = S['promo_bio_' + lang] ?? S.promo_bio_en ?? '';
-  if (!bio && !facts.length && !S.press_kit_url) return '';
-  return `<div class="promo rv"><h3>${esc(u('promo'))}</h3>${bio ? `<p>${esc(bio)}</p>` : ''}${facts.length ? `<ul>${facts.map(f => `<li>${esc(f)}</li>`).join('')}</ul>` : ''}${S.press_kit_url ? `<p><a class="btn ghost" href="${esc(S.press_kit_url)}" target="_blank" rel="noopener">${esc(u('pressKit'))} →</a></p>` : ''}</div>`;
+  
+  return `<div class="promo rv"><h3>${esc(u('promo'))}</h3>${bio ? `<p>${esc(bio)}</p>` : ''}${facts.length ? `<ul>${facts.map(f => `<li>${esc(f)}</li>`).join('')}</ul>` : ''}${`<p><a class="btn ghost" href="/press">${esc(u('pressKit'))} →</a></p>`}</div>`;
 }
 const fld = (id, name, label, extra = '') => `<div><label for="${id}">${esc(label)}</label><input id="${id}" name="${name}" ${extra}></div>`;
 function viewContact() {
@@ -367,7 +382,7 @@ function danceTeaser(sec = {}) {
 function viewDance() {
   const dn = D.dance, pics = dn.photos || [];
   if (pics.length) LB.dance = pics.map(f => ({ src: `img/photos/${f}.webp`, cap: u('lastPh') }));
-  const tiles = pics.length ? pics.map((f, i) => phBtn('dance', i, f, u('lastPh'), 'rv')).join('')
+  const tiles = pics.length ? pics.map((f, i) => phBtn('dance', i, f, u('lastPh'), 'rv', u('danceAlt'))).join('')
     : Array.from({ length: 6 }, (_, i) => `<div class="dtile rv" style="--h:${[255, 265, 285, 215, 330, 240][i]}"><span>${esc(u('lastPh'))}</span></div>`).join('');
   const orbs = (dn.planets || []).map((pl, i) => `<div class="pz ${i % 2 ? 'alt' : ''}"><div class="pimg rv"><span class="ring" style="--c:${PAL[i][0]}"></span><div class="disc" style="background:radial-gradient(circle at 35% 30%,${PAL[i][0]},${PAL[i][1]} 75%)"><img data-par=".05" src="img/photos/t/${esc(pl.photo)}.webp" alt="${esc(pick(pl, 'title'))}" loading="lazy" onerror="this.remove()"></div></div><div class="ptxt rv d1"><h3>${esc(pick(pl, 'title'))}</h3><p>${esc(pick(pl, 'text'))}</p></div></div>`).join('');
   const chips = `<p class="dchips rv d1"><span class="chip">${esc(pick(dn, 'dates'))}</span><span class="chip">${esc(dn.location)}</span></p><div class="chips rv d2" style="margin-top:22px"><a class="btn" href="${esc(ticketUrl())}" target="_blank" rel="noopener">${esc(u('ticket'))}</a></div>`;
@@ -409,7 +424,7 @@ function viewLegal(kind) {
 }
 function footer() {
   const ig = D.settings.instagram ? `<a class="link" href="https://instagram.com/${encodeURIComponent(D.settings.instagram)}" target="_blank" rel="noopener">@${esc(D.settings.instagram)}</a>` : '';
-  const lg = D.settings.legal_name ? `<a class="link" href="/legal">${esc(u('legal'))}</a> · <a class="link" href="/privacy">${esc(u('privacy'))}</a>` : '';
+  const lg = [`<a class="link" href="/press">${esc(u('press'))}</a>`, D.settings.legal_name ? `<a class="link" href="/legal">${esc(u('legal'))}</a>` : '', `<a class="link" href="/privacy">${esc(u('privacy'))}</a>`].filter(Boolean).join(' · ');
   return `<footer><div class="wrap row"><a class="logo" href="/">The <span>Cosmic Boat</span></a><div>${ig}${ig && lg ? ' · ' : ''}${lg}</div><small>© 2026 The Cosmic Boat · Málaga</small></div></footer>`;
 }
 function nav() {
@@ -426,7 +441,7 @@ function openLb(set, i) {
   showLb(); $('#lb').classList.add('open'); document.documentElement.style.overflow = 'hidden'; $('#lb .xbtn').focus();
 }
 function showLb() {
-  const it = lbState.items[lbState.i], im = $('#lb img'); im.src = it.src; im.alt = it.cap || '';
+  const it = lbState.items[lbState.i], im = $('#lb img'); im.src = it.src; im.alt = it.alt || it.cap || u('livePh');
   $('#lb figcaption').textContent = it.cap || '';
   $$('#lb .arrow').forEach(a => a.style.display = lbState.items.length > 1 ? '' : 'none');
 }
@@ -439,7 +454,7 @@ function openGig(id) {
   let pics = '';
   if (ph) { const rs = [...ph.rs].sort((a, b) => (b.top_pick === 'yes') - (a.top_pick === 'yes')); const set = 'gig-' + id;
     LB[set] = rs.map(r => ({ src: `img/photos/${r.photo}.webp`, cap: ph.place || g.title }));
-    pics = `<div class="pics">${rs.slice(0, 3).map((r, i) => phBtn(set, i, r.photo, g.title)).join('')}</div>`; }
+    pics = `<div class="pics">${rs.slice(0, 3).map((r, i) => phBtn(set, i, r.photo, g.title, '', liveAlt(g.title, g.year, r))).join('')}</div>`; }
   else pics = `<p class="soon">${esc(u('photosSoon'))}</p>`;
   const vids = (g.videos || []).map((v, i) => vfacade(v.id, v.title, i, v.date || '')).join('');
   $('#gm .box').innerHTML = `<p class="m">${esc([pick(g, 'date_text') || g.year, g.venue].filter(Boolean).join(' · '))}</p><h3>${esc(g.title)}</h3><p class="muted" style="margin:0 0 14px">${esc(g.place)}</p>
@@ -452,7 +467,7 @@ function closeGm() { $('#gm').classList.remove('open'); document.documentElement
 /* ---------- render ---------- */
 function render(keepScroll) {
   const y = scrollY; voy = null; Object.keys(LB).forEach(k => delete LB[k]);
-  const v = { privacy: () => viewLegal('privacy'), legal: () => viewLegal('legal'), home: viewHome, collective: viewCollective, music: viewMusic, gigs: viewGigs, gallery: viewGallery, contact: viewContact, dance: viewDance }[view];
+  const v = { privacy: () => viewLegal('privacy'), legal: () => viewLegal('legal'), home: viewHome, collective: viewCollective, music: viewMusic, gigs: viewGigs, gallery: viewGallery, contact: viewContact, press: viewPress, dance: viewDance }[view];
   $('#app').innerHTML = (v ? v() : viewStub(view)) + footer();
   nav(); scrollTo({ top: keepScroll ? y : 0, behavior: 'instant' });
   try { const first = !sessionStorage.getItem('cb-s'); sessionStorage.setItem('cb-s', '1'); const ref = first && document.referrer ? new URL(document.referrer).hostname : ''; navigator.sendBeacon('/hit', new Blob([JSON.stringify({ p: view, n: first ? 1 : 0, r: ref && ref !== location.hostname ? ref : '' })], { type: 'application/json' })); } catch (e) {}
@@ -642,7 +657,7 @@ function mkAurora(w, h) {
 const CONS = [[[.12, .18], [.2, .1], [.3, .16], [.36, .3], [.27, .38]], [[.7, .06], [.78, .14], [.86, .1], [.92, .22]], [[.58, .72], [.66, .66], [.74, .74], [.8, .86], [.68, .9]]];
 const SPARK = [['#8FE9FF', .2, .5], ['#FFD7A0', .76, .3], ['#F7A6C8', .44, .8], ['#C7A8FF', .9, .62], ['#FFF3CF', .08, .7], ['#8FE9FF', .62, .12], ['#FFD7A0', .34, .92], ['#F7A6C8', .96, .1]];
 function sizeSky() {
-  const dpr = Math.min(2, devicePixelRatio || 1); W = innerWidth; Hh = innerHeight;
+  const dpr = Math.min(1.5, devicePixelRatio || 1); W = innerWidth; Hh = innerHeight;
   cv.width = W * dpr; cv.height = Hh * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0);
   stars = Array.from({ length: Math.min(190, Math.round(W * Hh / 8500)) }, () => ({ x: Math.random() * W, y: Math.random() * Hh, r: .4 + Math.random() * 1.3, ph: Math.random() * 6.28, sp: .6 + Math.random() * 1.6, ly: .02 + Math.random() * .12, gold: Math.random() < .12 }));
   neb = mkNebula(Math.round(W * .6), Math.round(Hh * .6)); river = mkRiver(Math.round(W * 1.5), Math.round(Hh * 1.4)); swirl = mkSwirl(380); aur = mkAurora(Math.round(W * 1.4), Math.round(Hh * .9));
@@ -688,11 +703,11 @@ function drawSky(ts, p) {
 }
 
 /* ---------- frame loop ---------- */
-let lastY = -1, lastW = 0;
+let lastY = -1, lastW = 0, lastSky = 0, lastSkyY = -1;
 function frame(ts) {
   if (document.hidden) { requestAnimationFrame(frame); return; }
   const docH = Math.max(1, document.documentElement.scrollHeight - innerHeight), p = clamp(scrollY / docH, 0, 1);
-  drawSky(ts, p);
+  if (scrollY !== lastSkyY || ts - lastSky > 33) { drawSky(ts, p); lastSky = ts; lastSkyY = scrollY; }
   if (scrollY !== lastY || innerWidth !== lastW) {
     lastY = scrollY; lastW = innerWidth;
     $('nav.top').classList.toggle('solid', scrollY > 40); $('#pbar').style.width = (p * 100) + '%';

@@ -225,9 +225,9 @@ async function handle(request, env) {
 }
 
 const SITE = 'https://www.thecosmicboat.com';
-const PAGES = { '': 'home', collective: 'collective', music: 'music', gigs: 'gigs', gallery: 'gallery', dance: 'dance', contact: 'contact', privacy: 'privacy', legal: 'legal' };
-const TITLE = { home: 'The Cosmic Boat · Music, dance and voyages from Málaga', collective: 'The Collective', music: 'Our Music', gigs: 'Gigs', gallery: 'Gallery', dance: 'The Cosmic Dance', contact: 'Contact', privacy: 'Privacy', legal: 'Legal notice' };
-const DESC_KEY = { home: 'home-tag', collective: 'collective-intro-text', music: 'music-intro-text', gigs: 'gigs-intro-text', gallery: 'gallery-intro-text', dance: 'dance-tag', contact: 'contact-intro-text' };
+const PAGES = { '': 'home', collective: 'collective', music: 'music', gigs: 'gigs', gallery: 'gallery', dance: 'dance', contact: 'contact', press: 'press', privacy: 'privacy', legal: 'legal' };
+const TITLE = { home: 'The Cosmic Boat · Music, dance and voyages from Málaga', collective: 'The Collective', music: 'Our Music', gigs: 'Gigs', gallery: 'Gallery', dance: 'The Cosmic Dance', contact: 'Contact', press: 'Press kit', privacy: 'Privacy', legal: 'Legal notice' };
+const DESC_KEY = { home: 'home-tag', collective: 'collective-intro-text', music: 'music-intro-text', gigs: 'gigs-intro-text', gallery: 'gallery-intro-text', dance: 'dance-tag', contact: 'contact-intro-text', press: 'contact-intro-text' };
 const clip = (s, n) => { s = String(s || '').replace(/\s+/g, ' ').trim(); return s.length > n ? s.slice(0, n - 1).replace(/\s+\S*$/, '') + '…' : s; };
 const attr = s => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 
@@ -238,12 +238,16 @@ async function page(request, env, name, path) {
   try { const r = await env.ASSETS.fetch(new Request(new URL('/data/data.json', url))); if (r.ok) D = await r.json(); } catch (e) {}
   const T = k => (D && D.text && D.text[k] && D.text[k].en) || '';
   const title = name === 'home' ? TITLE.home : (TITLE[name] + ' · The Cosmic Boat');
-  const desc = clip(T(DESC_KEY[name]) || T('home-tag') || 'An international, nomadic music collective based in Málaga.', 175);
+  const promo = name === 'press' && D && D.settings && D.settings.promo_bio_en;
+  const desc = promo ? clip(promo, 175) : clip(T(DESC_KEY[name]) || T('home-tag') || 'An international, nomadic music collective based in Málaga.', 175);
   const canon = SITE + (path === '/' ? '/' : path);
   const ld = [];
   if (name === 'home') ld.push({ '@context': 'https://schema.org', '@type': 'MusicGroup', name: 'The Cosmic Boat', url: SITE + '/', description: desc, foundingDate: '2017', foundingLocation: 'Málaga, Spain', image: SITE + '/img/og.jpg', sameAs: D && D.settings && D.settings.instagram ? ['https://instagram.com/' + D.settings.instagram] : [] });
   if (name === 'gigs' && D) (D.gigs || []).filter(g => g.status === 'upcoming' && g.date && !g.draft).forEach(g => ld.push({ '@context': 'https://schema.org', '@type': 'MusicEvent', name: g.title, startDate: g.date, location: { '@type': 'Place', name: g.venue || g.place || 'TBC', address: g.place || '' }, performer: { '@type': 'MusicGroup', name: 'The Cosmic Boat' }, eventStatus: 'https://schema.org/EventScheduled' }));
-  const head = `<meta name="description" content="${attr(desc)}"><link rel="canonical" href="${attr(canon)}">`
+  const HERO = { home: 'home-hero', collective: 'collective-hero', gigs: 'gigs-hero', gallery: 'gallery-hero', contact: 'gigs-hero', press: 'gallery-hero', music: 'music-hero' };
+  const heroImg = (D && D.heroes && D.heroes[name]) || (name === 'dance' ? D && D.dance && D.dance.photo : HERO[name]);
+  const pre = heroImg ? `<link rel="preload" as="image" href="/img/photos/${attr(heroImg)}.webp" fetchpriority="high">` : '';
+  const head = pre + `<meta name="description" content="${attr(desc)}"><link rel="canonical" href="${attr(canon)}">`
     + `<meta property="og:type" content="website"><meta property="og:site_name" content="The Cosmic Boat"><meta property="og:title" content="${attr(title)}"><meta property="og:description" content="${attr(desc)}"><meta property="og:url" content="${attr(canon)}"><meta property="og:image" content="${SITE}/img/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">`
     + `<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${attr(title)}"><meta name="twitter:description" content="${attr(desc)}"><meta name="twitter:image" content="${SITE}/img/og.jpg">`
     + ld.map(o => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, '\\u003c')}</script>`).join('');

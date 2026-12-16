@@ -113,3 +113,5 @@ code{background:rgba(243,235,221,.1);padding:2px 6px;border-radius:6px;font-size
 .spark{width:100%;height:54px;display:block;margin:6px 0}.mini{display:flex;justify-content:space-between;font-size:14px;padding:3px 0;border-top:1px solid rgba(243,235,221,.08)}.mini b{color:var(--gold)}
 .stats{margin-bottom:16px}
 .stat .lnk{display:block}
+
+.tile .alt{bottom:0;left:0;width:auto;min-width:44px;padding:0 10px;border-radius:0 12px 0 0;font:700 12px/1 'Nunito Sans',sans-serif;color:#B9BED6}.tile .alt.has{color:var(--gold)}

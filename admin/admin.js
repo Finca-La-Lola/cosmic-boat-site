@@ -174,7 +174,7 @@ function enqDlg(id) {
 function vOverview() {
   const d = S.data, c = counts(), photos = d.gallery.length, n = S.log.length, td = todos();
   const waiting = [...d.members, ...d.music, ...d.gigs].filter(x => x.todo === 'tidy').length + Object.values(d.text || {}).filter(x => x && x.todo).length + ((d.home && d.home.sections) || []).filter(x => x.todo).length;
-  return `<div class="head"><div><h1>Good to see you${S.me ? ', ' + esc(S.me.split('@')[0].replace(/^./, c => c.toUpperCase())) : ''}</h1><p>Here is what is waiting on the boat today.</p></div></div>
+  return `<div class="head"><div><h1>Good to see you${S.me ? ', ' + esc(S.me.split('@')[0].replace(/^./, c => c.toUpperCase())) : ''}</h1><p>Here is what is waiting on the boat today.</p></div><a class="btn ghost" href="/admin/guide.html" target="_blank" rel="noopener">How to use the Studio</a></div>
   ${statsHead()}
   <div class="row ovrow"><section class="panel scr"><h2>Needs your attention</h2>${todoPanel(td)}</section>
   <section class="panel scr"><h2>Publish to the live site</h2>
@@ -417,7 +417,7 @@ function vGallery() {
     return `<section class="set" data-set="${g}"><div class="sh"><b>${esc(gig ? gig.title + (gig.year ? ', ' + gig.year : '') : ((gsets[g] || {}).title ? gsets[g].title + (gsets[g].year ? ', ' + gsets[g].year : '') : 'Set ' + g + ': venue to confirm'))}</b>
     <label style="margin:0">Which gig was this?<select data-act="linkSet" data-g="${g}"><option value="">Not linked yet</option>${d.gigs.map((x, i) => `<option value="${i}" ${x === gig ? 'selected' : ''}>${esc(x.title)} (${esc(x.year)})</option>`).join('')}</select></label>
     ${gig ? '' : `<div class="free"><label style="margin:0">Or name it yourself (not a gig)<input type="text" data-act="setTitle" data-g="${g}" value="${esc((gsets[g] || {}).title)}" placeholder="Rehearsal in the garden"></label><label style="margin:0">Year<input type="text" data-act="setYear" data-g="${g}" value="${esc((gsets[g] || {}).year)}" placeholder="2025" style="width:90px"></label></div>`}</div>
-    <div class="tiles">${rows.map(r => `<div class="tile ${r.top_pick === 'yes' ? 'top' : ''}"><img loading="lazy" alt="" src="${esc(src('img/photos/t/' + r.photo + '.webp'))}"><button class="star" data-act="star" data-p="${esc(r.photo)}" aria-label="${r.top_pick === 'yes' ? 'Top pick' : 'Make top pick'}">${r.top_pick === 'yes' ? '★' : '☆'}</button><button class="del" data-act="delPhoto" data-p="${esc(r.photo)}" aria-label="Remove photo">×</button></div>`).join('')}
+    <div class="tiles">${rows.map(r => `<div class="tile ${r.top_pick === 'yes' ? 'top' : ''}"><img loading="lazy" alt="" src="${esc(src('img/photos/t/' + r.photo + '.webp'))}"><button class="star" data-act="star" data-p="${esc(r.photo)}" aria-label="${r.top_pick === 'yes' ? 'Top pick' : 'Make top pick'}">${r.top_pick === 'yes' ? '★' : '☆'}</button><button class="del" data-act="delPhoto" data-p="${esc(r.photo)}" aria-label="Remove photo">×</button><button class="alt ${r.alt ? 'has' : ''}" data-act="altPhoto" data-p="${esc(r.photo)}" aria-label="Describe photo" title="Describe this photo for screen readers and Google">Alt</button></div>`).join('')}
     <button class="add" data-act="addPhotos" data-g="${g}">+ Add photos</button></div></section>`; }).join('') || '<p class="muted">No photo sets yet.</p>'}`;
 }
 function wireGallery() { document.querySelectorAll('.set').forEach(el => bindDrop(el, f => addPhotos(Number(el.dataset.set), f))); }
@@ -460,6 +460,7 @@ function vSettings() {
   <label>Short bio<textarea name="promo_bio_en" rows="3">${v('promo_bio_en')}</textarea></label>
   <label>Key facts, one per line<textarea name="promo_facts_en" rows="4" placeholder="50+ artists from around the world&#10;Based in Málaga, touring since 2017">${v('promo_facts_en')}</textarea></label>
   <label>Press kit link (Drive, Dropbox…)<input type="url" name="press_kit_url" value="${v('press_kit_url')}"></label>
+  <label>Logo download link (optional, add it when the new logo is ready)<input type="url" name="press_logo_url" value="${v('press_logo_url')}"></label>
   <h2 style="margin-top:26px">Visitor counts</h2>
   <label>Cloudflare Web Analytics token<input type="text" name="analytics_token" value="${v('analytics_token')}" autocomplete="off"><span class="hint">Optional. Cloudflare dashboard, Web Analytics, add the site, copy the token. No cookies.</span></label>
   <h2 style="margin-top:26px">Legal details</h2>
@@ -471,7 +472,7 @@ function vSettings() {
 }
 document.addEventListener('submit', e => {
   if (e.target.id !== 'sf') return; e.preventDefault(); const f = new FormData(e.target), s = S.data.settings;
-  ['booking_email', 'instagram', 'phone', 'spotify', 'cosmic_dance_booking_url', 'web3forms_key', 'promo_bio_en', 'promo_facts_en', 'press_kit_url', 'analytics_token', 'legal_name', 'legal_id', 'legal_address'].forEach(k => { let v = (f.get(k) || '').trim(); if (k === 'instagram') v = v.replace(/^@/, ''); s[k] = v || null; });
+  ['booking_email', 'instagram', 'phone', 'spotify', 'cosmic_dance_booking_url', 'web3forms_key', 'promo_bio_en', 'promo_facts_en', 'press_kit_url', 'press_logo_url', 'analytics_token', 'legal_name', 'legal_id', 'legal_address'].forEach(k => { let v = (f.get(k) || '').trim(); if (k === 'instagram') v = v.replace(/^@/, ''); s[k] = v || null; });
   changed('Updated contact details'); toast('Saved. Publish when ready.'); render();
 });
 
@@ -491,6 +492,9 @@ const ACT = {
   delGig: d => { const g = S.data.gigs[d.i]; if (!confirm('Remove ' + g.title + '? Its photos stay in the gallery as an unlinked set.')) return; S.data.gigs.splice(d.i, 1); changed('Removed gig ' + g.title); closeDlg(); render(); },
   newSet: newSetDlg,
   addPhotos: d => pickFiles(true, f => addPhotos(Number(d.g), f)),
+  altPhoto: d => { const r = S.data.gallery.find(x => x.photo === d.p); if (!r) return;
+    openDlg(`<button class="close" type="button" data-act="close" aria-label="Close">×</button><h2>Describe this photo</h2><p class="muted">Optional. One short sentence saying what is in the picture, for people using screen readers and for Google. If you leave it empty, we write one from the set name.</p><img src="${esc(src('img/photos/t/' + r.photo + '.webp'))}" alt="" style="width:100%;max-height:200px;object-fit:cover;border-radius:12px;margin-bottom:12px"><form id="f"><label>Description<input type="text" name="alt" maxlength="140" value="${esc(r.alt)}" placeholder="Sandy singing by the fire as dancers circle around her"></label><div class="actions"><span class="sp"></span><button class="btn ghost" type="button" data-act="close">Cancel</button><button class="btn" type="submit">Save</button></div></form>`);
+    $('#f').onsubmit = e => { e.preventDefault(); r.alt = new FormData(e.target).get('alt').trim(); closeDlg(); changed('Described a photo'); render(); }; },
   star: d => { const r = S.data.gallery.find(x => x.photo === d.p); r.top_pick = r.top_pick === 'yes' ? '' : 'yes'; changed((r.top_pick === 'yes' ? 'Added to' : 'Removed from') + ' the top of the Gallery page: a photo in set ' + r.group); render(); },
   delPhoto: d => { if (!confirm('Remove this photo from the gallery?')) return; const k = S.data.gallery.findIndex(x => x.photo === d.p), r = S.data.gallery[k];
     S.data.gallery.splice(k, 1); unstage('img/photos/' + r.photo + '.webp'); unstage('img/photos/t/' + r.photo + '.webp');
