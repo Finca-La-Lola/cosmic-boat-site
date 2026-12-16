@@ -1779,6 +1779,27 @@
    "todo": "tidy",
    "poster": "the-cosmic-dance-poster-mxp074g0",
    "gallery": 9
+  },
+  {
+   "id": "the-cosmic-dance-2027",
+   "sort": 0,
+   "year": 2027,
+   "title": "The Cosmic Dance",
+   "place": "Archidona, Spain",
+   "venue": "Finca La Lola",
+   "description_en": "Set sail for a day of song, dance and play. The Cosmic Dance is our gathering at Finca La Lola in the hills of Andalucía: a voyage through the stars with a crew of musicians, dancers, artists and dreamers. A navigator guides us from planet to planet, and each landing brings a new session with live music from The Cosmic Boat. Come and join in. Everyone is welcome.",
+   "status": "upcoming",
+   "lineup": "The Cosmic Boat",
+   "festival_dates": "22 - 23 May 2027",
+   "ticket_link": "https://www.tickettailor.com/events/fincalalola/2573994",
+   "time": "12:00",
+   "date": "2027-05-22",
+   "date_text": "22 May 2027",
+   "date_text_en": "22 May 2027",
+   "date_text_es": "22 de mayo de 2027",
+   "date_text_fr": "22 mai 2027",
+   "todo": "tidy",
+   "poster": "the-cosmic-dance-poster-mxq1e2kt"
   }
  ],
  "dance": {
