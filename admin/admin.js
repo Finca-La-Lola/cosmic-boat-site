@@ -41,6 +41,7 @@ const sortBy = (a, k) => [...a].sort((x, y) => (x[k] ?? 999) - (y[k] ?? 999));
 const ytId = s => { const m = String(s).match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([\w-]{11})/) || String(s).trim().match(/^([\w-]{11})$/); return m ? m[1] : ''; };
 const chip = (t, c) => `<span class="chip c-${c}">${esc(t)}</span>`;
 const hasEsFr = o => ['es', 'fr'].every(l => Object.keys(o).some(k => k.endsWith('_' + l) && o[k]));
+const dateRange = (d, e, loc) => new Intl.DateTimeFormat(loc, { day: 'numeric', month: 'long', year: 'numeric' }).formatRange(new Date(d + 'T12:00:00'), new Date(e + 'T12:00:00'));
 const dateLong = (d, loc) => new Date(d + 'T12:00:00').toLocaleDateString(loc, { day: 'numeric', month: 'long', year: 'numeric' });
 function resequence(list, item, pos) { // put item at position pos (1-based) and renumber `order`
   const arr = sortBy(list.filter(x => x !== item), 'order'); const i = Math.max(0, Math.min(arr.length, (parseInt(pos, 10) || arr.length + 1) - 1));
@@ -369,6 +370,7 @@ function gigDlg(i) {
   <label>Name<input type="text" name="title" required value="${esc(g.title)}"></label>
   <label>Is it<select name="status"><option value="upcoming" ${g.status === 'upcoming' ? 'selected' : ''}>Upcoming</option><option value="past" ${g.status !== 'upcoming' ? 'selected' : ''}>Past</option></select></label>
   <label>Date<input type="date" name="date" value="${esc(g.date || '')}"></label>
+  <label>Last day, for multi-day events<input type="date" name="end" value="${esc(g.end_date || '')}"></label>
   <label>Start time<input type="time" name="time" value="${esc(g.time || '')}"></label>
   <label>Venue<input type="text" name="venue" value="${esc(g.venue)}"></label>
   <label>Town and country<input type="text" name="place" value="${esc(g.place)}" placeholder="Pizarra, Málaga"></label>
@@ -392,7 +394,7 @@ function gigDlg(i) {
     o.description_en = f.get('desc').trim(); o.lineup = f.get('lineup').trim() || undefined; o.festival_dates = f.get('fd').trim() || undefined;
     o.ticket_link = f.get('ticket').trim() || undefined; o.time = f.get('time') || undefined;
     const d = f.get('date');
-    if (d) { o.date = d; o.year = Number(d.slice(0, 4)); o.date_text_en = o.date_text = dateLong(d, 'en-GB'); o.date_text_es = dateLong(d, 'es-ES'); o.date_text_fr = dateLong(d, 'fr-FR'); }
+    if (d) { const e2 = f.get('end'), rg = e2 && e2 > d; o.date = d; o.year = Number(d.slice(0, 4)); if (rg) o.end_date = e2; else delete o.end_date; const dt = l => rg ? dateRange(d, e2, l) : dateLong(d, l); o.date_text_en = o.date_text = dt('en-GB'); o.date_text_es = dt('es-ES'); o.date_text_fr = dt('fr-FR'); }
     else { delete o.date; delete o.date_text; delete o.date_text_en; delete o.date_text_es; delete o.date_text_fr; o.year = f.get('year').trim(); }
     if (isNew) o.id = slug(o.title) + '-' + (o.year || stamp());
     o.sort = o.status === 'upcoming' ? 0 : (parseInt(o.year, 10) || 2000) + (d ? (new Date(d) - new Date(d.slice(0, 4) + '-01-01')) / 864e5 / 400 : .5);

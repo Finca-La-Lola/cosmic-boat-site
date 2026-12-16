@@ -146,6 +146,30 @@ async function commit(env, body, who) {
 /* ---------- visitor counts and enquiries (Cloudflare KV, binding CB) ---------- */
 const BOT = /bot|crawl|spider|slurp|preview|monitor|headless|curl|wget|python|facebookexternal|whatsapp|telegram/i;
 const dayKey = (d = new Date()) => 'day:' + d.toISOString().slice(0, 10);
+
+/* ---------- calendar feed ---------- */
+const icsEsc = s => String(s || '').replace(/\\/g, '\\\\').replace(/;/g, '\;').replace(/,/g, '\\,').replace(/\r?\n/g, '\\n');
+const icsFold = l => { const out = []; while (l.length > 72) { out.push(l.slice(0, 72)); l = ' ' + l.slice(72); } out.push(l); return out.join('\r\n'); };
+const addDays = (d, n) => { const x = new Date(d + 'T12:00:00Z'); x.setUTCDate(x.getUTCDate() + n); return x.toISOString().slice(0, 10); };
+function icsEvent(e) {
+  const d8 = x => x.replace(/-/g, ''), p2 = n => String(n).padStart(2, '0'), multi = e.end && e.end > e.start;
+  const L = ['BEGIN:VEVENT', 'UID:' + e.uid + '@thecosmicboat.com', 'DTSTAMP:' + new Date().toISOString().replace(/[-:]|\.\d+/g, '')];
+  if (e.time && !multi) { const [h, m] = e.time.split(':').map(Number), eh = h + 2; L.push('DTSTART:' + d8(e.start) + 'T' + p2(h) + p2(m) + '00', 'DTEND:' + d8(eh >= 24 ? addDays(e.start, 1) : e.start) + 'T' + p2(eh % 24) + p2(m) + '00'); }
+  else L.push('DTSTART;VALUE=DATE:' + d8(e.start), 'DTEND;VALUE=DATE:' + d8(addDays(multi ? e.end : e.start, 1)));
+  L.push('SUMMARY:' + icsEsc(e.title)); if (e.where) L.push('LOCATION:' + icsEsc(e.where));
+  L.push('DESCRIPTION:' + icsEsc([e.desc && e.desc.slice(0, 300), e.time && multi ? e.time : '', e.url].filter(Boolean).join('\n\n')), 'URL:' + e.url, 'END:VEVENT');
+  return L.map(icsFold).join('\r\n');
+}
+async function calendarFeed(request, env) {
+  const SITE = 'https://www.thecosmicboat.com', today = new Date().toISOString().slice(0, 10);
+  let D = {}; try { D = await (await env.ASSETS.fetch(new Request(new URL('/data/data.json', request.url)))).json(); } catch (e) {}
+  const dn = D.dance || {}, gs = (D.gigs || []).filter(g => g.status === 'upcoming' && g.date && !g.draft && String(g.date) >= today);
+  const dance = g => /cosmic dance/i.test(g.title || '');
+  const evs = gs.map(g => ({ uid: g.id, title: g.title, start: g.date, end: g.end_date, time: g.time, where: [g.venue, g.place].filter(Boolean).join(', ') || (dance(g) ? dn.address || dn.location : ''), desc: g.description_en, url: SITE + (dance(g) ? '/dance' : '/gigs') }));
+  if (!gs.some(dance) && dn.date && String(dn.end_date || dn.date) >= today) evs.push({ uid: 'cosmic-dance-' + dn.year, title: 'The Cosmic Dance', start: dn.date, end: dn.end_date, where: dn.address || dn.location, desc: '', url: SITE + '/dance' });
+  const body = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//The Cosmic Boat//Website//EN', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH', 'X-WR-CALNAME:The Cosmic Boat', 'REFRESH-INTERVAL;VALUE=DURATION:PT12H', 'X-PUBLISHED-TTL:PT12H', ...evs.map(icsEvent), 'END:VCALENDAR'].join('\r\n') + '\r\n';
+  return new Response(body, { headers: { 'content-type': 'text/calendar; charset=utf-8', 'cache-control': 'public, max-age=3600' } });
+}
 async function recordHit(request, env) {
   if (!env.CB) return new Response(null, { status: 204 });
   const ua = request.headers.get('user-agent') || '';
@@ -264,6 +288,7 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url), p = url.pathname;
     if (p === '/api' || p.startsWith('/api/')) return handle(request, env);
+    if (p === '/calendar.ics' && request.method === 'GET') return calendarFeed(request, env);
     if (p === '/hit' && request.method === 'POST') return recordHit(request, env);
     if (p === '/enquiry' && request.method === 'POST') return recordEnquiry(request, env);
     if (/^\/book\/?$/.test(p)) return Response.redirect(url.origin + '/contact#book', 301);

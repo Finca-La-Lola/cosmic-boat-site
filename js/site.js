@@ -10,21 +10,21 @@ if (!['en', 'es', 'fr'].includes(lang)) { const nl = (navigator.language || 'en'
 
 const UI = {
   en: { home:'Home', collective:'The Collective', music:'Music', gigs:'Gigs', gallery:'Gallery', dance:'The Cosmic Dance', book:'Book', contact:'Contact',
-        gigsLink:'See our past and upcoming gigs', skipBook:'Skip to booking', prev:'Previous photos', next:'More photos', allGigs:'All Gigs', liveAt:'The Cosmic Boat live at {x}', livePh:'The Cosmic Boat performing live', danceAlt:'The Cosmic Dance at Finca La Lola', groupAlt:'The Cosmic Boat collective together', press:'Press kit', pBio:'Short bio', pFacts:'Key facts', pPhotos:'Press photos', pPhotosN:'Tap a photo to download it in full size. Please credit The Cosmic Boat.', pFull:'Download the full press kit', pLogo:'Download the logo', pCon:'Press and booking contact', pBack:'Back to contact', back2:'Contact', type_single:'Singles', type_album:'Albums', type_other:'Other', spotifyBtn:'Listen on Spotify', sending:'Sending…', fillIn:'Please add your name, a valid email and a message.', failMsg:'Sorry, that did not go through. Please email us directly.', privacy:'Privacy', legal:'Legal notice', promo:'For promoters', pressKit:'Press kit', tracklist:'Tracklist', back:'Back to home', soon:'Built in the next round', madeWith:'Design mockup',
+        gigsLink:'See our past and upcoming gigs', skipBook:'Skip to booking', prev:'Previous photos', next:'More photos', allGigs:'All Gigs', addCal:'Add to calendar', subCal:'Subscribe to all our dates', liveAt:'The Cosmic Boat live at {x}', livePh:'The Cosmic Boat performing live', danceAlt:'The Cosmic Dance at Finca La Lola', groupAlt:'The Cosmic Boat collective together', press:'Press kit', pBio:'Short bio', pFacts:'Key facts', pPhotos:'Press photos', pPhotosN:'Tap a photo to download it in full size. Please credit The Cosmic Boat.', pFull:'Download the full press kit', pLogo:'Download the logo', pCon:'Press and booking contact', pBack:'Back to contact', back2:'Contact', type_single:'Singles', type_album:'Albums', type_other:'Other', spotifyBtn:'Listen on Spotify', sending:'Sending…', fillIn:'Please add your name, a valid email and a message.', failMsg:'Sorry, that did not go through. Please email us directly.', privacy:'Privacy', legal:'Legal notice', promo:'For promoters', pressKit:'Press kit', tracklist:'Tracklist', back:'Back to home', soon:'Built in the next round', madeWith:'Design mockup',
         video:'What is The Cosmic Boat?', soonBio:'Bio coming soon', tbc:'Venue to confirm', lineup:'Lineup', photosSoon:'More photos coming soon.',
         storySoon:'The story of this stop is coming soon.', close:'Close', follow:'Follow us on Instagram', bookUs:'Book us', watch:'Watch video',
         fName:'Your name', fEmail:'Email', fType:'Type of event', fDate:'Date', fPlace:'Where', fMsg:'Tell us more', send:'Send message',
         okMsg:'Thank you. Your message is on its way to Sandy and we will reply soon.', or:'Or email us directly',
         types:['Festival','Private party or wedding','Venue or concert','Residency or workshop','Something else'], stop:'stop', of:'of', ticket:'Get your ticket', more:'Find out more', planets:['Song','Dance','Workshops','Art','Play'], lastPh:'Photo from the last voyage', whereLbl:'Where', whenLbl:'When' },
   es: { home:'Inicio', collective:'El Colectivo', music:'Música', gigs:'Conciertos', gallery:'Galería', dance:'The Cosmic Dance', book:'Contacto', contact:'Contacto',
-        gigsLink:'Ver conciertos pasados y próximos', skipBook:'Ir a contacto', prev:'Fotos anteriores', next:'Más fotos', allGigs:'Todos los conciertos', liveAt:'The Cosmic Boat en directo en {x}', livePh:'The Cosmic Boat actuando en directo', danceAlt:'The Cosmic Dance en Finca La Lola', groupAlt:'El colectivo The Cosmic Boat junto', press:'Dosier de prensa', pBio:'Biografía breve', pFacts:'Datos clave', pPhotos:'Fotos de prensa', pPhotosN:'Toca una foto para descargarla en tamaño completo. Por favor, cita a The Cosmic Boat.', pFull:'Descargar el dosier de prensa completo', pLogo:'Descargar el logotipo', pCon:'Contacto de prensa y contratación', pBack:'Volver a contacto', back2:'Contacto', type_single:'Sencillos', type_album:'Álbumes', type_other:'Otros', spotifyBtn:'Escúchanos en Spotify', sending:'Enviando…', fillIn:'Añade tu nombre, un correo válido y un mensaje.', failMsg:'Lo sentimos, no se envió. Escríbenos directamente por correo.', privacy:'Privacidad', legal:'Aviso legal', promo:'Para promotores', pressKit:'Dosier de prensa', tracklist:'Lista de temas', back:'Volver al inicio', soon:'Se construye en la siguiente fase', madeWith:'Maqueta de diseño',
+        gigsLink:'Ver conciertos pasados y próximos', skipBook:'Ir a contacto', prev:'Fotos anteriores', next:'Más fotos', allGigs:'Todos los conciertos', addCal:'Añadir al calendario', subCal:'Suscribirte a todas nuestras fechas', liveAt:'The Cosmic Boat en directo en {x}', livePh:'The Cosmic Boat actuando en directo', danceAlt:'The Cosmic Dance en Finca La Lola', groupAlt:'El colectivo The Cosmic Boat junto', press:'Dosier de prensa', pBio:'Biografía breve', pFacts:'Datos clave', pPhotos:'Fotos de prensa', pPhotosN:'Toca una foto para descargarla en tamaño completo. Por favor, cita a The Cosmic Boat.', pFull:'Descargar el dosier de prensa completo', pLogo:'Descargar el logotipo', pCon:'Contacto de prensa y contratación', pBack:'Volver a contacto', back2:'Contacto', type_single:'Sencillos', type_album:'Álbumes', type_other:'Otros', spotifyBtn:'Escúchanos en Spotify', sending:'Enviando…', fillIn:'Añade tu nombre, un correo válido y un mensaje.', failMsg:'Lo sentimos, no se envió. Escríbenos directamente por correo.', privacy:'Privacidad', legal:'Aviso legal', promo:'Para promotores', pressKit:'Dosier de prensa', tracklist:'Lista de temas', back:'Volver al inicio', soon:'Se construye en la siguiente fase', madeWith:'Maqueta de diseño',
         video:'¿Qué es The Cosmic Boat?', soonBio:'Biografía próximamente', tbc:'Lugar por confirmar', lineup:'Músicos', photosSoon:'Más fotos próximamente.',
         storySoon:'La historia de esta parada llegará pronto.', close:'Cerrar', follow:'Síguenos en Instagram', bookUs:'Contrátanos', watch:'Ver vídeo',
         fName:'Tu nombre', fEmail:'Correo', fType:'Tipo de evento', fDate:'Fecha', fPlace:'Dónde', fMsg:'Cuéntanos más', send:'Enviar mensaje',
         okMsg:'Gracias. Tu mensaje va de camino a Sandy y responderemos pronto.', or:'O escríbenos directamente',
         types:['Festival','Fiesta privada o boda','Sala o concierto','Residencia o taller','Otra cosa'], stop:'parada', of:'de', ticket:'Consigue tu entrada', more:'Descubre más', planets:['Canto','Danza','Talleres','Arte','Juego'], lastPh:'Foto del último viaje', whereLbl:'Dónde', whenLbl:'Cuándo' },
   fr: { home:'Accueil', collective:'Le Collectif', music:'Musique', gigs:'Concerts', gallery:'Galerie', dance:'The Cosmic Dance', book:'Contact', contact:'Contact',
-        gigsLink:'Voir nos concerts passés et à venir', skipBook:'Aller à la réservation', prev:'Photos précédentes', next:'Plus de photos', allGigs:'Tous les concerts', liveAt:'The Cosmic Boat en concert à {x}', livePh:'The Cosmic Boat en concert', danceAlt:'The Cosmic Dance à Finca La Lola', groupAlt:'Le collectif The Cosmic Boat réuni', press:'Dossier de presse', pBio:'Courte biographie', pFacts:'Points clés', pPhotos:'Photos de presse', pPhotosN:'Touchez une photo pour la télécharger en taille réelle. Merci de citer The Cosmic Boat.', pFull:'Télécharger le dossier de presse complet', pLogo:'Télécharger le logo', pCon:'Contact presse et réservations', pBack:'Retour au contact', back2:'Contact', type_single:'Singles', type_album:'Albums', type_other:'Autres', spotifyBtn:'Écouter sur Spotify', sending:'Envoi…', fillIn:'Ajoutez votre nom, un e-mail valide et un message.', failMsg:"Désolé, l'envoi a échoué. Écrivez-nous directement par e-mail.", privacy:'Confidentialité', legal:'Mentions légales', promo:'Pour les organisateurs', pressKit:'Dossier de presse', tracklist:'Liste des titres', back:"Retour à l'accueil", soon:'Construit à la prochaine étape', madeWith:'Maquette',
+        gigsLink:'Voir nos concerts passés et à venir', skipBook:'Aller à la réservation', prev:'Photos précédentes', next:'Plus de photos', allGigs:'Tous les concerts', addCal:'Ajouter au calendrier', subCal:'S’abonner à toutes nos dates', liveAt:'The Cosmic Boat en concert à {x}', livePh:'The Cosmic Boat en concert', danceAlt:'The Cosmic Dance à Finca La Lola', groupAlt:'Le collectif The Cosmic Boat réuni', press:'Dossier de presse', pBio:'Courte biographie', pFacts:'Points clés', pPhotos:'Photos de presse', pPhotosN:'Touchez une photo pour la télécharger en taille réelle. Merci de citer The Cosmic Boat.', pFull:'Télécharger le dossier de presse complet', pLogo:'Télécharger le logo', pCon:'Contact presse et réservations', pBack:'Retour au contact', back2:'Contact', type_single:'Singles', type_album:'Albums', type_other:'Autres', spotifyBtn:'Écouter sur Spotify', sending:'Envoi…', fillIn:'Ajoutez votre nom, un e-mail valide et un message.', failMsg:"Désolé, l'envoi a échoué. Écrivez-nous directement par e-mail.", privacy:'Confidentialité', legal:'Mentions légales', promo:'Pour les organisateurs', pressKit:'Dossier de presse', tracklist:'Liste des titres', back:"Retour à l'accueil", soon:'Construit à la prochaine étape', madeWith:'Maquette',
         video:"Qu'est-ce que The Cosmic Boat ?", soonBio:'Biographie à venir', tbc:'Lieu à confirmer', lineup:'Musiciens', photosSoon:'Plus de photos bientôt.',
         storySoon:"L'histoire de cette escale arrive bientôt.", close:'Fermer', follow:'Suivez-nous sur Instagram', bookUs:'Nous réserver', watch:'Voir la vidéo',
         fName:'Votre nom', fEmail:'E-mail', fType:"Type d'événement", fDate:'Date', fPlace:'Où', fMsg:'Dites-nous en plus', send:'Envoyer',
@@ -255,7 +255,7 @@ const SIZE = [.85, 1, .8, 1.1, .9, 1.05, .78, .95];
 let voy = null;
 function gigPhotos(g) { return g.gallery ? galleryGroups().find(x => x.g === g.gallery) : null; }
 function upcomingHtml() {
-  return upcomingItems().map(c => `<article class="upc rv">${c.img ? `<a href="${esc(c.href)}" class="uimg"><img src="${esc(c.img)}" alt="${esc(c.title)}" loading="lazy" style="object-position:${c.pos}"></a>` : ''}<div class="ut"><p class="eyebrow">${esc(c.date)}</p><h3>${esc(c.title)}</h3><p class="where">${esc(c.where)}</p><p>${esc(c.long || c.desc || '')}</p>${c.href === '/dance' ? `<div class="chips"><a class="btn" href="/dance">${esc(u('more'))} →</a>${c.ticket ? `<a class="btn ghost" href="${esc(c.ticket)}" target="_blank" rel="noopener">${esc(u('ticket'))}</a>` : ''}</div>` : ''}</div></article>`).join('');
+  return upcomingItems().map((c, i) => `<article class="upc rv">${c.img ? `<a href="${esc(c.href)}" class="uimg"><img src="${esc(c.img)}" alt="${esc(c.title)}" loading="lazy" style="object-position:${c.pos}"></a>` : ''}<div class="ut"><p class="eyebrow">${esc(c.date)}</p><h3>${esc(c.title)}</h3><p class="where">${esc(c.where)}</p><p>${esc(c.long || c.desc || '')}</p><div class="chips">${c.href === '/dance' ? `<a class="btn" href="/dance">${esc(u('more'))} →</a>${c.ticket ? `<a class="btn ghost" href="${esc(c.ticket)}" target="_blank" rel="noopener">${esc(u('ticket'))}</a>` : ''}` : ''}${calBtn(c, i)}</div></div></article>`).join('');
 }
 const onTimeline = g => g.timeline === 'show' || (g.timeline !== 'hide' && !!pick(g, 'description') && !!gigPhotos(g));
 function viewGigs() {
@@ -271,7 +271,7 @@ function viewGigs() {
   }).join('');
   return `${hero('gigs-hero', t('gigs-title'), '', true, ch('gigs', 0))}
   <section class="intro" data-chapter="${esc(ch('gigs', 1))}"><div class="wrap"><div class="rv"><p class="eyebrow">${esc(ch('gigs', 1))}</p>
-    <p class="lead" style="margin-bottom:30px">${esc(t('gigs-intro-text'))}</p></div>${upcomingHtml()}</div></section>
+    <p class="lead" style="margin-bottom:30px">${esc(t('gigs-intro-text'))}</p></div>${upcomingHtml()}<p class="subcal rv"><a class="link" href="webcal://${location.host}/calendar.ics">${esc(u('subCal'))} →</a></p></div></section>
   <section class="voyage ${reduce ? 'native' : ''}" id="voyage" data-chapter="${esc(ch('gigs', 2))}"><div class="sticky">
     <div class="layer f"></div><div class="layer m"></div>
     <div class="hud"><p class="eyebrow">${esc(ch('gigs', 2))}</p><h2>${esc(t('gigs-past-heading'))}</h2><p class="hint">${esc(t('gigs-past-hint'))}</p></div>
@@ -360,6 +360,34 @@ function viewContact() {
 }
 const ticketUrl = () => D.settings.cosmic_dance_booking_url || D.dance.booking_link || '/dance';
 const isDanceGig = g => /cosmic dance/i.test(g.title || '');
+/* ---------- calendar (.ics) ---------- */
+const SITE = 'https://www.thecosmicboat.com';
+const icsEsc = s => String(s || '').replace(/\\/g, '\\\\').replace(/;/g, '\;').replace(/,/g, '\\,').replace(/\r?\n/g, '\\n');
+const icsFold = l => { const out = []; while (l.length > 72) { out.push(l.slice(0, 72)); l = ' ' + l.slice(72); } out.push(l); return out.join('\r\n'); };
+const addDays = (d, n) => { const x = new Date(d + 'T12:00:00Z'); x.setUTCDate(x.getUTCDate() + n); return x.toISOString().slice(0, 10); };
+function icsEvent(e) {
+  const L = ['BEGIN:VEVENT', 'UID:' + e.uid + '@thecosmicboat.com', 'DTSTAMP:' + new Date().toISOString().replace(/[-:]|\.\d+/g, '')], d8 = x => x.replace(/-/g, '');
+  const multi = e.end && e.end > e.start;
+  if (e.time && !multi) {
+    const [h, m] = e.time.split(':').map(Number), eh = h + 2, endDay = eh >= 24 ? addDays(e.start, 1) : e.start, p2 = n => String(n).padStart(2, '0');
+    L.push('DTSTART:' + d8(e.start) + 'T' + p2(h) + p2(m) + '00', 'DTEND:' + d8(endDay) + 'T' + p2(eh % 24) + p2(m) + '00');
+  } else L.push('DTSTART;VALUE=DATE:' + d8(e.start), 'DTEND;VALUE=DATE:' + d8(addDays(multi ? e.end : e.start, 1)));
+  L.push('SUMMARY:' + icsEsc(e.title));
+  if (e.where) L.push('LOCATION:' + icsEsc(e.where));
+  const desc = [e.desc && e.desc.slice(0, 300), e.time && multi ? e.time : '', e.url].filter(Boolean).join('\n\n'); L.push('DESCRIPTION:' + icsEsc(desc), 'URL:' + e.url, 'END:VEVENT');
+  return L.map(icsFold).join('\r\n');
+}
+const icsFile = evs => ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//The Cosmic Boat//Website//EN', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH', 'X-WR-CALNAME:The Cosmic Boat', ...evs.map(icsEvent), 'END:VCALENDAR'].join('\r\n') + '\r\n';
+function downloadIcs(ev) {
+  const url = URL.createObjectURL(new Blob([icsFile([ev])], { type: 'text/calendar;charset=utf-8' })), a = document.createElement('a');
+  a.href = url; a.download = (ev.uid || 'event') + '.ics'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 4000);
+}
+const calBtn = (c, k) => c.ev && c.ev.start ? `<button class="btn ghost" type="button" data-cal="${k}">+ ${esc(u('addCal'))}</button>` : '';
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-cal]'); if (!b) return;
+  const items = upcomingItems(), it = b.dataset.cal === 'dance' ? items.find(x => x.href === '/dance') : items[+b.dataset.cal];
+  if (it && it.ev) downloadIcs(it.ev);
+});
 const upcomingItems = () => {
   const today = new Date().toISOString().slice(0, 10), dn = D.dance;
   const gs = D.gigs.filter(g => g.date && String(g.date) >= today && g.status === 'upcoming').sort((a, b) => String(a.date).localeCompare(String(b.date)));
@@ -368,15 +396,17 @@ const upcomingItems = () => {
     return { date: pick(g, 'date_text') || g.date, title: g.title, where: [g.venue, g.place].filter(Boolean).join(', ') || (dance ? dn.location : ''),
       img: g.poster ? `img/photos/${g.poster}.webp` : (dance ? `img/photos/${dn.card_photo || dn.photo || 'gallery-hero'}.webp` : ''), pos: dance && !g.poster ? 'center 40%' : 'center 6%',
       desc: dance ? (desc || t('home-dance-text')) : [desc, g.lineup ? u('lineup') + ': ' + g.lineup : ''].filter(Boolean).join(' '),
-      long: dance ? (desc || t('gigs-dance-text')) : '', href: dance ? '/dance' : '/gigs', cta: u('more'), ticket: g.ticket_link || (dance ? ticketUrl() : '') };
+      long: dance ? (desc || t('gigs-dance-text')) : '', href: dance ? '/dance' : '/gigs', cta: u('more'), ticket: g.ticket_link || (dance ? ticketUrl() : ''),
+      ev: { uid: g.id, title: g.title, start: g.date, end: g.end_date, time: g.time, where: [g.venue, g.place].filter(Boolean).join(', ') || (dance ? dn.address || dn.location : ''), desc: g.description_en || '', url: SITE + (dance ? '/dance' : '/gigs') } };
   });
-  if (!gs.some(isDanceGig)) items.push({ date: pick(dn, 'dates'), title: t('home-dance-heading'), where: dn.location, img: `img/photos/${dn.card_photo || dn.photo || 'gallery-hero'}.webp`, pos: 'center 40%', desc: t('home-dance-text'), long: t('gigs-dance-text'), href: '/dance', cta: u('more'), ticket: ticketUrl() });
+  if (!gs.some(isDanceGig)) items.push({ date: pick(dn, 'dates'), title: t('home-dance-heading'), where: dn.location, img: `img/photos/${dn.card_photo || dn.photo || 'gallery-hero'}.webp`, pos: 'center 40%', desc: t('home-dance-text'), long: t('gigs-dance-text'), href: '/dance', cta: u('more'), ticket: ticketUrl(),
+    ev: dn.date ? { uid: 'cosmic-dance-' + dn.year, title: 'The Cosmic Dance', start: dn.date, end: dn.end_date, where: dn.address || dn.location, desc: t('home-dance-text'), url: SITE + '/dance' } : null });
   return items;
 };
 function danceTeaser(sec = {}) {
   const cards = upcomingItems().map((c, i) => `<article class="vc rv d${i}"><a class="vimg" href="${esc(c.href)}" tabindex="-1" aria-hidden="true"><img src="${esc(c.img)}" alt="" loading="lazy" decoding="async" style="object-position:${c.pos}"></a>
     <div class="vt"><p class="dd">${esc(c.date)}</p><h3>${esc(c.title)}</h3><p class="where">${esc(c.where)}</p><p class="d">${esc(c.desc || '')}</p>
-    <div class="chips"><a class="btn" href="${esc(c.href)}">${esc(c.cta)} →</a>${c.ticket && c.href === '/dance' ? `<a class="btn ghost" href="${esc(c.ticket)}" target="_blank" rel="noopener">${esc(u('ticket'))}</a>` : ''}</div></div></article>`).join('');
+    <div class="chips"><a class="btn" href="${esc(c.href)}">${esc(c.cta)} →</a>${c.ticket && c.href === '/dance' ? `<a class="btn ghost" href="${esc(c.ticket)}" target="_blank" rel="noopener">${esc(u('ticket'))}</a>` : ''}${calBtn(c, i)}</div></div></article>`).join('');
   return `<section class="voyages" data-chapter="${esc(ch('home', 4))}"><div class="wrap"><div class="rv"><p class="eyebrow">${esc(ch('home', 4))}</p><h2>${esc(stx(sec, 'heading', 'voyages'))}</h2></div><div class="vcs">${cards}</div></div></section>`;
 }
 function viewDance() {
@@ -385,7 +415,7 @@ function viewDance() {
   const tiles = pics.length ? pics.map((f, i) => phBtn('dance', i, f, u('lastPh'), 'rv', u('danceAlt'))).join('')
     : Array.from({ length: 6 }, (_, i) => `<div class="dtile rv" style="--h:${[255, 265, 285, 215, 330, 240][i]}"><span>${esc(u('lastPh'))}</span></div>`).join('');
   const orbs = (dn.planets || []).map((pl, i) => `<div class="pz ${i % 2 ? 'alt' : ''}"><div class="pimg rv"><span class="ring" style="--c:${PAL[i][0]}"></span><div class="disc" style="background:radial-gradient(circle at 35% 30%,${PAL[i][0]},${PAL[i][1]} 75%)"><img data-par=".05" src="img/photos/t/${esc(pl.photo)}.webp" alt="${esc(pick(pl, 'title'))}" loading="lazy" onerror="this.remove()"></div></div><div class="ptxt rv d1"><h3>${esc(pick(pl, 'title'))}</h3><p>${esc(pick(pl, 'text'))}</p></div></div>`).join('');
-  const chips = `<p class="dchips rv d1"><span class="chip">${esc(pick(dn, 'dates'))}</span><span class="chip">${esc(dn.location)}</span></p><div class="chips rv d2" style="margin-top:22px"><a class="btn" href="${esc(ticketUrl())}" target="_blank" rel="noopener">${esc(u('ticket'))}</a></div>`;
+  const chips = `<p class="dchips rv d1"><span class="chip">${esc(pick(dn, 'dates'))}</span><span class="chip">${esc(dn.location)}</span></p><div class="chips rv d2" style="margin-top:22px"><a class="btn" href="${esc(ticketUrl())}" target="_blank" rel="noopener">${esc(u('ticket'))}</a>${calBtn(upcomingItems().find(x => x.href === '/dance') || {}, 'dance')}</div>`;
   return `${hero(dn.photo || 'gallery-hero', t('dance-title'), t('dance-tag'), false, ch('dance', 0), chips)}
   <section class="intro" data-chapter="${esc(ch('dance', 1))}"><div class="wrap"><div class="rv"><p class="eyebrow">${esc(ch('dance', 1))}</p>
     <p class="lead">${esc(t('dance-intro'))}</p></div></div></section>

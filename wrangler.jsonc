@@ -8,6 +8,6 @@
     "directory": "./",
     "binding": "ASSETS",
     "not_found_handling": "404-page",
-    "run_worker_first": ["/api/*", "/", "/collective", "/music", "/gigs", "/gallery", "/dance", "/contact", "/press", "/book", "/privacy", "/legal", "/hit", "/enquiry"]
+    "run_worker_first": ["/api/*", "/", "/collective", "/music", "/gigs", "/gallery", "/dance", "/contact", "/press", "/book", "/privacy", "/legal", "/calendar.ics", "/hit", "/enquiry"]
   }
 }

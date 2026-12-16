@@ -473,3 +473,5 @@ a.chip:hover{background:rgba(227,183,91,.16);border-color:var(--gold);box-shadow
 .pdl{position:relative;display:block;aspect-ratio:4/3;border-radius:14px;overflow:hidden;border:1px solid rgba(227,183,91,.22);background:var(--indigo)}
 .pdl img{width:100%;height:100%;object-fit:cover;transition:transform .9s}.pdl:hover img{transform:scale(1.06)}
 .pdl span{position:absolute;right:10px;bottom:10px;width:38px;height:38px;border-radius:50%;background:rgba(4,6,26,.72);color:var(--gold);display:grid;place-items:center;font-size:18px;border:1px solid rgba(227,183,91,.4)}
+
+.subcal{margin:26px 0 0;text-align:center}.vt .chips,.ut .chips{display:flex;flex-wrap:wrap;gap:10px}
