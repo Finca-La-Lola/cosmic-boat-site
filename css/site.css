@@ -160,7 +160,7 @@ footer small{color:var(--mist)}
 #rail .stop{cursor:pointer}#rail .stop .pglow{fill:rgba(255,255,255,.0);stroke:none;transition:.4s}#rail .stop .pbody{opacity:.6;transition:.4s}#rail .stop .ring,#rail .stop .ringf{fill:none;stroke:rgba(243,235,221,.55);stroke-width:1.2}#rail .stop.on .pbody{animation:orbp 3.4s ease-in-out infinite}@keyframes orbp{50%{transform:scale(1.12)}}#rail .stop.on .pbody{opacity:1;filter:drop-shadow(0 0 6px rgba(227,183,91,.9))}#rail .stop.on .pglow{fill:rgba(227,183,91,.16)}
 #rail .lbl{position:absolute;right:52px;font-family:var(--f-head);font-style:italic;font-size:1.02rem;letter-spacing:.02em;font-weight:600;color:var(--gold);white-space:nowrap;background:rgba(4,6,26,.85);padding:3px 9px;border-radius:999px;border:1px solid var(--line);opacity:0;transform:translateX(8px);transition:.3s;pointer-events:none}
 #rail .lbl.on{opacity:1;transform:none}
-#boat{position:absolute;left:0;top:0;width:62px;height:62px;margin:-44px 0 0 -31px;will-change:transform;pointer-events:none}
+#boat{position:absolute;left:0;top:0;width:62px;height:62px;margin:-47px 0 0 -31px;will-change:transform;pointer-events:none}
 #boat svg{width:62px;height:62px;animation:bob 4.6s ease-in-out infinite;filter:drop-shadow(0 0 9px rgba(227,183,91,.55))}
 @keyframes bob{0%,100%{transform:translateY(0) rotate(-3.5deg)}50%{transform:translateY(-3px) rotate(3.5deg)}}
 .sp{animation:spk 2.6s ease-in-out infinite;transform-box:fill-box;transform-origin:center}.s2{animation-delay:.7s}.s3{animation-delay:1.4s}.s4{animation-delay:2s}@keyframes spk{0%,100%{opacity:.95;transform:scale(1)}50%{opacity:.15;transform:scale(.5)}}
@@ -475,3 +475,7 @@ a.chip:hover{background:rgba(227,183,91,.16);border-color:var(--gold);box-shadow
 .pdl span{position:absolute;right:10px;bottom:10px;width:38px;height:38px;border-radius:50%;background:rgba(4,6,26,.72);color:var(--gold);display:grid;place-items:center;font-size:18px;border:1px solid rgba(227,183,91,.4)}
 
 .subcal{margin:26px 0 0;text-align:center}.vt .chips,.ut .chips{display:flex;flex-wrap:wrap;gap:10px}
+
+/* logo mark */
+.logo .lm{display:inline-block;width:42px;height:40px;margin-right:12px;flex:none}.logo .lm svg{width:100%;height:100%;display:block}
+footer .logo .lm{width:50px;height:47px}
