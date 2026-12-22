@@ -50,7 +50,9 @@ nav.top.solid{background:rgba(4,6,26,.82);backdrop-filter:blur(10px);padding-top
   .links{position:fixed;top:0;left:0;right:0;height:100vh;height:100dvh;z-index:1;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:0;background:#04061A;padding:84px var(--gut) 110px;overflow-y:auto;transform:translateY(-105%);visibility:hidden;transition:transform .4s,visibility 0s .4s}
   .links.open{transform:none;visibility:visible;transition:transform .4s}
   .links li{width:100%}.links a{padding:13px 0;font-size:1.05rem;letter-spacing:.16em;line-height:1.1}
-  nav.top .logo,nav.top .burger{position:relative;z-index:3}
+  nav.top .burger{position:relative;z-index:3}
+  nav.top .logo{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:3;white-space:nowrap}
+  nav.top{min-height:72px}nav.top .right{margin-left:auto}
   nav.top .lang{position:fixed;left:50%;bottom:max(34px,env(safe-area-inset-bottom));transform:translate(-50%,30px);opacity:0;visibility:hidden;z-index:3;transition:opacity .3s,transform .4s,visibility 0s .4s}
   nav.top .lang button{padding:9px 18px;font-size:.85rem}
   nav.top.menu-open .lang{opacity:1;visibility:visible;transform:translate(-50%,0);transition:opacity .3s .15s,transform .4s .15s}
@@ -486,3 +488,4 @@ a.chip:hover{background:rgba(227,183,91,.16);border-color:var(--gold);box-shadow
 footer .logo .lm{width:50px;height:47px}
 
 @media (max-width:700px){.hero{min-height:clamp(420px,62svh,560px);align-items:center}.hero.sub{min-height:clamp(300px,42svh,380px)}.hero .in{padding-bottom:0;padding-top:48px}}
+@media (max-width:480px){nav.top .logo{font-size:1.65rem}nav.top .logo .lm{width:34px;height:32px;margin-right:8px}}
