@@ -480,6 +480,7 @@ function showLb() {
   $$('#lb .arrow').forEach(a => a.style.display = lbState.items.length > 1 ? '' : 'none');
 }
 function lbStep(d) { if (!lbState) return; lbState.i = (lbState.i + d + lbState.items.length) % lbState.items.length; showLb(); }
+function setMenu(o) { $('#links').classList.toggle('open', o); document.querySelector('nav.top').classList.toggle('menu-open', o); $('#burger').setAttribute('aria-expanded', o); $('#burger').textContent = o ? '✕' : '☰'; document.documentElement.style.overflow = o ? 'hidden' : ''; }
 function closeLb() { $('#lb').classList.remove('open'); lbState = null; if (!$('#gm').classList.contains('open')) document.documentElement.style.overflow = ''; }
 function openGig(id) {
   const g = D.gigs.find(x => x.id === id); if (!g) return;
@@ -531,7 +532,7 @@ function route() {
   if (h === 'book') { h = 'contact'; history.replaceState(null, '', '/contact#book'); }
   else if (!h && lh === 'book') { h = 'contact'; history.replaceState(null, '', '/contact#book'); }
   view = PAGES.includes(h) ? h : 'home';
-  $('#links').classList.remove('open'); render(false);
+  setMenu(false); render(false);
 }
 let io;
 function prepReveal() {
@@ -767,7 +768,7 @@ function boot() {
   let sx = 0; $('#lb').addEventListener('touchstart', e => { sx = e.touches[0].clientX; }, { passive: true });
   $('#lb').addEventListener('touchend', e => { const dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 50) lbStep(dx < 0 ? 1 : -1); });
   addEventListener('keydown', e => {
-    if (e.key === 'Escape') { if ($('#vm').classList.contains('open')) closeVid(); else if (lbState) closeLb(); else if ($('#gm').classList.contains('open')) closeGm(); }
+    if (e.key === 'Escape') { if ($('#links').classList.contains('open')) setMenu(false); if ($('#vm').classList.contains('open')) closeVid(); else if (lbState) closeLb(); else if ($('#gm').classList.contains('open')) closeGm(); }
     else if (lbState && e.key === 'ArrowRight') lbStep(1); else if (lbState && e.key === 'ArrowLeft') lbStep(-1);
   });
   document.addEventListener('click', e => {
@@ -785,7 +786,7 @@ function boot() {
     e.preventDefault(); if (url.pathname !== location.pathname) history.pushState(null, '', url.pathname + url.hash); route(); if (url.hash) { const el = $(url.hash); if (el) setTimeout(() => el.scrollIntoView({ behavior: reduce ? 'instant' : 'smooth' }), 60); } return;
   });
   $('#lang').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; lang = b.dataset.l; try { localStorage.setItem('cb-lang', lang); } catch (x) {} render(true); });
-  $('#burger').addEventListener('click', () => { const o = $('#links').classList.toggle('open'); $('#burger').setAttribute('aria-expanded', o); });
+  $('#burger').addEventListener('click', () => setMenu(!$('#links').classList.contains('open')));
   document.addEventListener('click', e => { const k = e.target.closest('[data-skip]'); if (!k) return; const el = $(k.dataset.skip); if (el) el.scrollIntoView({ behavior: reduce ? 'instant' : 'smooth', block: 'start' }); });
 fetch('data/data.json').then(r => r.json()).then(d => { if (d.settings && d.settings.analytics_token) { const a = document.createElement('script'); a.defer = true; a.src = 'https://static.cloudflareinsights.com/beacon.min.js'; a.dataset.cfBeacon = JSON.stringify({ token: d.settings.analytics_token }); document.head.appendChild(a); } ['members', 'music', 'gigs'].forEach(k => d[k] = (d[k] || []).filter(x => !x.draft)); D = d; sizeSky(); route(); requestAnimationFrame(frame); });
 }

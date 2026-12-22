@@ -47,11 +47,17 @@ nav.top.solid{background:rgba(4,6,26,.82);backdrop-filter:blur(10px);padding-top
 .burger{display:none;background:none;border:1px solid var(--line);border-radius:8px;padding:7px 10px;cursor:pointer}
 @media (max-width:1060px){
   .burger{display:block}
-  .links{position:fixed;top:56px;left:0;right:0;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:0;background:rgba(4,6,26,.97);padding:10px var(--gut) 20px;transform:translateY(-130%);transition:transform .4s;border-bottom:1px solid var(--line)}
-  .links.open{transform:none}
-  .links li{width:100%}.links a{padding:10px 0;font-size:.88rem;line-height:1.1}
+  .links{position:fixed;top:0;left:0;right:0;height:100vh;height:100dvh;z-index:1;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:0;background:#04061A;padding:84px var(--gut) 110px;overflow-y:auto;transform:translateY(-105%);visibility:hidden;transition:transform .4s,visibility 0s .4s}
+  .links.open{transform:none;visibility:visible;transition:transform .4s}
+  .links li{width:100%}.links a{padding:13px 0;font-size:1.05rem;letter-spacing:.16em;line-height:1.1}
+  nav.top .logo,nav.top .burger{position:relative;z-index:3}
+  nav.top .lang{position:fixed;left:50%;bottom:max(34px,env(safe-area-inset-bottom));transform:translate(-50%,30px);opacity:0;visibility:hidden;z-index:3;transition:opacity .3s,transform .4s,visibility 0s .4s}
+  nav.top .lang button{padding:9px 18px;font-size:.85rem}
+  nav.top.menu-open .lang{opacity:1;visibility:visible;transform:translate(-50%,0);transition:opacity .3s .15s,transform .4s .15s}
+  nav.top.menu-open{background:transparent!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;border-bottom-color:transparent!important}
   nav.top .right{display:flex;align-items:center;gap:10px}
 }
+@media (max-width:700px){.hero{min-height:clamp(440px,68svh,600px)}.hero.sub{min-height:clamp(320px,46svh,420px)}.hero .in{padding-bottom:clamp(56px,14vw,80px)}}
 nav.top .right{display:flex;align-items:center;gap:clamp(12px,1.6vw,22px)}nav.top{align-items:center}.logo{display:flex;align-items:center}
 
 /* hero */
